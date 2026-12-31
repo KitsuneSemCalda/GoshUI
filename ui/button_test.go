@@ -9,7 +9,7 @@ import (
 
 func TestButtonZeroValue(t *testing.T) {
 	assertHTML(t, Button(ButtonProps{}), `<button class="`+
-		buttonBase+" "+buttonVariants[Solid]+" "+buttonSizes[ButtonMd]+
+		"gosh-button "+buttonVariants[Solid]+" "+buttonSizes[ButtonMd]+
 		`" type="button"><p>x</p></button>`)
 }
 
@@ -27,8 +27,7 @@ func TestButtonOptions(t *testing.T) {
 		{"reset", ButtonProps{Type: TypeReset}, []string{`type="reset"`}},
 		{"disabled", ButtonProps{Disabled: true}, []string{" disabled "}},
 		{"attributes", ButtonProps{Attrs: templ.Attributes{"hx-post": "/save", "aria-label": "Save"}},
-			[]string{`hx-post="/save"`, `aria-label="Save"`, "focus-visible:outline-2"}},
-		{"unknown values", ButtonProps{Variant: 99, Size: 99, Type: 99}, []string{"bg-primary", "min-h-10", `type="button"`}},
+			[]string{`hx-post="/save"`, `aria-label="Save"`, "gosh-button"}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -43,11 +42,8 @@ func TestButtonOptions(t *testing.T) {
 }
 
 func TestButtonOverrides(t *testing.T) {
-	got := render(t, Button(ButtonProps{
-		Class: "bg-red-700 px-8",
-		Attrs: templ.Attributes{"type": "submit"},
-	}))
-	for _, gone := range []string{" bg-primary ", "px-4", `type="submit"`} {
+	got := render(t, Button(ButtonProps{Class: "bg-red-700 px-8"}))
+	for _, gone := range []string{" bg-primary ", "px-4"} {
 		if strings.Contains(got, gone) {
 			t.Errorf("unexpected %q in %s", gone, got)
 		}

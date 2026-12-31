@@ -1,6 +1,8 @@
 package ui
 
 import (
+	"errors"
+
 	"github.com/KitsuneSemCalda/GoshUI/internal/class"
 	"github.com/a-h/templ"
 )
@@ -36,10 +38,6 @@ const (
 	TypeReset
 )
 
-const buttonBase = "inline-flex items-center justify-center gap-2 rounded-md border font-medium cursor-pointer " +
-	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary " +
-	"disabled:cursor-not-allowed disabled:opacity-50"
-
 // Class names are written in full so that Tailwind can detect them.
 var (
 	buttonVariants = map[ButtonVariant]string{
@@ -59,7 +57,7 @@ var (
 	}
 )
 
-// ButtonProps configures a Button. Unknown values fall back to the zero value.
+// ButtonProps configures a Button.
 type ButtonProps struct {
 	Variant  ButtonVariant
 	Size     ButtonSize
@@ -67,31 +65,38 @@ type ButtonProps struct {
 	Disabled bool
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
-	// Attrs adds HTML attributes, such as hx-*, x-* and aria-*. A "type" entry
-	// is ignored in favor of Type.
+	// Attrs adds HTML attributes, such as hx-*, x-* and aria-*. Set the button
+	// type with Type, not here.
 	Attrs templ.Attributes
 }
 
+func (p ButtonProps) validate() error {
+	errs := []error{
+		checkKnown("variant", p.Variant, buttonVariants),
+		checkKnown("size", p.Size, buttonSizes),
+		checkKnown("type", p.Type, buttonTypes),
+		checkClass(p.Attrs),
+	}
+	if _, found := p.Attrs["type"]; found {
+		errs = append(errs, errors.New("set the type with Type, not Attrs"))
+	}
+	return errors.Join(errs...)
+}
+
 func (p ButtonProps) attributes() templ.Attributes {
-	variant, ok := buttonVariants[p.Variant]
-	if !ok {
-		variant = buttonVariants[Solid]
-	}
-	size, ok := buttonSizes[p.Size]
-	if !ok {
-		size = buttonSizes[ButtonMd]
-	}
-	kind, ok := buttonTypes[p.Type]
-	if !ok {
-		kind = buttonTypes[TypeButton]
-	}
 	extra, _ := p.Attrs["class"].(string)
 
 	attrs := BoxProps{Attrs: p.Attrs}.attributes()
-	attrs["class"] = class.Merge(buttonBase, variant, size, extra, p.Class)
-	attrs["type"] = kind
+	attrs["class"] = class.Merge("gosh-button", buttonVariants[p.Variant], buttonSizes[p.Size], extra, p.Class)
+	attrs["type"] = buttonTypes[p.Type]
 	if p.Disabled {
 		attrs["disabled"] = true
 	}
 	return attrs
+}
+
+// Button renders a native button. Its accessible name comes from the children;
+// an icon-only button needs an aria-label in Attrs.
+func Button(props ButtonProps) templ.Component {
+	return validated("Button", props.validate(), button(props))
 }

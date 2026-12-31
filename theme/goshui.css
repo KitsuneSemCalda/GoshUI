@@ -1,5 +1,5 @@
 /*
- * GoshUI design tokens. Run "go mod vendor" and import after Tailwind, with a
+ * GoshUI design tokens and structural component styles. Run "go mod vendor" and import after Tailwind, with a
  * path relative to your stylesheet:
  *
  *   @import "tailwindcss";
@@ -24,4 +24,31 @@
   --spacing-stack-md: 1rem;
   --spacing-stack-lg: 1.5rem;
   --spacing-stack-xl: 2rem;
+}
+
+/*
+ * Structural styles. They live in the components layer, so any utility a caller
+ * passes wins over them.
+ */
+@layer components {
+  .gosh-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+    border-width: 1px;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .gosh-button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }

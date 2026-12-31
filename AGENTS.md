@@ -57,7 +57,7 @@ Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the componen
 | --- | --- |
 | `ui/` | Components |
 | `internal/class/` | Tailwind class merging |
-| `theme/goshui.css` | Design tokens (the Go package exists so vendoring copies the file) |
+| `theme/goshui.css` | Design tokens and structural styles (the Go package exists so vendoring copies the file) |
 
 Tools are managed with mise (`mise.toml`); run `mise install` to set them up.
 
@@ -89,6 +89,8 @@ Color tokens assume a light page background; there is no dark theme yet. Add eve
 
 - Give each component a typed Go API. Prefer named types and constants over free-form strings for variants and sizes.
 - Make zero values produce a sensible default.
+- Reject invalid props: the exported constructor validates and returns a component whose render fails. Never fall back silently.
+- Put structural styles (layout of the control, focus, disabled) in `theme/goshui.css` under `@layer components` with a `gosh-` class. Keep variants and sizes as utilities in Go.
 - Let callers pass extra classes and HTML attributes, including `hx-*`, `x-*` and `aria-*`.
 - Style through design tokens and semantic tokens, not hardcoded colors or spacing.
 - Write Tailwind class names in full. Classes assembled from string fragments are not detected by Tailwind.

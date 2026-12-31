@@ -1,6 +1,8 @@
 package ui
 
 import (
+	"errors"
+
 	"github.com/KitsuneSemCalda/GoshUI/internal/class"
 	"github.com/a-h/templ"
 )
@@ -67,6 +69,7 @@ var (
 		GapXl:   "gap-stack-xl",
 	}
 	alignClasses = map[Align]string{
+		AlignDefault:  "",
 		AlignStart:    "items-start",
 		AlignCenter:   "items-center",
 		AlignEnd:      "items-end",
@@ -74,6 +77,7 @@ var (
 		AlignBaseline: "items-baseline",
 	}
 	justifyClasses = map[Justify]string{
+		JustifyDefault: "",
 		JustifyStart:   "justify-start",
 		JustifyCenter:  "justify-center",
 		JustifyEnd:     "justify-end",
@@ -81,7 +85,7 @@ var (
 	}
 )
 
-// StackProps configures a Stack. Unknown values fall back to the zero value.
+// StackProps configures a Stack.
 type StackProps struct {
 	As        Element
 	Direction Direction
@@ -94,24 +98,31 @@ type StackProps struct {
 	Attrs templ.Attributes
 }
 
-func (p StackProps) box() BoxProps {
-	direction, ok := directionClasses[p.Direction]
-	if !ok {
-		direction = directionClasses[Column]
-	}
-	gap, ok := gapClasses[p.Gap]
-	if !ok {
-		gap = gapClasses[GapMd]
-	}
-	extra, _ := p.Attrs["class"].(string)
+func (p StackProps) validate() error {
+	return errors.Join(
+		checkKnown("element", p.As, elements),
+		checkKnown("direction", p.Direction, directionClasses),
+		checkKnown("gap", p.Gap, gapClasses),
+		checkKnown("align", p.Align, alignClasses),
+		checkKnown("justify", p.Justify, justifyClasses),
+		checkClass(p.Attrs),
+	)
+}
 
+func (p StackProps) box() BoxProps {
+	extra, _ := p.Attrs["class"].(string)
 	attrs := BoxProps{Attrs: p.Attrs}.attributes()
 	delete(attrs, "class")
 
 	return BoxProps{
 		As: p.As,
-		Class: class.Merge("flex", direction, gap,
+		Class: class.Merge("flex", directionClasses[p.Direction], gapClasses[p.Gap],
 			alignClasses[p.Align], justifyClasses[p.Justify], extra, p.Class),
 		Attrs: attrs,
 	}
+}
+
+// Stack lays out its children in a flex column or row with even spacing.
+func Stack(props StackProps) templ.Component {
+	return validated("Stack", props.validate(), stack(props))
 }

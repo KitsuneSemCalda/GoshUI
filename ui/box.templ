@@ -1,8 +1,7 @@
 // Package ui holds the GoshUI components.
 package ui
 
-// Box renders a single element with no styling of its own.
-templ Box(props BoxProps) {
+templ box(props BoxProps) {
 	switch props.As {
 		case AsSection:
 			<section { props.attributes()... }>

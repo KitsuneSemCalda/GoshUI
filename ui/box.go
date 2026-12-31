@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"errors"
 	"maps"
 
 	"github.com/KitsuneSemCalda/GoshUI/internal/class"
@@ -27,6 +28,12 @@ const (
 	AsLI
 )
 
+var elements = map[Element]bool{
+	AsDiv: true, AsSection: true, AsArticle: true, AsNav: true,
+	AsMain: true, AsHeader: true, AsFooter: true, AsAside: true,
+	AsForm: true, AsUL: true, AsOL: true, AsLI: true,
+}
+
 // BoxProps configures a Box.
 type BoxProps struct {
 	As Element
@@ -48,4 +55,13 @@ func (p BoxProps) attributes() templ.Attributes {
 		attrs["class"] = merged
 	}
 	return attrs
+}
+
+func (p BoxProps) validate() error {
+	return errors.Join(checkKnown("element", p.As, elements), checkClass(p.Attrs))
+}
+
+// Box renders a single element with no styling of its own.
+func Box(props BoxProps) templ.Component {
+	return validated("Box", props.validate(), box(props))
 }

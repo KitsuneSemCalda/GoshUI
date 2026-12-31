@@ -29,7 +29,7 @@ func TestBoxElements(t *testing.T) {
 	elements := map[Element]string{
 		AsDiv: "div", AsSection: "section", AsArticle: "article", AsNav: "nav",
 		AsMain: "main", AsHeader: "header", AsFooter: "footer", AsAside: "aside",
-		AsForm: "form", AsUL: "ul", AsOL: "ol", AsLI: "li", Element(99): "div",
+		AsForm: "form", AsUL: "ul", AsOL: "ol", AsLI: "li",
 	}
 	for element, tag := range elements {
 		assertHTML(t, Box(BoxProps{As: element}), "<"+tag+"><p>x</p></"+tag+">")
@@ -73,7 +73,6 @@ func TestStack(t *testing.T) {
 		{"xl", StackProps{Gap: GapXl}, "flex flex-col gap-stack-xl"},
 		{"align and justify", StackProps{Align: AlignCenter, Justify: JustifyBetween},
 			"flex flex-col gap-stack-md items-center justify-between"},
-		{"unknown values", StackProps{Direction: 99, Gap: 99, Align: 99, Justify: 99}, "flex flex-col gap-stack-md"},
 		{"override", StackProps{Class: "gap-2 flex-row"}, "flex gap-2 flex-row"},
 		{"attrs class", StackProps{Attrs: templ.Attributes{"class": "gap-8"}, Class: "p-1"}, "flex flex-col gap-8 p-1"},
 	}
