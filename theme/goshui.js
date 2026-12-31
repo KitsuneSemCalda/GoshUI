@@ -1,0 +1,529 @@
+// Behavior of the GoshUI components: their Alpine.js components and a fallback
+// for dialogs.
+//
+// Load it before Alpine.js, both deferred. Alpine sets up the components it
+// finds, including the ones HTMX swaps in later.
+(() => {
+  if (window.goshui) return;
+  window.goshui = true;
+
+  // Dialogs, in browsers without the command attribute. It needs no state, so
+  // it does not depend on Alpine.
+  if (!("command" in HTMLButtonElement.prototype)) {
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest?.("button[commandfor]");
+      if (!button || button.disabled) return;
+      const dialog = document.getElementById(button.getAttribute("commandfor"));
+      if (!(dialog instanceof HTMLDialogElement)) return;
+
+      const command = button.getAttribute("command");
+      if (command === "show-modal") {
+        if (!dialog.open) dialog.showModal();
+      } else if (command === "close") {
+        dialog.close();
+      } else {
+        return;
+      }
+      event.preventDefault();
+    });
+  }
+
+  // Returns where an arrow, Home or End key moves to in a list, or -1.
+  const move = (key, index, length, previous, next) => {
+    if (key === previous) return (index - 1 + length) % length;
+    if (key === next) return (index + 1) % length;
+    if (key === "Home") return 0;
+    if (key === "End") return length - 1;
+    return -1;
+  };
+  // Text without case or accents, for searching.
+  const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
+
+  // Asks HTMX to load a region that is still pending.
+  const load = (region) => {
+    if (region?.hasAttribute("data-gosh-pending")) region.dispatchEvent(new CustomEvent("gosh:show"));
+  };
+  // A region that loaded is not asked again; a failed one is.
+  const loaded = (event, region) => {
+    if (event.detail.elt === region && event.detail.successful) region.removeAttribute("data-gosh-pending");
+  };
+
+  // Tabs. The selected tab is the state; panels and tabs follow it.
+  const tabs = () => ({
+    selected: "",
+    init() {
+      this.selected = this.$el.querySelector(":scope > [role=tablist] > [aria-selected=true]").id;
+    },
+    show(tab) {
+      this.selected = tab.id;
+      load(document.getElementById(tab.getAttribute("aria-controls")));
+    },
+    tab: {
+      ":aria-selected"() {
+        return String(this.selected === this.$el.id);
+      },
+      ":tabindex"() {
+        return this.selected === this.$el.id ? 0 : -1;
+      },
+      "@click"(event) {
+        this.show(event.currentTarget);
+      },
+      "@keydown"(event) {
+        const all = [...event.currentTarget.parentElement.querySelectorAll(":scope > [role=tab]")];
+        const to = move(event.key, all.indexOf(event.currentTarget), all.length, "ArrowLeft", "ArrowRight");
+        if (to < 0) return;
+        event.preventDefault();
+        all[to].focus();
+        this.show(all[to]);
+      },
+    },
+    panel: {
+      ":hidden"() {
+        return this.selected !== this.$el.getAttribute("aria-labelledby");
+      },
+      "@htmx:after-request"(event) {
+        loaded(event, this.$el);
+      },
+    },
+  });
+
+  // Menu. The browser opens and closes it as a popover.
+  const menu = () => ({
+    atEnd: false,
+    trigger: {
+      "@keydown"(event) {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        event.preventDefault();
+        this.atEnd = event.key === "ArrowUp";
+        event.currentTarget.click();
+      },
+    },
+    list: {
+      "@toggle"(event) {
+        if (event.newState !== "open") return;
+        const items = event.currentTarget.querySelectorAll("[role=menuitem]");
+        items[this.atEnd ? items.length - 1 : 0]?.focus();
+        this.atEnd = false;
+      },
+      "@click"(event) {
+        if (event.target.closest("[role=menuitem]")) event.currentTarget.hidePopover();
+      },
+      "@keydown"(event) {
+        // Tab leaves the menu from its trigger, where closing puts the focus.
+        if (event.key === "Tab") {
+          event.currentTarget.hidePopover();
+          return;
+        }
+        const items = [...event.currentTarget.querySelectorAll("[role=menuitem]")];
+        const index = items.indexOf(event.target);
+        let to = move(event.key, index, items.length, "ArrowUp", "ArrowDown");
+        if (to < 0 && event.key.length === 1 && event.key !== " ") {
+          const letter = plain(event.key);
+          const found = [...items.slice(index + 1), ...items.slice(0, index + 1)]
+            .find((item) => plain(item.textContent).startsWith(letter));
+          to = items.indexOf(found);
+        }
+        if (to < 0) return;
+        event.preventDefault();
+        items[to].focus();
+      },
+    },
+  });
+
+  // Combobox. The text input searches; a hidden input holds the chosen value.
+  // Options are read from the DOM, since HTMX may replace them.
+  const combobox = () => ({
+    open: false,
+    active: null,
+    remote: false,
+    init() {
+      this.remote = this.$el.hasAttribute("data-gosh-remote");
+    },
+    options() {
+      return [...this.$refs.list.querySelectorAll("[role=option]")];
+    },
+    enabled() {
+      return this.options().filter((o) => o.getAttribute("aria-disabled") !== "true");
+    },
+    activate(option) {
+      for (const other of this.options()) other.setAttribute("aria-selected", String(other === option));
+      this.active = option?.id ?? null;
+      option?.scrollIntoView({ block: "nearest" });
+    },
+    close() {
+      this.open = false;
+      this.activate(null);
+    },
+    // Options filtered by the server are all shown.
+    filter(text = this.$refs.input.value) {
+      const wanted = this.remote ? "" : plain(text);
+      for (const o of this.options()) o.hidden = !plain(o.textContent).includes(wanted);
+    },
+    // After a choice the input holds its label, so every option is shown.
+    reveal() {
+      this.filter(this.$refs.value.value ? "" : undefined);
+      this.open = true;
+    },
+    set(next) {
+      const value = this.$refs.value;
+      if (value.value === next) return;
+      value.value = next;
+      value.dispatchEvent(new Event("change", { bubbles: true }));
+    },
+    choose(option) {
+      this.$refs.input.value = option.textContent.trim();
+      this.set(option.dataset.value);
+      this.close();
+    },
+    input: {
+      ":aria-expanded"() {
+        return String(this.open);
+      },
+      ":aria-activedescendant"() {
+        return this.active;
+      },
+      "@input"() {
+        this.set("");
+        this.activate(null);
+        this.filter();
+        this.open = true;
+      },
+      "@click"() {
+        if (!this.$refs.input.disabled) this.reveal();
+      },
+      "@keydown"(event) {
+        if (this.$refs.input.disabled) return;
+        if (event.key === "Escape") {
+          if (this.open) event.preventDefault(); // Keeps a surrounding dialog open.
+          this.close();
+          return;
+        }
+        if (event.key === "Enter") {
+          if (!this.open) return;
+          event.preventDefault();
+          const active = this.options().find((o) => o.id === this.active);
+          if (active) this.choose(active);
+          return;
+        }
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        event.preventDefault();
+        if (!this.open) this.reveal();
+        const shown = this.enabled().filter((o) => !o.hidden);
+        const index = shown.findIndex((o) => o.id === this.active);
+        const start = index < 0 && event.key === "ArrowUp" ? 0 : index;
+        this.activate(shown[move(event.key, start, shown.length, "ArrowUp", "ArrowDown")]);
+      },
+      // Leaving accepts a full label and drops any other text.
+      "@focusout"() {
+        if (!this.$refs.value.value) {
+          const typed = plain(this.$refs.input.value);
+          const match = this.enabled().find((o) => plain(o.textContent) === typed);
+          if (match) this.choose(match);
+          else this.$refs.input.value = "";
+        }
+        this.close();
+      },
+    },
+    list: {
+      ":hidden"() {
+        return !this.open;
+      },
+      // Keeps the focus in the input while an option is clicked.
+      "@mousedown.prevent"() {},
+      "@click"(event) {
+        const option = event.target.closest("[role=option]");
+        if (option && option.getAttribute("aria-disabled") !== "true") this.choose(option);
+      },
+      "@htmx:after-swap"() {
+        this.activate(null);
+        if (document.activeElement === this.$refs.input) this.open = true;
+      },
+    },
+    root: {
+      // A form reset does not restore hidden inputs by itself.
+      "@reset.window"(event) {
+        if (event.target.contains(this.$refs.value)) {
+          this.$refs.value.value = this.$refs.value.dataset.default;
+        }
+      },
+    },
+  });
+
+  // Tooltip. CSS shows it; Escape hides it until the pointer or focus leaves.
+  const tooltip = () => ({
+    dismissed: false,
+    root: {
+      ":data-dismissed"() {
+        return this.dismissed ? "" : null;
+      },
+      "@keydown.escape.window"() {
+        this.dismissed = this.$root.matches(":hover, :focus-within");
+      },
+      "@mouseleave"() {
+        this.dismissed = false;
+      },
+      "@focusout"() {
+        this.dismissed = false;
+      },
+    },
+  });
+
+  // Dialog, Popover and Disclosure with a Source: load it when first opened.
+  const lazy = () => ({
+    observer: null,
+    init() {
+      const root = this.$el;
+      const show = () => load(root.querySelector(":scope > [data-gosh-pending]"));
+      // Popovers and details fire toggle; a dialog gets the open attribute.
+      root.addEventListener("toggle", (event) => {
+        if (event.target === root && (event.newState === "open" || root.open)) show();
+      });
+      this.observer = new MutationObserver(() => root.open && show());
+      this.observer.observe(root, { attributeFilter: ["open"] });
+    },
+    destroy() {
+      this.observer.disconnect();
+    },
+    region: {
+      "@htmx:after-request"(event) {
+        loaded(event, this.$el);
+      },
+    },
+  });
+
+  // Alert and Toast. Removes itself on request, or after data-duration.
+  const dismiss = () => ({
+    timer: 0,
+    init() {
+      const root = this.$el;
+      const duration = Number(root.dataset.duration);
+      if (!duration) return;
+      const expire = () => {
+        // Waits while the pointer or the focus is on it.
+        if (root.matches(":hover, :focus-within")) this.timer = setTimeout(expire, duration);
+        else root.remove();
+      };
+      this.timer = setTimeout(expire, duration);
+    },
+    destroy() {
+      clearTimeout(this.timer);
+    },
+    close: {
+      // The button is rendered hidden, and shown once it works.
+      ":hidden"() {
+        return false;
+      },
+      "@click"() {
+        this.$root.remove();
+      },
+    },
+  });
+
+  // Password with Reveal.
+  const reveal = () => ({
+    shown: false,
+    input: {
+      ":type"() {
+        return this.shown ? "text" : "password";
+      },
+    },
+    toggle: {
+      ":hidden"() {
+        return false;
+      },
+      ":aria-pressed"() {
+        return String(this.shown);
+      },
+      "@click"() {
+        this.shown = !this.shown;
+      },
+    },
+  });
+
+  // Textarea with MaxLength.
+  const counter = () => ({
+    length: 0,
+    init() {
+      this.length = this.$el.querySelector("textarea").value.length;
+    },
+    input: {
+      "@input"(event) {
+        this.length = event.target.value.length;
+      },
+    },
+  });
+
+  // File input with MaxSize. The custom validity stops the form from sending.
+  const file = () => ({
+    error: "",
+    input: {
+      "@change"(event) {
+        const input = event.target;
+        const large = [...input.files].some((f) => f.size > Number(input.dataset.maxSize));
+        this.error = large ? input.dataset.sizeError : "";
+        input.setCustomValidity(this.error);
+        if (large) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+      },
+    },
+  });
+
+  // Avatar: initials when the picture fails to load.
+  const avatar = () => ({
+    failed: false,
+    init() {
+      // The error may have happened before Alpine started.
+      const image = this.$el.querySelector("img");
+      this.failed = image.complete && image.naturalWidth === 0;
+    },
+    image: {
+      ":hidden"() {
+        return this.failed;
+      },
+      "@error"() {
+        this.failed = true;
+      },
+    },
+    fallback: {
+      ":hidden"() {
+        return !this.failed;
+      },
+    },
+  });
+
+  // Changes an input from code, so that HTMX and other listeners notice.
+  const notify = (input) => {
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+
+  // NumberField. The input applies its own limits and step.
+  const stepper = () => {
+    const button = (method) => ({
+      ":hidden"() {
+        return false;
+      },
+      "@click"() {
+        const input = this.$refs.input;
+        const before = input.value;
+        input[method]();
+        if (input.value !== before) notify(input);
+      },
+    });
+    return { decrease: button("stepDown"), increase: button("stepUp") };
+  };
+
+  // SliderField.
+  const slider = () => ({
+    value: "",
+    init() {
+      this.value = this.$el.querySelector("input").value;
+    },
+    input: {
+      "@input"(event) {
+        this.value = event.target.value;
+      },
+    },
+  });
+
+  // TagsField. The list in the DOM is the state.
+  const tags = () => ({
+    values() {
+      return [...this.$refs.list.querySelectorAll("input")].map((input) => input.value);
+    },
+    changed() {
+      this.$root.dispatchEvent(new CustomEvent("gosh:change"));
+    },
+    add(input) {
+      const value = input.value.trim();
+      const max = Number(this.$root.dataset.max);
+      if (!value || (max && this.values().length >= max)) return;
+      input.value = "";
+      if (this.values().some((other) => plain(other) === plain(value))) return;
+      const item = this.$refs.template.content.firstElementChild.cloneNode(true);
+      item.querySelector("span").textContent = value;
+      item.querySelector("input").value = value;
+      item.querySelector("button").setAttribute("aria-label", `${this.$root.dataset.removeLabel} ${value}`);
+      this.$refs.list.append(item);
+      this.changed();
+    },
+    input: {
+      "@keydown"(event) {
+        const input = event.target;
+        if (event.isComposing) return;
+        // Enter on an empty input still submits the form.
+        if (event.key === "," || (event.key === "Enter" && input.value.trim())) {
+          event.preventDefault();
+          this.add(input);
+        } else if (event.key === "Backspace" && !input.value && this.$refs.list.lastElementChild) {
+          this.$refs.list.lastElementChild.remove();
+          this.changed();
+        }
+      },
+      // Text left behind is not lost.
+      "@focusout"(event) {
+        this.add(event.target);
+      },
+    },
+    remove: {
+      ":hidden"() {
+        return false;
+      },
+      "@click"(event) {
+        // $root cannot be found from an element that was removed.
+        const root = this.$root;
+        event.currentTarget.closest("li").remove();
+        root.querySelector("input:not([type=hidden])").focus();
+        root.dispatchEvent(new CustomEvent("gosh:change"));
+      },
+    },
+  });
+
+  // CopyButton.
+  const copy = () => ({
+    text: "",
+    timer: 0,
+    init() {
+      this.text = this.$el.dataset.label;
+    },
+    destroy() {
+      clearTimeout(this.timer);
+    },
+    async write() {
+      const data = this.$root.dataset;
+      try {
+        await navigator.clipboard.writeText(data.text);
+        this.text = data.copied;
+      } catch {
+        this.text = data.failed;
+      }
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => (this.text = data.label), 2000);
+    },
+    button: {
+      ":hidden"() {
+        return false;
+      },
+      "@click"() {
+        this.write();
+      },
+    },
+  });
+
+  document.addEventListener("alpine:init", () => {
+    window.Alpine.data("goshStepper", stepper);
+    window.Alpine.data("goshSlider", slider);
+    window.Alpine.data("goshTags", tags);
+    window.Alpine.data("goshCopy", copy);
+    window.Alpine.data("goshTabs", tabs);
+    window.Alpine.data("goshMenu", menu);
+    window.Alpine.data("goshCombobox", combobox);
+    window.Alpine.data("goshTooltip", tooltip);
+    window.Alpine.data("goshLazy", lazy);
+    window.Alpine.data("goshDismiss", dismiss);
+    window.Alpine.data("goshReveal", reveal);
+    window.Alpine.data("goshCounter", counter);
+    window.Alpine.data("goshFile", file);
+    window.Alpine.data("goshAvatar", avatar);
+  });
+})();

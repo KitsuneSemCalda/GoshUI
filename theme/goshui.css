@@ -24,7 +24,13 @@
     --gosh-color-on-primary: #ffffff;
     --gosh-color-border: #737373;
     --gosh-color-focus: #005fcc;
+    --gosh-color-muted: #525252;
     --gosh-color-danger: #b91c1c;
+    --gosh-color-on-danger: #ffffff;
+    --gosh-color-success: #166534;
+    --gosh-color-warning: #854d0e;
+    --gosh-color-info: #1d4ed8;
+    color-scheme: light;
     --gosh-color-primary-hover: color-mix(in srgb, var(--gosh-color-primary) 85%, var(--gosh-color-background));
 
     /* Spacing */
@@ -74,6 +80,46 @@
     --gosh-layer-modal: 1300;
     --gosh-layer-toast: 1400;
   }
+
+  /*
+   * Dark theme, opt in on <html>: data-theme="dark" always, data-theme="system"
+   * when the operating system prefers it. The second block repeats the first.
+   */
+  :root[data-theme="dark"] {
+    --gosh-color-background: #121212;
+    --gosh-color-surface: #262626;
+    --gosh-color-foreground: #f5f5f5;
+    --gosh-color-primary: #f5f5f5;
+    --gosh-color-on-primary: #171717;
+    --gosh-color-border: #8a8a8a;
+    --gosh-color-focus: #66b0ff;
+    --gosh-color-muted: #b3b3b3;
+    --gosh-color-danger: #f87171;
+    --gosh-color-on-danger: #171717;
+    --gosh-color-success: #4ade80;
+    --gosh-color-warning: #facc15;
+    --gosh-color-info: #93c5fd;
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] {
+      --gosh-color-background: #121212;
+      --gosh-color-surface: #262626;
+      --gosh-color-foreground: #f5f5f5;
+      --gosh-color-primary: #f5f5f5;
+      --gosh-color-on-primary: #171717;
+      --gosh-color-border: #8a8a8a;
+      --gosh-color-focus: #66b0ff;
+      --gosh-color-muted: #b3b3b3;
+      --gosh-color-danger: #f87171;
+      --gosh-color-on-danger: #171717;
+      --gosh-color-success: #4ade80;
+      --gosh-color-warning: #facc15;
+      --gosh-color-info: #93c5fd;
+      color-scheme: dark;
+    }
+  }
 }
 
 /*
@@ -90,6 +136,11 @@
   --color-border: var(--gosh-color-border);
   --color-focus: var(--gosh-color-focus);
   --color-danger: var(--gosh-color-danger);
+  --color-info: var(--gosh-color-info);
+  --color-warning: var(--gosh-color-warning);
+  --color-success: var(--gosh-color-success);
+  --color-on-danger: var(--gosh-color-on-danger);
+  --color-muted: var(--gosh-color-muted);
 
   --spacing-1: var(--gosh-space-1);
   --spacing-2: var(--gosh-space-2);
@@ -212,10 +263,523 @@
     color: var(--gosh-color-danger);
   }
 
+  .gosh-link {
+    cursor: pointer;
+    text-underline-offset: 0.2em;
+  }
+
+  .gosh-heading {
+    font-weight: var(--gosh-font-weight-bold);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .gosh-separator {
+    border-color: var(--gosh-color-border);
+  }
+
+  .gosh-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gosh-space-3);
+    padding: var(--gosh-space-4);
+    border: 1px solid var(--gosh-color-border);
+    border-radius: var(--gosh-radius-lg);
+    background-color: var(--gosh-color-background);
+    box-shadow: var(--gosh-shadow-sm);
+  }
+
+  .gosh-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gosh-space-2);
+  }
+
+  .gosh-alert,
+  .gosh-toast {
+    padding: var(--gosh-space-3) var(--gosh-space-4);
+    border-width: 1px;
+    border-inline-start-width: 4px;
+    border-radius: var(--gosh-radius-md);
+    background-color: var(--gosh-color-background);
+  }
+
+  .gosh-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding-inline: var(--gosh-space-2);
+    border-width: 1px;
+    border-radius: var(--gosh-radius-sm);
+    font-size: var(--gosh-text-sm);
+    font-weight: var(--gosh-font-weight-medium);
+  }
+
+  .gosh-spinner {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: gosh-spin 800ms linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation-duration: 3s;
+    }
+  }
+
+  .gosh-progress {
+    appearance: none;
+    width: 100%;
+    height: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--gosh-color-border);
+    border-radius: 999px;
+    background-color: var(--gosh-color-surface);
+
+    &::-webkit-progress-bar {
+      background-color: var(--gosh-color-surface);
+    }
+
+    &::-webkit-progress-value {
+      background-color: var(--gosh-color-primary);
+    }
+
+    &::-moz-progress-bar {
+      background-color: var(--gosh-color-primary);
+    }
+  }
+
+  .gosh-textarea {
+    min-height: 6rem;
+  }
+
+  .gosh-choice {
+    display: flex;
+    align-items: center;
+    gap: var(--gosh-space-2);
+    min-height: 2rem;
+  }
+
+  .gosh-check {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+    accent-color: var(--gosh-color-primary);
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .gosh-switch {
+    appearance: none;
+    position: relative;
+    width: 2.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    border: 2px solid var(--gosh-color-border);
+    border-radius: 999px;
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background-color: var(--gosh-color-border);
+      transition: translate var(--gosh-motion-fast) var(--gosh-ease-standard);
+    }
+
+    &:checked {
+      border-color: var(--gosh-color-primary);
+      background-color: var(--gosh-color-primary);
+    }
+
+    &:checked::before {
+      translate: 1rem;
+      background-color: var(--gosh-color-on-primary);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::before {
+        transition: none;
+      }
+    }
+
+    /* Forced colors drop backgrounds, so the native checkbox takes over. */
+    @media (forced-colors: active) {
+      appearance: auto;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  .gosh-dialog,
+  .gosh-popover {
+    border: 1px solid var(--gosh-color-border);
+    border-radius: var(--gosh-radius-lg);
+    background-color: var(--gosh-color-background);
+    color: var(--gosh-color-foreground);
+    box-shadow: var(--gosh-shadow-lg);
+  }
+
+  .gosh-dialog {
+    margin: auto;
+    padding: var(--gosh-space-6);
+    width: min(32rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+
+    &::backdrop {
+      background-color: rgb(0 0 0 / 0.5);
+    }
+  }
+
+  .gosh-drawer {
+    margin: 0 0 0 auto;
+    width: min(24rem, calc(100% - 3rem));
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .gosh-popover {
+    margin: auto;
+    padding: var(--gosh-space-2);
+    min-width: 12rem;
+
+    /* Next to its trigger where CSS anchor positioning exists, else centered. */
+    @supports (position-area: block-end) {
+      inset: auto;
+      margin: var(--gosh-space-1) 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-inline, flip-block;
+    }
+  }
+
+  .gosh-toast-region {
+    position: fixed;
+    inset-inline-end: var(--gosh-space-4);
+    bottom: var(--gosh-space-4);
+    z-index: var(--gosh-layer-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gosh-space-2);
+    width: min(22rem, calc(100% - 2rem));
+  }
+
+  .gosh-toast {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--gosh-space-3);
+    box-shadow: var(--gosh-shadow-md);
+  }
+
+  .gosh-close {
+    flex-shrink: 0;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+  }
+
+  /* HTMX injects these itself unless the configuration turns it off. */
+  .htmx-indicator {
+    opacity: 0;
+  }
+
+  .htmx-request .htmx-indicator,
+  .htmx-request.htmx-indicator {
+    opacity: 1;
+  }
+
+  .gosh-accordion {
+    border-top: 1px solid var(--gosh-color-border);
+  }
+
+  .gosh-accordion-item {
+    padding-block: var(--gosh-space-3);
+    border-bottom: 1px solid var(--gosh-color-border);
+  }
+
+  .gosh-slider {
+    flex: 1;
+    min-width: 0;
+    min-height: 2rem;
+    accent-color: var(--gosh-color-primary);
+    cursor: pointer;
+  }
+
+  .gosh-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gosh-space-1);
+    padding-inline: var(--gosh-space-2);
+    border: 1px solid var(--gosh-color-border);
+    border-radius: var(--gosh-radius-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .gosh-skeleton {
+    display: block;
+    height: 1rem;
+    border-radius: var(--gosh-radius-sm);
+    background-color: var(--gosh-color-surface);
+  }
+
+  .gosh-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gosh-space-4);
+  }
+
+  .gosh-step {
+    display: flex;
+    align-items: center;
+    gap: var(--gosh-space-2);
+
+    &[aria-current="step"] {
+      font-weight: var(--gosh-font-weight-bold);
+    }
+  }
+
+  .gosh-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--gosh-color-border);
+    border-radius: 50%;
+  }
+
+  .gosh-step[aria-current="step"] .gosh-step-number,
+  .gosh-step[data-done] .gosh-step-number {
+    border-color: var(--gosh-color-primary);
+    background-color: var(--gosh-color-primary);
+    color: var(--gosh-color-on-primary);
+  }
+
+  .gosh-stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gosh-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gosh-space-3);
+    padding: var(--gosh-space-8) var(--gosh-space-4);
+    border: 1px dashed var(--gosh-color-border);
+    border-radius: var(--gosh-radius-lg);
+    text-align: center;
+  }
+
+  .gosh-list-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gosh-space-2);
+  }
+
+  .gosh-breadcrumb li + li::before {
+    content: "/";
+    margin-inline-end: var(--gosh-space-2);
+    color: var(--gosh-color-muted);
+  }
+
+  .gosh-page,
+  .gosh-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding-inline: var(--gosh-space-3);
+    border: 1px solid transparent;
+    border-radius: var(--gosh-radius-md);
+  }
+
+  .gosh-page[aria-current="page"] {
+    border-color: var(--gosh-color-border);
+    font-weight: var(--gosh-font-weight-bold);
+  }
+
+  .gosh-tab {
+    border-width: 0 0 2px;
+    border-radius: 0;
+
+    &[aria-current="page"],
+    &[aria-selected="true"] {
+      border-color: var(--gosh-color-primary);
+      font-weight: var(--gosh-font-weight-bold);
+    }
+  }
+
+  .gosh-table-scroll {
+    overflow-x: auto;
+  }
+
+  .gosh-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+
+    & th,
+    & td {
+      padding: var(--gosh-space-2) var(--gosh-space-3);
+      border-bottom: 1px solid var(--gosh-color-border);
+      text-align: start;
+    }
+  }
+
+  .gosh-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--gosh-color-border);
+    background-color: var(--gosh-color-surface);
+    font-weight: var(--gosh-font-weight-medium);
+  }
+
+  .gosh-tooltip {
+    position: relative;
+    display: inline-flex;
+    align-self: flex-start;
+
+    & > [role="tooltip"] {
+      display: none;
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      z-index: var(--gosh-layer-dropdown);
+      width: max-content;
+      max-width: 14rem;
+      padding: var(--gosh-space-1) var(--gosh-space-2);
+      border-radius: var(--gosh-radius-sm);
+      background-color: var(--gosh-color-foreground);
+      color: var(--gosh-color-background);
+      font-size: var(--gosh-text-sm);
+    }
+
+    &:hover > [role="tooltip"],
+    &:focus-within > [role="tooltip"] {
+      display: block;
+    }
+
+    &[data-dismissed] > [role="tooltip"] {
+      display: none;
+    }
+  }
+
+  .gosh-menu:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gosh-menuitem {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-inline: var(--gosh-space-3);
+    border-radius: var(--gosh-radius-md);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover,
+    &:focus {
+      background-color: var(--gosh-color-surface);
+    }
+  }
+
+  .gosh-combobox {
+    position: relative;
+  }
+
+  .gosh-listbox {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    z-index: var(--gosh-layer-dropdown);
+    max-height: 15rem;
+    overflow-y: auto;
+    margin-top: var(--gosh-space-1);
+    padding: var(--gosh-space-1);
+    border: 1px solid var(--gosh-color-border);
+    border-radius: var(--gosh-radius-md);
+    background-color: var(--gosh-color-background);
+    box-shadow: var(--gosh-shadow-md);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .gosh-option {
+    padding: var(--gosh-space-2) var(--gosh-space-3);
+    border: 2px solid transparent;
+    border-radius: var(--gosh-radius-sm);
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--gosh-color-surface);
+    }
+
+    &[aria-selected="true"] {
+      border-color: var(--gosh-color-focus);
+      background-color: var(--gosh-color-surface);
+    }
+
+    &[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .gosh-file::file-selector-button {
+    margin-inline-end: var(--gosh-space-3);
+    padding-inline: var(--gosh-space-3);
+    border: 1px solid var(--gosh-color-border);
+    border-radius: var(--gosh-radius-sm);
+    background-color: var(--gosh-color-surface);
+    color: var(--gosh-color-foreground);
+    cursor: pointer;
+  }
+
+  .gosh-slider:focus-visible,
+  .gosh-menuitem:focus-visible,
+  .gosh-tabpanel:focus-visible,
   .gosh-button:focus-visible,
   .gosh-input:focus-visible,
-  .gosh-summary:focus-visible {
+  .gosh-summary:focus-visible,
+  .gosh-link:focus-visible,
+  .gosh-check:focus-visible,
+  .gosh-switch:focus-visible,
+  .gosh-page:focus-visible,
+  .gosh-tab:focus-visible,
+  .gosh-table-scroll:focus-visible {
     outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
     outline-offset: var(--gosh-focus-offset);
+  }
+}
+
+@keyframes gosh-spin {
+  to {
+    rotate: 1turn;
   }
 }

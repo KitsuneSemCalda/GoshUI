@@ -6,6 +6,7 @@ import (
 	"os"
 	"regexp"
 	"strconv"
+	"strings"
 	"testing"
 )
 
@@ -32,34 +33,50 @@ func TestContrast(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	colors := map[string]string{}
-	for _, m := range regexp.MustCompile(`--gosh-color-([a-z-]+): #([0-9a-f]{6});`).FindAllStringSubmatch(string(css), -1) {
-		colors[m[1]] = m[2]
+	// Each rule block that declares the background is one theme.
+	blocks := regexp.MustCompile(`\{[^{}]*--gosh-color-background: #[^{}]*\}`).FindAllString(string(css), -1)
+	if len(blocks) != 3 {
+		t.Fatalf("found %d themes, want light, dark and system", len(blocks))
 	}
-	// Mirrors the color-mix of --gosh-color-primary-hover.
-	colors["primary-hover"] = mix(t, colors["primary"], colors["background"], 0.85)
+	if strings.Join(strings.Fields(blocks[1]), " ") != strings.Join(strings.Fields(blocks[2]), " ") {
+		t.Error("the dark and system themes differ")
+	}
 
 	pairs := []struct {
 		front, back string
 		minimum     float64
 	}{
-		{"foreground", "background", 4.5},
-		{"foreground", "surface", 4.5},
 		{"on-primary", "primary", 4.5},
 		{"on-primary", "primary-hover", 4.5},
+		{"on-danger", "danger", 4.5},
 		{"border", "background", 3},
 		{"focus", "background", 3},
 		{"focus", "surface", 3},
-		{"danger", "background", 4.5},
-		{"danger", "surface", 4.5},
 	}
-	for _, pair := range pairs {
-		if colors[pair.front] == "" || colors[pair.back] == "" {
-			t.Fatalf("missing color in %v", pair)
+	for _, text := range []string{"foreground", "muted", "danger", "success", "warning", "info"} {
+		for _, back := range []string{"background", "surface"} {
+			pairs = append(pairs, struct {
+				front, back string
+				minimum     float64
+			}{text, back, 4.5})
 		}
-		a, b := luminance(t, colors[pair.front]), luminance(t, colors[pair.back])
-		if ratio := (max(a, b) + 0.05) / (min(a, b) + 0.05); ratio < pair.minimum {
-			t.Errorf("%s on %s: contrast %.2f, want at least %.1f", pair.front, pair.back, ratio, pair.minimum)
+	}
+	for i, block := range blocks[:2] {
+		colors := map[string]string{}
+		for _, m := range regexp.MustCompile(`--gosh-color-([a-z-]+): #([0-9a-f]{6});`).FindAllStringSubmatch(block, -1) {
+			colors[m[1]] = m[2]
+		}
+		// Mirrors the color-mix of --gosh-color-primary-hover.
+		colors["primary-hover"] = mix(t, colors["primary"], colors["background"], 0.85)
+
+		for _, pair := range pairs {
+			if colors[pair.front] == "" || colors[pair.back] == "" {
+				t.Fatalf("theme %d: missing color in %v", i, pair)
+			}
+			a, b := luminance(t, colors[pair.front]), luminance(t, colors[pair.back])
+			if ratio := (max(a, b) + 0.05) / (min(a, b) + 0.05); ratio < pair.minimum {
+				t.Errorf("theme %d: %s on %s: contrast %.2f, want at least %.1f", i, pair.front, pair.back, ratio, pair.minimum)
+			}
 		}
 	}
 }
