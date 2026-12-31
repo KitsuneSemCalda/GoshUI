@@ -31,13 +31,13 @@ browser  <->  presentation (Go + Templ)  <->  logic API (Go, Rails or other)  <-
 
 ## Current state
 
-Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the first components are the layout primitives `Box` and `Stack`.
+Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the components are `Box`, `Stack` and `Button`.
 
 | Path | Content |
 | --- | --- |
 | `ui/` | Components |
 | `internal/class/` | Tailwind class merging |
-| `theme/goshui.css` | Design tokens |
+| `theme/goshui.css` | Design tokens (the Go package exists so vendoring copies the file) |
 
 Tools are managed with mise (`mise.toml`); run `mise install` to set them up.
 
@@ -50,16 +50,13 @@ mise exec -- gofmt -l .          # must print nothing
 
 Commit the generated `*_templ.go` files: applications that import the module need them.
 
-Tailwind runs through the standalone CLI, without Node. An application imports `theme/goshui.css` after `tailwindcss`; there is no packaged way yet to locate that file inside the Go module cache.
+Tailwind runs through the standalone CLI, without Node. Applications run `go mod vendor` and import `vendor/github.com/KitsuneSemCalda/GoshUI/theme/goshui.css` after `tailwindcss`.
+
+Color tokens assume a light page background; there is no dark theme yet. Add every new text color pair to `theme/contrast_test.go`.
 
 ## Class merging
 
-Components merge caller classes with `internal/class`, built on `tailwind-merge-go`. That library targets Tailwind v3, while GoshUI uses v4, so some v4 conflicts are resolved wrongly:
-
-- `bg-linear-to-r` and a background color are treated as conflicting, and one is dropped.
-- The `(--var)` shorthand and `outline-hidden` are not recognized, so both classes are kept.
-
-Register every new custom token in `internal/class` and test that it can be overridden.
+`internal/class` is our own merger. It only resolves conflicts between the utilities that components set, and keeps any class it does not recognize. When a component sets a new kind of utility, add its group to `internal/class/groups.go` with a test that a caller can override it.
 
 ## Principles
 
@@ -96,3 +93,4 @@ Accessibility is a requirement for a component to be complete:
 
 - The working branch is `dev`; pull requests target `master`.
 - Commit or push only when asked.
+- Write commit messages as Conventional Commits, such as `feat(ui): add Button component`.
