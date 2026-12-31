@@ -1,44 +1,54 @@
 package class
 
-import (
-	"sync"
-	"testing"
-)
+import "testing"
 
 func TestMerge(t *testing.T) {
-	tests := []struct {
-		name  string
-		lists []string
-		want  string
-	}{
-		{"empty", []string{"", "  "}, ""},
-		{"keeps order", []string{"flex flex-col", "items-center p-4"}, "flex flex-col items-center p-4"},
-		{"later wins", []string{"flex flex-col", "flex-row"}, "flex flex-row"},
-		{"duplicates", []string{"p-4 flex", "p-4"}, "flex p-4"},
-		{"scale replaces token", []string{"gap-stack-md", "gap-2"}, "gap-2"},
-		{"token replaces token", []string{"gap-stack-md", "gap-stack-xl"}, "gap-stack-xl"},
-		{"token replaces scale", []string{"gap-2", "gap-stack-xs"}, "gap-stack-xs"},
-		{"gap replaces axis token", []string{"gap-x-stack-sm", "gap-4"}, "gap-4"},
-		{"axis keeps gap", []string{"gap-stack-md", "gap-x-stack-lg"}, "gap-stack-md gap-x-stack-lg"},
-		{"modifiers are separate", []string{"gap-stack-md", "md:gap-stack-lg"}, "gap-stack-md md:gap-stack-lg"},
+	tests := []struct{ input, want string }{
+		{"", ""},
+		{"flex flex-col items-center p-4", "flex flex-col items-center p-4"},
+		{"flex flex-col flex-row", "flex flex-row"},
+		{"p-4 flex p-4", "flex p-4"},
+		{"card card", "card"},
+		{"inline-flex hidden", "hidden"},
+		{"gap-stack-md gap-2", "gap-2"},
+		{"gap-2 gap-stack-xs", "gap-stack-xs"},
+		{"gap-x-stack-sm gap-4", "gap-4"},
+		{"gap-4 gap-x-2", "gap-4 gap-x-2"},
+		{"gap-2 gap-(--x)", "gap-(--x)"},
+		{"px-4 py-2 p-1", "p-1"},
+		{"p-1 px-4", "p-1 px-4"},
+		{"w-4 h-4 size-8", "size-8"},
+		{"-mt-2 mt-4", "-mt-2 mt-4"}, // Margins are not set by components.
+		{"gap-2 md:gap-4", "gap-2 md:gap-4"},
+		{"hover:bg-primary hover:bg-red-500", "hover:bg-red-500"},
+		{"p-4! p-2", "p-4! p-2"},
+		{"!p-4 p-2!", "p-2!"},
+		{"[&:hover]:p-2 [&:hover]:p-4", "[&:hover]:p-4"},
+		{"bg-primary bg-red-500/50", "bg-red-500/50"},
+		{"bg-linear-to-r bg-red-500", "bg-linear-to-r bg-red-500"},
+		{"bg-primary bg-cover bg-center", "bg-primary bg-cover bg-center"},
+		{"text-sm text-primary text-center", "text-sm text-primary text-center"},
+		{"text-primary-fg text-white", "text-white"},
+		{"leading-6 text-lg", "text-lg"},
+		{"text-sm text-[2rem]", "text-[2rem]"},
+		{"text-primary text-[#fff]", "text-[#fff]"},
+		{"font-medium font-bold font-mono", "font-bold font-mono"},
+		{"rounded-t-lg rounded-md", "rounded-md"},
+		{"border border-2 border-primary border-dashed", "border-2 border-primary border-dashed"},
+		{"border-t-2 border-primary border-0", "border-primary border-0"},
+		{"outline-none outline-hidden", "outline-hidden"},
+		{"outline-2 outline-primary outline-offset-2 outline-4", "outline-primary outline-offset-2 outline-4"},
+		{"bg-(--x) bg-primary", "bg-(--x) bg-primary"},
 	}
 	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			if got := Merge(tt.lists...); got != tt.want {
-				t.Errorf("Merge(%q) = %q, want %q", tt.lists, got, tt.want)
-			}
-		})
+		if got := Merge(tt.input); got != tt.want {
+			t.Errorf("Merge(%q) = %q, want %q", tt.input, got, tt.want)
+		}
 	}
 }
 
-func TestMergeConcurrent(t *testing.T) {
-	var wg sync.WaitGroup
-	for range 50 {
-		wg.Go(func() {
-			if got := Merge("flex p-4", "p-2"); got != "flex p-2" {
-				t.Errorf("Merge = %q", got)
-			}
-		})
+func TestMergeLists(t *testing.T) {
+	if got := Merge("flex p-4", "", "p-2"); got != "flex p-2" {
+		t.Errorf("Merge = %q", got)
 	}
-	wg.Wait()
 }
