@@ -1,0 +1,4 @@
+[tools]
+go = "latest"
+"aqua:a-h/templ" = "0.3.1118"
+"aqua:tailwindlabs/tailwindcss" = "4.3.5"

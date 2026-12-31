@@ -1,0 +1,98 @@
+# AGENTS.md
+
+Guidance for coding agents working on GoshUI. See `README.md` for the project vision.
+
+## Project
+
+GoshUI is a UI component library and design system foundation for the Gosh architecture: Go, Templ, HTMX, Alpine.js and Tailwind CSS. It is inspired by Chakra UI's architectural principles, but it is not a port of it.
+
+## Stack
+
+| Layer | Base | Library |
+| --- | --- | --- |
+| Markup | HTML5 | HTMX |
+| Styling | CSS3 | Tailwind CSS |
+| Behavior | JavaScript (ES6) | Alpine.js |
+| Server | Go | Templ |
+
+This stack is enough for now. Do not add other languages, frameworks or libraries without asking first.
+
+## Architecture
+
+Gosh applications run presentation and logic on separate servers:
+
+```
+browser  <->  presentation (Go + Templ)  <->  logic API (Go, Rails or other)  <->  database
+```
+
+- The presentation server is a backend-for-frontend: it calls the logic API and returns HTML pages and fragments.
+- Business rules, authorization, validation and data access belong to the logic API.
+- GoshUI belongs only to the presentation side. Components receive values and render HTML; they never call the API or import application code.
+
+## Current state
+
+Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the first components are the layout primitives `Box` and `Stack`.
+
+| Path | Content |
+| --- | --- |
+| `ui/` | Components |
+| `internal/class/` | Tailwind class merging |
+| `theme/goshui.css` | Design tokens |
+
+Tools are managed with mise (`mise.toml`); run `mise install` to set them up.
+
+```sh
+mise exec -- templ generate      # after editing a .templ file
+mise exec -- go test -race ./...
+mise exec -- go vet ./...
+mise exec -- gofmt -l .          # must print nothing
+```
+
+Commit the generated `*_templ.go` files: applications that import the module need them.
+
+Tailwind runs through the standalone CLI, without Node. An application imports `theme/goshui.css` after `tailwindcss`; there is no packaged way yet to locate that file inside the Go module cache.
+
+## Class merging
+
+Components merge caller classes with `internal/class`, built on `tailwind-merge-go`. That library targets Tailwind v3, while GoshUI uses v4, so some v4 conflicts are resolved wrongly:
+
+- `bg-linear-to-r` and a background color are treated as conflicting, and one is dropped.
+- The `(--var)` shorthand and `outline-hidden` are not recognized, so both classes are kept.
+
+Register every new custom token in `internal/class` and test that it can be overridden.
+
+## Principles
+
+- Use native HTML and browser features first.
+- No React, virtual DOM or client-side hydration.
+- Use HTMX for server interaction and Alpine.js only for local behavior that HTML and CSS cannot handle.
+- Compose small components instead of building large configurable ones.
+- Add an abstraction only when a real application requirement calls for it.
+- Avoid new dependencies unless they are clearly justified.
+
+## Components
+
+- Give each component a typed Go API. Prefer named types and constants over free-form strings for variants and sizes.
+- Make zero values produce a sensible default.
+- Let callers pass extra classes and HTML attributes, including `hx-*`, `x-*` and `aria-*`.
+- Style through design tokens and semantic tokens, not hardcoded colors or spacing.
+- Write Tailwind class names in full. Classes assembled from string fragments are not detected by Tailwind.
+
+## Accessibility
+
+Accessibility is a requirement for a component to be complete:
+
+- Use the correct semantic element before adding ARIA.
+- Support keyboard operation and keep focus visible.
+- Give controls an accessible name.
+- Meet WCAG 2.1 AA contrast.
+
+## Testing
+
+- Test the rendered HTML of each component, including variants and accessibility attributes.
+- Run the tests before reporting a change as done.
+
+## Git
+
+- The working branch is `dev`; pull requests target `master`.
+- Commit or push only when asked.

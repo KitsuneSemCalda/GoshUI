@@ -1,0 +1,56 @@
+// Package ui holds the GoshUI components.
+package ui
+
+// Box renders a single element with no styling of its own.
+templ Box(props BoxProps) {
+	switch props.As {
+		case AsSection:
+			<section { props.attributes()... }>
+				{ children... }
+			</section>
+		case AsArticle:
+			<article { props.attributes()... }>
+				{ children... }
+			</article>
+		case AsNav:
+			<nav { props.attributes()... }>
+				{ children... }
+			</nav>
+		case AsMain:
+			<main { props.attributes()... }>
+				{ children... }
+			</main>
+		case AsHeader:
+			<header { props.attributes()... }>
+				{ children... }
+			</header>
+		case AsFooter:
+			<footer { props.attributes()... }>
+				{ children... }
+			</footer>
+		case AsAside:
+			<aside { props.attributes()... }>
+				{ children... }
+			</aside>
+		case AsForm:
+			<form { props.attributes()... }>
+				{ children... }
+			</form>
+		case AsUL:
+			<ul { props.attributes()... }>
+				{ children... }
+			</ul>
+		case AsOL:
+			<ol { props.attributes()... }>
+				{ children... }
+			</ol>
+		case AsLI:
+			<li { props.attributes()... }>
+				{ children... }
+			</li>
+		default:
+			<div { props.attributes()... }>
+				{ children... }
+			</div>
+	}
+}
