@@ -1,0 +1,9 @@
+package ui
+
+// Button renders a native button. Its accessible name comes from the children;
+// an icon-only button needs an aria-label in Attrs.
+templ Button(props ButtonProps) {
+	<button { props.attributes()... }>
+		{ children... }
+	</button>
+}
