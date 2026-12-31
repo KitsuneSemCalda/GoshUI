@@ -57,6 +57,7 @@ Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the componen
 | --- | --- |
 | `ui/` | Components |
 | `internal/class/` | Tailwind class merging |
+| `test/` | Integration and end-to-end tests, with their test application |
 | `etag/` | Serves components with ETag revalidation (`etag.Render`) |
 | `theme/goshui.css` | Design tokens and structural styles (the Go package exists so vendoring copies the file) |
 
@@ -117,7 +118,18 @@ Accessibility is a requirement for a component to be complete:
 
 ## Testing
 
+| Level | Command | Covers |
+| --- | --- | --- |
+| Unit | `mise run test` | Rendered HTML, class merging, contrast, ETag |
+| Integration | `mise run test:integration` | Presentation server and fake logic API over HTTP; CSS build |
+| End-to-end | `mise run test:e2e` | Chromium with HTMX: swaps, keyboard, focus, 320px, retheming |
+
+`mise run test:all` runs the three. Run `mise run e2e:install` once before the end-to-end tests.
+
 - Test the rendered HTML of each component, including variants and accessibility attributes.
+- Add each new component to `test/testapp/page.templ` and cover its behavior in `test/e2e`.
+- `test/` is a separate Go module, so Playwright stays out of the library's `go.mod`. It uses `mxschmitt/playwright-go`, without a Node project.
+- After an HTMX swap, an end-to-end test waits for `htmx:afterSettle` before interacting with the new element.
 - Run the tests before reporting a change as done.
 
 ## Definition of Done
@@ -134,7 +146,7 @@ A component is done only when it meets all of these:
 | Responsive behavior | Check at 320px wide |
 | Survives HTMX DOM replacement | No client-side setup; stable ids; state comes from props |
 | Usage example | `Example` function with `Output` in `ui/example_test.go` |
-| Automated tests | `go test ./...` |
+| Automated tests | `mise run test:all` |
 | No unnecessary dependencies | Review of `go.mod` |
 
 Report any criterion that was not checked.

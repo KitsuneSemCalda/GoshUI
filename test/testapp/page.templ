@@ -1,0 +1,58 @@
+package testapp
+
+import "github.com/KitsuneSemCalda/GoshUI/ui"
+
+templ page() {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<title>GoshUI test application</title>
+			<link rel="icon" href="data:,"/>
+			<link rel="stylesheet" href="/app.css"/>
+			<script src="/htmx.min.js"></script>
+		</head>
+		<body class="bg-background text-foreground p-4">
+			@ui.Stack(ui.StackProps{As: ui.AsMain}) {
+				<h1 class="text-2xl font-bold">GoshUI test application</h1>
+				@ui.Button(ui.ButtonProps{Attrs: templ.Attributes{"hx-get": "/fragment", "hx-target": "#output"}}) {
+					Load fragment
+				}
+				<div id="output"></div>
+				@emailField("", "")
+				@ui.Disclosure(ui.DisclosureProps{}) {
+					@ui.DisclosureSummary(ui.DisclosureSummaryProps{}) {
+						Shipping
+					}
+					<p>Two business days.</p>
+				}
+				@ui.Stack(ui.StackProps{Class: "md:flex-row"}) {
+					@ui.Button(ui.ButtonProps{Variant: ui.Outline}) {
+						A rather long label that has to wrap on narrow screens
+					}
+					@ui.Button(ui.ButtonProps{Variant: ui.Ghost, Disabled: true}) {
+						Disabled
+					}
+				}
+			}
+		</body>
+	</html>
+}
+
+templ fragment() {
+	<p>Fragment loaded.</p>
+}
+
+// emailField is both part of the page and the fragment that replaces it.
+templ emailField(value, message string) {
+	@ui.InputField(ui.InputFieldProps{
+		ID:    "email",
+		Name:  "email",
+		Label: "E-mail",
+		Type:  ui.InputEmail,
+		Value: value,
+		Error: message,
+		Attrs: templ.Attributes{"hx-post": "/email", "hx-target": "#email-field", "hx-swap": "outerHTML"},
+	})
+}
