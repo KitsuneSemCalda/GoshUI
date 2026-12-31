@@ -8,14 +8,34 @@ GoshUI is a UI component library and design system foundation for the Gosh archi
 
 ## Stack
 
-| Layer | Base | Library |
-| --- | --- | --- |
-| Markup | HTML5 | HTMX |
-| Styling | CSS3 | Tailwind CSS |
-| Behavior | JavaScript (ES6) | Alpine.js |
-| Server | Go | Templ |
+Each technology has one well-defined responsibility:
+
+| Technology | Responsibility |
+| --- | --- |
+| Go | Types, contracts, validation and configuration |
+| Templ | Composing and rendering components |
+| HTML5 | Semantic structure and native behavior |
+| HTMX | Server communication and partial DOM updates |
+| Tailwind CSS | Utility styling and responsiveness |
+| CSS3 | Design tokens, themes, animations and structural styles |
+| JavaScript (ES6+) | Specific behavior and DOM integration |
+| Alpine.js | Local reactive state and interactions |
+
+Go validation here covers component contracts and configuration. Business validation belongs to the logic API.
 
 This stack is enough for now. Do not add other languages, frameworks or libraries without asking first.
+
+## Choosing a solution
+
+**Use the least complex technology that solves the problem correctly.** Go down this list and stop at the first that does:
+
+1. **HTML5:** native elements and behavior.
+2. **CSS or Tailwind:** anything that is only presentation.
+3. **Alpine.js:** local state.
+4. **HTMX and Go:** communication with the server.
+5. **JavaScript (ES6+):** what none of the above covers.
+
+For example, a simple disclosure uses `details` and `summary`. It needs no state machine, JavaScript controller or configuration files to hide a paragraph.
 
 ## Architecture
 
@@ -60,9 +80,7 @@ Color tokens assume a light page background; there is no dark theme yet. Add eve
 
 ## Principles
 
-- Use native HTML and browser features first.
 - No React, virtual DOM or client-side hydration.
-- Use HTMX for server interaction and Alpine.js only for local behavior that HTML and CSS cannot handle.
 - Compose small components instead of building large configurable ones.
 - Add an abstraction only when a real application requirement calls for it.
 - Avoid new dependencies unless they are clearly justified.
