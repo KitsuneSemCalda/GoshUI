@@ -1,6 +1,8 @@
 package ui
 
 import (
+	"errors"
+
 	"github.com/KitsuneSemCalda/GoshUI/internal/class"
 	"github.com/a-h/templ"
 )
@@ -9,6 +11,9 @@ import (
 type DisclosureProps struct {
 	// Open shows the content when the page is rendered.
 	Open bool
+	// Source is a URL that HTMX loads below the children when the content is
+	// first shown.
+	Source string
 	// Class adds classes.
 	Class string
 	// Attrs adds HTML attributes. Disclosures sharing a "name" open one at a time.
@@ -20,13 +25,20 @@ func (p DisclosureProps) attributes() templ.Attributes {
 	if p.Open {
 		attrs["open"] = true
 	}
+	if p.Source != "" {
+		attrs["x-data"] = "goshLazy"
+	}
 	return attrs
 }
 
 // Disclosure shows and hides content with the native details element, without
 // JavaScript. Its first child should be a DisclosureSummary.
 func Disclosure(props DisclosureProps) templ.Component {
-	return validated("Disclosure", checkClass(props.Attrs), disclosure(props))
+	err := checkClass(props.Attrs)
+	if props.Source != "" {
+		err = errors.Join(err, checkReserved(props.Attrs, "x-data"))
+	}
+	return validated("Disclosure", err, disclosure(props))
 }
 
 // DisclosureSummaryProps configures a DisclosureSummary.

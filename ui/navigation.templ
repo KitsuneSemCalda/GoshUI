@@ -1,0 +1,49 @@
+package ui
+
+import "strconv"
+
+templ breadcrumb(props NavProps) {
+	<nav { props.attributes("Breadcrumb")... }>
+		<ol class="gosh-list-nav gosh-breadcrumb">
+			for _, item := range props.Items {
+				<li>
+					<a href={ templ.URL(item.Href) } { item.attributes("gosh-link underline")... }>{ item.Label }</a>
+				</li>
+			}
+		</ol>
+	</nav>
+}
+
+templ tabNav(props NavProps) {
+	<nav { props.attributes("Sections")... }>
+		<ul class="gosh-list-nav">
+			for _, item := range props.Items {
+				<li>
+					<a href={ templ.URL(item.Href) } { item.attributes("gosh-tab")... }>{ item.Label }</a>
+				</li>
+			}
+		</ul>
+	</nav>
+}
+
+templ pagination(props PaginationProps, attrs templ.Attributes) {
+	<nav { attrs... }>
+		<ul class="gosh-list-nav">
+			if props.Page > 1 {
+				<li><a class="gosh-page" rel="prev" href={ templ.URL(props.URL(props.Page - 1)) }>{ orDefault(props.Previous, "Previous") }</a></li>
+			}
+			for _, n := range pageNumbers(props.Page, props.Pages) {
+				<li>
+					if n == 0 {
+						<span aria-hidden="true">&hellip;</span>
+					} else {
+						<a href={ templ.URL(props.URL(n)) } { LinkProps{Current: n == props.Page}.attributes("gosh-page")... }>{ strconv.Itoa(n) }</a>
+					}
+				</li>
+			}
+			if props.Page < props.Pages {
+				<li><a class="gosh-page" rel="next" href={ templ.URL(props.URL(props.Page + 1)) }>{ orDefault(props.Next, "Next") }</a></li>
+			}
+		</ul>
+	</nav>
+}

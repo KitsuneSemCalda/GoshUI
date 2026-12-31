@@ -1,0 +1,47 @@
+package ui
+
+templ badge(attrs templ.Attributes) {
+	<span { attrs... }>
+		{ children... }
+	</span>
+}
+
+templ spinner(label string, attrs templ.Attributes) {
+	<span role="status" { attrs... }>
+		<span class="gosh-spinner" aria-hidden="true"></span>
+		<span class="sr-only">{ label }</span>
+	</span>
+}
+
+templ progress(attrs templ.Attributes) {
+	<progress { attrs... }></progress>
+}
+
+templ toastRegion(id string) {
+	<div id={ id } class="gosh-toast-region" aria-live="polite"></div>
+}
+
+templ toast(props ToastProps) {
+	<div hx-swap-oob={ "beforeend:#" + props.Region }>
+		<div { props.attributes()... }>
+			<div>
+				{ children... }
+			</div>
+			@closeButton(props.closeLabel())
+		</div>
+	</div>
+}
+
+templ alert(attrs templ.Attributes, closeLabel string) {
+	<div { attrs... }>
+		<div>
+			{ children... }
+		</div>
+		@closeButton(closeLabel)
+	</div>
+}
+
+// closeButton stays hidden until Alpine can make it work.
+templ closeButton(label string) {
+	<button type="button" class="gosh-link gosh-close" aria-label={ label } x-bind="close" hidden>&times;</button>
+}

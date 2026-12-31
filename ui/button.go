@@ -2,6 +2,7 @@ package ui
 
 import (
 	"errors"
+	"fmt"
 
 	"github.com/KitsuneSemCalda/GoshUI/internal/class"
 	"github.com/a-h/templ"
@@ -15,6 +16,8 @@ const (
 	Solid ButtonVariant = iota
 	Outline
 	Ghost
+	// Danger is for destructive actions.
+	Danger
 )
 
 // ButtonSize is the size of a Button. The zero value is ButtonMd.
@@ -44,6 +47,7 @@ var (
 		Solid:   "border-transparent bg-primary text-on-primary hover:bg-primary-hover",
 		Outline: "border-border text-foreground hover:bg-surface",
 		Ghost:   "border-transparent text-foreground hover:bg-surface",
+		Danger:  "border-transparent bg-danger text-on-danger hover:underline",
 	}
 	buttonSizes = map[ButtonSize]string{
 		ButtonMd: "min-h-10 px-4 text-sm",
@@ -63,6 +67,9 @@ type ButtonProps struct {
 	Size     ButtonSize
 	Type     ButtonType
 	Disabled bool
+	// Indicator shows a Spinner while an HTMX request of the button, or of its
+	// form, is in flight. A button with its own request is disabled meanwhile.
+	Indicator bool
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	// Attrs adds HTML attributes, such as hx-*, x-* and aria-*. Set the button
@@ -77,8 +84,8 @@ func (p ButtonProps) validate() error {
 		checkKnown("type", p.Type, buttonTypes),
 		checkClass(p.Attrs),
 	}
-	if _, found := p.Attrs["type"]; found {
-		errs = append(errs, errors.New("set the type with Type, not Attrs"))
+	if err := checkReserved(p.Attrs, "type"); err != nil {
+		errs = append(errs, fmt.Errorf("set the type with Type: %w", err))
 	}
 	return errors.Join(errs...)
 }
@@ -91,6 +98,9 @@ func (p ButtonProps) attributes() templ.Attributes {
 	attrs["type"] = buttonTypes[p.Type]
 	if p.Disabled {
 		attrs["disabled"] = true
+	}
+	if _, set := attrs["hx-disabled-elt"]; p.Indicator && !set && hasRequest(attrs) {
+		attrs["hx-disabled-elt"] = "this"
 	}
 	return attrs
 }

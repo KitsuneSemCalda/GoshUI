@@ -3,6 +3,9 @@ package ui
 templ disclosure(props DisclosureProps) {
 	<details { props.attributes()... }>
 		{ children... }
+		if props.Source != "" {
+			@lazyRegion(props.Source, props.Open)
+		}
 	</details>
 }
 

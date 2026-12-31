@@ -2,10 +2,7 @@ package ui
 
 import (
 	"errors"
-	"fmt"
-	"strings"
 
-	"github.com/KitsuneSemCalda/GoshUI/internal/class"
 	"github.com/a-h/templ"
 )
 
@@ -21,6 +18,7 @@ const (
 	InputSearch
 	InputTel
 	InputURL
+	InputDate
 )
 
 var inputTypes = map[InputType]string{
@@ -31,6 +29,7 @@ var inputTypes = map[InputType]string{
 	InputSearch:   "search",
 	InputTel:      "tel",
 	InputURL:      "url",
+	InputDate:     "date",
 }
 
 // reservedInputAttributes are set from InputFieldProps fields.
@@ -46,6 +45,8 @@ type InputFieldProps struct {
 	Name  string
 	Label string
 	Type  InputType
+	// Value fills the input. It must be empty for InputPassword, so that a
+	// password is never written into the page.
 	Value string
 	// Help is a hint shown below the input.
 	Help string
@@ -53,70 +54,54 @@ type InputFieldProps struct {
 	Error    string
 	Required bool
 	Disabled bool
+	// ValidateURL is posted by HTMX when the value changes. It answers with the
+	// whole field. It cannot be used with InputPassword.
+	ValidateURL string
+	// Reveal adds a button that shows a password, for InputPassword.
+	Reveal bool
+	// RevealLabel is the text of that button. It defaults to "Show password".
+	RevealLabel string
 	// Class adds classes to the wrapper.
 	Class string
 	// Attrs adds attributes to the input, such as autocomplete, hx-* and x-*.
 	Attrs templ.Attributes
 }
 
+func (p InputFieldProps) field() formField {
+	return formField{p.ID, p.Name, p.Label, p.Help, p.Error}
+}
+
 func (p InputFieldProps) validate() error {
-	errs := []error{checkKnown("type", p.Type, inputTypes), checkClass(p.Attrs)}
-	if p.ID == "" || strings.ContainsAny(p.ID, " \t\n\f\r") {
-		errs = append(errs, fmt.Errorf("ID must be set and have no spaces, got %q", p.ID))
+	errs := []error{
+		checkKnown("type", p.Type, inputTypes),
+		p.field().validate(p.Attrs, reservedInputAttributes...),
+		checkValidation(p.ValidateURL, p.Attrs),
 	}
-	if p.Name == "" {
-		errs = append(errs, errors.New("Name is required"))
+	if p.Type == InputPassword && p.ValidateURL != "" {
+		errs = append(errs, errPasswordValidation)
 	}
-	if strings.TrimSpace(p.Label) == "" {
-		errs = append(errs, errors.New("Label is required to name the input"))
-	}
-	for _, name := range reservedInputAttributes {
-		if _, found := p.Attrs[name]; found {
-			errs = append(errs, fmt.Errorf("attribute %q is set by the component, not Attrs", name))
+	if p.Reveal {
+		if p.Type != InputPassword {
+			errs = append(errs, errors.New("Reveal is only for InputPassword"))
 		}
+		errs = append(errs, checkReserved(p.Attrs, "x-bind"))
+	}
+	if p.Type == InputPassword && p.Value != "" {
+		errs = append(errs, errors.New("Value must be empty for a password"))
 	}
 	return errors.Join(errs...)
 }
 
-func (p InputFieldProps) helpID() string  { return p.ID + "-help" }
-func (p InputFieldProps) errorID() string { return p.ID + "-error" }
-
-func (p InputFieldProps) wrapperAttributes() templ.Attributes {
-	return templ.Attributes{
-		"id":    p.ID + "-field",
-		"class": class.Merge("flex flex-col gap-stack-xs", p.Class),
-	}
-}
-
 func (p InputFieldProps) inputAttributes() templ.Attributes {
-	extra, _ := p.Attrs["class"].(string)
-
-	attrs := BoxProps{Attrs: p.Attrs}.attributes()
-	attrs["class"] = class.Merge("gosh-input", extra)
-	attrs["id"] = p.ID
-	attrs["name"] = p.Name
+	attrs := p.field().control("gosh-input", p.Attrs, p.Required, p.Disabled)
 	attrs["type"] = inputTypes[p.Type]
 	if p.Value != "" {
 		attrs["value"] = p.Value
 	}
-	if p.Required {
-		attrs["required"] = true
+	if p.Reveal {
+		attrs["x-bind"] = "input"
 	}
-	if p.Disabled {
-		attrs["disabled"] = true
-	}
-
-	var described []string
-	if p.Help != "" {
-		described = append(described, p.helpID())
-	}
-	if p.Error != "" {
-		described = append(described, p.errorID())
-		attrs["aria-invalid"] = "true"
-	}
-	if len(described) > 0 {
-		attrs["aria-describedby"] = strings.Join(described, " ")
-	}
+	addValidation(attrs, p.ValidateURL, p.ID)
 	return attrs
 }
 

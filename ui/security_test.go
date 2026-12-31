@@ -1,0 +1,140 @@
+package ui
+
+import (
+	"context"
+	"strings"
+	"testing"
+
+	"github.com/a-h/templ"
+)
+
+// attack tries to close an attribute, an element and a textarea.
+const attack = `"'></textarea></template><script>x()</script><img src=x onerror=x()>`
+
+// Every text that may come from a user is escaped.
+func TestUserTextIsEscaped(t *testing.T) {
+	options := []Option{{Value: attack, Label: attack}}
+	items := []NavItem{{Label: attack, Href: "/"}}
+	components := map[string]templ.Component{
+		"input":      InputField(InputFieldProps{ID: "a", Name: attack, Label: attack, Value: attack, Help: attack, Error: attack}),
+		"textarea":   TextareaField(TextareaFieldProps{ID: "a", Name: attack, Label: attack, Value: attack, MaxLength: 500}),
+		"select":     SelectField(SelectFieldProps{ID: "a", Name: "a", Label: "a", Options: options, Value: attack, Placeholder: attack}),
+		"checkbox":   Checkbox(CheckboxProps{ID: "a", Name: "a", Label: attack, Value: attack}),
+		"radio":      RadioGroup(RadioGroupProps{ID: "a", Name: attack, Label: attack, Options: options, Value: attack}),
+		"combobox":   Combobox(ComboboxProps{ID: "a", Name: attack, Label: attack, Options: options, Value: attack}),
+		"options":    ComboboxOptions("a", options),
+		"tags":       TagsField(TagsFieldProps{ID: "a", Name: attack, Label: attack, Values: []string{attack}, RemoveLabel: attack}),
+		"number":     NumberField(NumberFieldProps{ID: "a", Name: attack, Label: attack, Error: attack}),
+		"slider":     SliderField(SliderFieldProps{ID: "a", Name: attack, Label: attack}),
+		"file":       FileField(FileFieldProps{ID: "a", Name: attack, Label: attack, Accept: attack, MaxSize: 1, SizeError: attack}),
+		"tooltip":    Tooltip(TooltipProps{ID: "a", Text: attack}, ButtonProps{}),
+		"menu":       Menu(MenuProps{ID: "a", Label: attack, Items: []MenuItem{{Label: attack}}}),
+		"copy":       CopyButton(CopyButtonProps{Text: attack, Label: attack}),
+		"confirm":    ConfirmDialog(ConfirmDialogProps{ID: "a", Title: attack, Message: attack, Action: templ.Attributes{"hx-post": "/"}}),
+		"dialog":     Dialog(DialogProps{ID: "a", Title: attack, CloseLabel: attack, Source: attack}),
+		"breadcrumb": Breadcrumb(NavProps{Label: attack, Items: items}),
+		"tabnav":     TabNav(NavProps{Items: items}),
+		"table":      Table(TableProps{Caption: attack}),
+		"avatar":     Avatar(AvatarProps{Name: attack, Src: "/a.png"}),
+		"progress":   Progress(ProgressProps{Label: attack, Source: attack}),
+		"spinner":    Spinner(SpinnerProps{Label: attack}),
+		"skeleton":   Skeleton(SkeletonProps{Label: attack, Source: attack}),
+		"steps":      Steps(StepsProps{Items: []string{attack}, Label: attack}),
+		"stat":       Stat(StatProps{Label: attack, Value: attack, Help: attack}),
+		"empty":      EmptyState(EmptyStateProps{Title: attack, Description: attack}),
+		"accordion":  Accordion(AccordionProps{ID: "a", Items: []AccordionItem{{Title: attack, Source: attack}}}),
+		"tabs":       Tabs(TabsProps{ID: "a", Label: attack, Items: []Tab{{Label: attack, Source: attack}}}),
+	}
+	for name, component := range components {
+		got := render(t, component)
+		for _, raw := range []string{"<script", "<img src=x", "</textarea></template>", `"'>`} {
+			if strings.Contains(got, raw) {
+				t.Errorf("%s: unescaped %q in %s", name, raw, got)
+			}
+		}
+	}
+}
+
+// HTML attribute names ignore case, so the reserved ones must too.
+func TestReservedAttributesIgnoreCase(t *testing.T) {
+	password := func(attrs templ.Attributes) templ.Component {
+		return InputField(InputFieldProps{ID: "p", Name: "p", Label: "P", Type: InputPassword, Attrs: attrs})
+	}
+	for name, component := range map[string]templ.Component{
+		"value":   password(templ.Attributes{"VALUE": "secret"}),
+		"type":    password(templ.Attributes{"Type": "text"}),
+		"button":  Button(ButtonProps{Attrs: templ.Attributes{"TYPE": "submit"}}),
+		"class":   Box(BoxProps{Attrs: templ.Attributes{"CLASS": "x"}}),
+		"htmx":    Progress(ProgressProps{Label: "a", Source: "/a", Attrs: templ.Attributes{"data-hx-get": "/b"}}),
+		"confirm": ConfirmDialog(ConfirmDialogProps{ID: "c", Title: "t", Message: "m", Action: templ.Attributes{"hx-post": "/", "Command": "x"}}),
+	} {
+		var out strings.Builder
+		if err := component.Render(context.Background(), &out); err == nil || out.Len() != 0 {
+			t.Errorf("%s: rendered %q", name, out.String())
+		}
+	}
+}
+
+// An ID ends up in CSS selectors, such as hx-target="#id".
+func TestIDsCannotChangeSelectors(t *testing.T) {
+	for _, id := range []string{"x,body", "a b", "a>b", "a.b", "a:hover", "1a", "#a", `a"`, "*", ""} {
+		for name, component := range map[string]templ.Component{
+			"toast":      Toast(ToastProps{Region: id}),
+			"field":      InputField(InputFieldProps{ID: id, Name: "a", Label: "a", ValidateURL: "/v"}),
+			"tooltip":    Tooltip(TooltipProps{ID: id, Text: "a"}, ButtonProps{}),
+			"pagination": Pagination(PaginationProps{Page: 1, Pages: 1, URL: pageURL, Target: id}),
+		} {
+			// An empty Target means no Target.
+			if id == "" && name == "pagination" {
+				continue
+			}
+			if err := component.Render(context.Background(), &strings.Builder{}); err == nil {
+				t.Errorf("%s accepted the ID %q", name, id)
+			}
+		}
+	}
+}
+
+// Error messages end up in logs, so they do not repeat what users typed.
+func TestErrorsDoNotRepeatValues(t *testing.T) {
+	component := SelectField(SelectFieldProps{ID: "a", Name: "a", Label: "a", Value: "ana@example.com", Options: []Option{{Value: "x"}}})
+	err := component.Render(context.Background(), &strings.Builder{})
+	if err == nil || strings.Contains(err.Error(), "ana@") {
+		t.Errorf("error = %v", err)
+	}
+}
+
+// A link leaves the site only when it says so.
+func TestExternalLinksAreDeclared(t *testing.T) {
+	external := []string{
+		"https://evil.example", "HTTP://evil.example", "http:evil.example", "//evil.example",
+		`\\evil.example`, `/\evil.example`, "  //evil.example", "/\t/evil.example", "ht\ntps://evil.example",
+	}
+	for _, href := range external {
+		items := []NavItem{{Label: "a", Href: href}}
+		for name, component := range map[string]templ.Component{
+			"link":       Link(LinkProps{Href: href}),
+			"button":     ButtonLink(LinkProps{Href: href}, Solid, ButtonMd),
+			"breadcrumb": Breadcrumb(NavProps{Items: items}),
+			"tabs":       TabNav(NavProps{Items: items}),
+			"menu":       Menu(MenuProps{ID: "m", Label: "a", Items: []MenuItem{{Label: "a", Href: href}}}),
+			"pagination": Pagination(PaginationProps{Page: 1, Pages: 2, URL: func(int) string { return href }}),
+		} {
+			var out strings.Builder
+			if err := component.Render(context.Background(), &out); err == nil || out.Len() != 0 {
+				t.Errorf("%s accepted %q: %s", name, href, out.String())
+			}
+		}
+	}
+	for _, href := range []string{"/a", "a", "?page=2", "#top", "mailto:a@b.co", "tel:123", "/a//b"} {
+		if isExternal(href) {
+			t.Errorf("%q is not on another site", href)
+		}
+	}
+
+	const rel = `rel="noopener noreferrer"`
+	items := []NavItem{{Label: "a", Href: "https://go.dev", External: true}}
+	assertContains(t, Link(LinkProps{Href: "https://go.dev", External: true}), rel)
+	assertContains(t, TabNav(NavProps{Items: items}), rel)
+	assertContains(t, Menu(MenuProps{ID: "m", Label: "a", Items: []MenuItem{{Label: "a", Href: "https://go.dev", External: true}}}), rel)
+}

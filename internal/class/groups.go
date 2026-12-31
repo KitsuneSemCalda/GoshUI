@@ -7,6 +7,9 @@ import (
 
 // overrides lists the groups a shorthand replaces besides its own.
 var overrides = map[string][]string{
+	"m":         {"mx", "my", "mt", "mr", "mb", "ml", "ms", "me"},
+	"mx":        {"mr", "ml", "ms", "me"},
+	"my":        {"mt", "mb"},
 	"gap":       {"gap-x", "gap-y"},
 	"p":         {"px", "py", "pt", "pr", "pb", "pl", "ps", "pe"},
 	"px":        {"pr", "pl", "ps", "pe"},
@@ -25,6 +28,9 @@ var exact = map[string]string{
 
 	"flex-row": "direction", "flex-row-reverse": "direction",
 	"flex-col": "direction", "flex-col-reverse": "direction",
+
+	"underline": "decoration-line", "no-underline": "decoration-line",
+	"line-through": "decoration-line", "overline": "decoration-line",
 
 	"rounded": "rounded", "border": "border-w", "outline": "outline-w",
 	"outline-none": "outline-style", "outline-hidden": "outline-style",
@@ -45,6 +51,9 @@ var prefixes = []struct{ prefix, group string }{
 	{"rounded-t-", "rounded-t"}, {"rounded-r-", "rounded-r"},
 	{"rounded-b-", "rounded-b"}, {"rounded-l-", "rounded-l"},
 	{"leading-", "leading"},
+	{"mx-", "mx"}, {"my-", "my"}, {"mt-", "mt"}, {"mr-", "mr"},
+	{"mb-", "mb"}, {"ml-", "ml"}, {"ms-", "ms"}, {"me-", "me"}, {"m-", "m"},
+	{"grid-cols-", "grid-cols"},
 	{"cursor-", "cursor"},
 	{"opacity-", "opacity"},
 	{"outline-offset-", "outline-offset"},

@@ -1,0 +1,154 @@
+package ui
+
+import "strconv"
+
+templ accordion(props AccordionProps, attrs templ.Attributes) {
+	<div { attrs... }>
+		for _, item := range props.Items {
+			<details { props.itemAttributes(item)... }>
+				<summary class="gosh-summary">{ item.Title }</summary>
+				if item.Content != nil {
+					<div class="pt-2">
+						@item.Content
+					</div>
+				}
+				if item.Source != "" {
+					@lazyRegion(item.Source, item.Open)
+				}
+			</details>
+		}
+	</div>
+}
+
+templ numberField(props NumberFieldProps) {
+	<div { props.field().wrapper(props.Class)... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		<div class="flex items-center gap-2" x-data="goshStepper">
+			@stepButton(orDefault(props.DecreaseLabel, "Decrease"), "decrease", "−", props.ID, props.Disabled)
+			<input { props.inputAttributes()... }/>
+			@stepButton(orDefault(props.IncreaseLabel, "Increase"), "increase", "+", props.ID, props.Disabled)
+		</div>
+		@fieldMessages(props.field())
+	</div>
+}
+
+templ stepButton(label, binding, sign, controls string, disabled bool) {
+	<button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-10 px-4 text-base" aria-label={ label } aria-controls={ controls } disabled?={ disabled } x-bind={ binding } hidden>{ sign }</button>
+}
+
+templ sliderField(props SliderFieldProps) {
+	<div { props.field().wrapper(props.Class)... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		<div class="flex items-center gap-3" x-data="goshSlider">
+			<input { props.inputAttributes()... }/>
+			<output class="min-w-10 text-sm" for={ props.ID } x-text="value">{ strconv.Itoa(props.Value) }</output>
+		</div>
+		@fieldMessages(props.field())
+	</div>
+}
+
+templ tag(name, value, removeLabel string, disabled bool) {
+	<li class="gosh-tag">
+		<span>{ value }</span>
+		<input type="hidden" name={ name } value={ value } disabled?={ disabled }/>
+		<button type="button" class="gosh-link gosh-close" aria-label={ removeLabel + " " + value } disabled?={ disabled } x-bind="remove" hidden>&times;</button>
+	</li>
+}
+
+templ tagsField(props TagsFieldProps) {
+	<div { props.wrapperAttributes()... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		<ul class="flex flex-wrap gap-2 empty:hidden" x-ref="list" aria-live="polite">
+			for _, value := range props.Values {
+				@tag(props.Name, value, orDefault(props.RemoveLabel, "Remove"), props.Disabled)
+			}
+		</ul>
+		<template x-ref="template">
+			@tag(props.Name, "", orDefault(props.RemoveLabel, "Remove"), false)
+		</template>
+		<input { props.inputAttributes()... }/>
+		@fieldMessages(props.field())
+	</div>
+}
+
+templ copyButton(props CopyButtonProps) {
+	<span class="contents" x-data="goshCopy" data-text={ props.Text } data-label={ orDefault(props.Label, "Copy") } data-copied={ orDefault(props.Copied, "Copied") } data-failed={ orDefault(props.Failed, "Copy failed") }>
+		@button(props.Button) {
+			<span x-text="text" aria-live="polite">{ orDefault(props.Label, "Copy") }</span>
+		}
+	</span>
+}
+
+templ confirmDialog(props ConfirmDialogProps) {
+	<dialog id={ props.ID } class="gosh-dialog" role="alertdialog" aria-labelledby={ props.ID + "-title" } aria-describedby={ props.ID + "-message" }>
+		<h2 class="gosh-heading text-lg" id={ props.ID + "-title" }>{ props.Title }</h2>
+		<p class="pt-2" id={ props.ID + "-message" }>{ props.Message }</p>
+		<div class="flex flex-wrap justify-end gap-2 pt-4">
+			<button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-10 px-4 text-sm" command="close" commandfor={ props.ID } autofocus>{ orDefault(props.CancelLabel, "Cancel") }</button>
+			@button(props.confirm()) {
+				{ orDefault(props.ConfirmLabel, "Confirm") }
+			}
+		</div>
+	</dialog>
+}
+
+templ skeleton(label string, lines int, attrs templ.Attributes) {
+	<div { attrs... }>
+		<span class="sr-only">{ label }</span>
+		for i := range lines {
+			if i == lines-1 && lines > 1 {
+				<span class="gosh-skeleton w-2/3 animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
+			} else {
+				<span class="gosh-skeleton w-full animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
+			}
+		}
+	</div>
+}
+
+templ steps(props StepsProps, attrs templ.Attributes) {
+	<ol { attrs... }>
+		for i, item := range props.Items {
+			<li
+				class="gosh-step"
+				if i == props.Current {
+					aria-current="step"
+				}
+				if i < props.Current {
+					data-done
+				}
+			>
+				<span class="gosh-step-number" aria-hidden="true">
+					if i < props.Current {
+						✓
+					} else {
+						{ strconv.Itoa(i + 1) }
+					}
+				</span>
+				<span>{ item }</span>
+				if i < props.Current {
+					<span class="sr-only">{ orDefault(props.DoneLabel, "completed") }</span>
+				}
+			</li>
+		}
+	</ol>
+}
+
+templ stat(props StatProps, attrs templ.Attributes) {
+	<dl { attrs... }>
+		<dt class="text-sm text-muted">{ props.Label }</dt>
+		<dd class="text-2xl font-bold">{ props.Value }</dd>
+		if props.Help != "" {
+			<dd class="text-sm text-muted">{ props.Help }</dd>
+		}
+	</dl>
+}
+
+templ emptyState(props EmptyStateProps, attrs templ.Attributes) {
+	<div { attrs... }>
+		<p class="text-lg font-bold">{ props.Title }</p>
+		if props.Description != "" {
+			<p class="text-muted">{ props.Description }</p>
+		}
+		{ children... }
+	</div>
+}

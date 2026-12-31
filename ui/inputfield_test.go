@@ -16,7 +16,7 @@ func TestInputFieldMinimal(t *testing.T) {
 	assertHTML(t, InputField(field()),
 		`<div class="flex flex-col gap-stack-xs" id="email-field">`+
 			`<label class="gosh-label" for="email">E-mail</label> `+
-			`<input class="gosh-input" id="email" name="email" type="text"> </div>`)
+			`<input class="gosh-input" id="email" name="email" type="text"></div>`)
 }
 
 func TestInputFieldWithError(t *testing.T) {
@@ -33,7 +33,7 @@ func TestInputFieldWithError(t *testing.T) {
 		`<div class="flex flex-col gap-stack-xs" id="email-field">`+
 			`<label class="gosh-label" for="email">E-mail</label> `+
 			`<input aria-describedby="email-help email-error" aria-invalid="true" autocomplete="email"`+
-			` class="gosh-input" disabled hx-post="/email" id="email" name="email" required type="email" value="ana@"> `+
+			` class="gosh-input" disabled hx-post="/email" id="email" name="email" required type="email" value="ana@">`+
 			`<p class="gosh-help" id="email-help">Work address</p>`+
 			`<p class="gosh-error" id="email-error" role="alert">Invalid e-mail</p></div>`)
 }
@@ -57,6 +57,7 @@ func TestInputFieldInvalid(t *testing.T) {
 		{func(p *InputFieldProps) { p.Name = "" }, "Name is required"},
 		{func(p *InputFieldProps) { p.Label = " " }, "Label is required"},
 		{func(p *InputFieldProps) { p.Type = 99 }, "unknown type 99"},
+		{func(p *InputFieldProps) { p.Type, p.Value = InputPassword, "secret" }, "Value must be empty"},
 		{func(p *InputFieldProps) { p.Attrs = templ.Attributes{"class": 1} }, "class attribute"},
 		{func(p *InputFieldProps) { p.Attrs = templ.Attributes{"value": "x"} }, `attribute "value"`},
 	}

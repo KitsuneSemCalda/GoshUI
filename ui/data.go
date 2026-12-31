@@ -1,0 +1,81 @@
+package ui
+
+import (
+	"errors"
+	"strings"
+	"unicode"
+
+	"github.com/a-h/templ"
+)
+
+// TableProps configures a Table. Caption is required.
+type TableProps struct {
+	// Caption names the table. It is read by screen readers and not shown.
+	Caption string
+	// Class adds classes. They replace conflicting ones set by the component.
+	Class string
+	Attrs templ.Attributes
+}
+
+// Table renders a native table that scrolls sideways on narrow screens. Its
+// children are thead, tbody and tfoot.
+func Table(props TableProps) templ.Component {
+	errs := []error{checkClass(props.Attrs)}
+	if strings.TrimSpace(props.Caption) == "" {
+		errs = append(errs, errors.New("Caption is required to name the table"))
+	}
+	return validated("Table", errors.Join(errs...), table(props.Caption, styled(props.Attrs, props.Class, "gosh-table")))
+}
+
+// AvatarSize is the size of an Avatar. The zero value is AvatarMd.
+type AvatarSize int
+
+// Avatar sizes.
+const (
+	AvatarMd AvatarSize = iota
+	AvatarSm
+	AvatarLg
+)
+
+var avatarSizes = map[AvatarSize]string{
+	AvatarMd: "size-10 text-sm",
+	AvatarSm: "size-8 text-sm",
+	AvatarLg: "size-12 text-base",
+}
+
+// AvatarProps configures an Avatar. Name is required.
+type AvatarProps struct {
+	Name string
+	// Src is the picture. Without it, or if it fails to load, the initials of
+	// Name are shown.
+	Src  string
+	Size AvatarSize
+	// Class adds classes. They replace conflicting ones set by the component.
+	Class string
+	Attrs templ.Attributes
+}
+
+// initials returns the first letters of the first and last words of name.
+func initials(name string) string {
+	words := strings.Fields(name)
+	if len(words) == 0 {
+		return ""
+	}
+	first := func(word string) string { return string(unicode.ToUpper([]rune(word)[0])) }
+	if len(words) == 1 {
+		return first(words[0])
+	}
+	return first(words[0]) + first(words[len(words)-1])
+}
+
+// Avatar represents a person or account.
+func Avatar(props AvatarProps) templ.Component {
+	errs := []error{
+		checkKnown("size", props.Size, avatarSizes), checkClass(props.Attrs),
+		checkReserved(props.Attrs, "src", "alt", "role", "aria-label"),
+	}
+	if strings.TrimSpace(props.Name) == "" {
+		errs = append(errs, errors.New("Name is required to name the avatar"))
+	}
+	return validated("Avatar", errors.Join(errs...), avatar(props, styled(props.Attrs, props.Class, "gosh-avatar", avatarSizes[props.Size])))
+}

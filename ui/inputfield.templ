@@ -1,14 +1,25 @@
 package ui
 
 templ inputField(props InputFieldProps) {
-	<div { props.wrapperAttributes()... }>
+	<div { props.field().wrapper(props.Class)... }>
 		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
-		<input { props.inputAttributes()... }/>
-		if props.Help != "" {
-			<p class="gosh-help" id={ props.helpID() }>{ props.Help }</p>
+		if props.Reveal {
+			<div class="flex flex-col gap-stack-xs" x-data="goshReveal">
+				<input { props.inputAttributes()... }/>
+				<button type="button" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-8 px-3 text-sm self-start" aria-controls={ props.ID } aria-pressed="false" x-bind="toggle" hidden>{ orDefault(props.RevealLabel, "Show password") }</button>
+			</div>
+		} else {
+			<input { props.inputAttributes()... }/>
 		}
-		if props.Error != "" {
-			<p class="gosh-error" id={ props.errorID() } role="alert">{ props.Error }</p>
-		}
+		@fieldMessages(props.field())
 	</div>
+}
+
+templ fieldMessages(f formField) {
+	if f.help != "" {
+		<p class="gosh-help" id={ f.helpID() }>{ f.help }</p>
+	}
+	if f.err != "" {
+		<p class="gosh-error" id={ f.errorID() } role="alert">{ f.err }</p>
+	}
 }

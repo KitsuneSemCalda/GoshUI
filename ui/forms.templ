@@ -1,0 +1,56 @@
+package ui
+
+import "strconv"
+
+templ textareaField(props TextareaFieldProps) {
+	<div { props.field().wrapper(props.Class)... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		if props.MaxLength > 0 {
+			<div class="flex flex-col gap-stack-xs" x-data="goshCounter">
+				<textarea { props.textareaAttributes()... }>{ props.content() }</textarea>
+				<p class="gosh-help text-muted" id={ props.countID() }><span x-text="length">{ strconv.Itoa(props.count()) }</span>/{ strconv.Itoa(props.MaxLength) }</p>
+			</div>
+		} else {
+			<textarea { props.textareaAttributes()... }>{ props.content() }</textarea>
+		}
+		@fieldMessages(props.field())
+	</div>
+}
+
+templ selectField(props SelectFieldProps) {
+	<div { props.field().wrapper(props.Class)... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		<select { props.selectAttributes()... }>
+			if props.Placeholder != "" {
+				<option value="">{ props.Placeholder }</option>
+			}
+			for _, option := range props.Options {
+				<option value={ option.Value } selected?={ option.Value == props.Value && props.Value != "" } disabled?={ option.Disabled }>{ option.Label }</option>
+			}
+		</select>
+		@fieldMessages(props.field())
+	</div>
+}
+
+templ checkbox(props CheckboxProps, attrs templ.Attributes) {
+	<div { props.field().wrapper(props.Class)... }>
+		<div class="gosh-choice">
+			<input { attrs... }/>
+			<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		</div>
+		@fieldMessages(props.field())
+	</div>
+}
+
+templ radioGroup(props RadioGroupProps) {
+	<fieldset { props.fieldsetAttributes()... }>
+		<legend class="gosh-label">{ props.Label }</legend>
+		for i, option := range props.Options {
+			<div class="gosh-choice">
+				<input { props.radioAttributes(i, option)... }/>
+				<label for={ props.optionID(i) }>{ option.Label }</label>
+			</div>
+		}
+		@fieldMessages(props.field())
+	</fieldset>
+}

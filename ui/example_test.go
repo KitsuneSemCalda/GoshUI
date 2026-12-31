@@ -73,5 +73,5 @@ func ExampleInputField() {
 		Attrs: templ.Attributes{"hx-post": "/email", "hx-target": "#email-field", "hx-swap": "outerHTML"},
 	}))
 	// Output:
-	// <div class="flex flex-col gap-stack-xs" id="email-field"><label class="gosh-label" for="email">E-mail</label> <input aria-describedby="email-error" aria-invalid="true" class="gosh-input" hx-post="/email" hx-swap="outerHTML" hx-target="#email-field" id="email" name="email" type="email"> <p class="gosh-error" id="email-error" role="alert">Enter a valid e-mail.</p></div>
+	// <div class="flex flex-col gap-stack-xs" id="email-field"><label class="gosh-label" for="email">E-mail</label> <input aria-describedby="email-error" aria-invalid="true" class="gosh-input" hx-post="/email" hx-swap="outerHTML" hx-target="#email-field" id="email" name="email" type="email"><p class="gosh-error" id="email-error" role="alert">Enter a valid e-mail.</p></div>
 }

@@ -1,0 +1,106 @@
+package ui
+
+import "strconv"
+
+templ tabs(props TabsProps, attrs templ.Attributes) {
+	<div { attrs... }>
+		<div role="tablist" aria-label={ props.Label } class="gosh-list-nav">
+			for i, item := range props.Items {
+				<button
+					type="button"
+					role="tab"
+					class="gosh-tab"
+					x-bind="tab"
+					id={ props.tabID(i) }
+					aria-controls={ props.panelID(i) }
+					if i == props.Selected {
+						aria-selected="true"
+						tabindex="0"
+					} else {
+						aria-selected="false"
+						tabindex="-1"
+					}
+				>{ item.Label }</button>
+			}
+		</div>
+		for i, item := range props.Items {
+			<div role="tabpanel" class="gosh-tabpanel" x-bind="panel" id={ props.panelID(i) } aria-labelledby={ props.tabID(i) } tabindex="0" hidden?={ i != props.Selected } { props.panelAttributes(i)... }>
+				if item.Content != nil {
+					@item.Content
+				} else {
+					@Spinner(SpinnerProps{})
+				}
+			</div>
+		}
+	</div>
+}
+
+templ tooltip(props TooltipProps, trigger ButtonProps) {
+	<span class="gosh-tooltip" x-data="goshTooltip" x-bind="root">
+		@button(trigger) {
+			{ children... }
+		}
+		<span role="tooltip" id={ props.ID }>{ props.Text }</span>
+	</span>
+}
+
+templ menu(props MenuProps) {
+	<div class="contents" x-data="goshMenu">
+		@button(props.trigger()) {
+			{ props.Label }
+		}
+		<div id={ props.ID } class="gosh-popover gosh-menu" popover="auto" role="menu" aria-labelledby={ props.ID + "-trigger" } x-bind="list">
+			for _, item := range props.Items {
+				if item.Href != "" {
+					<a href={ templ.URL(item.Href) } { item.attributes()... }>{ item.Label }</a>
+				} else {
+					<button type="button" { item.attributes()... }>{ item.Label }</button>
+				}
+			}
+		</div>
+	</div>
+}
+
+templ combobox(props ComboboxProps) {
+	<div { props.wrapperAttributes()... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		<div class="gosh-combobox">
+			<input { props.inputAttributes()... }/>
+			<ul x-ref="list" x-bind="list" role="listbox" class="gosh-listbox" id={ props.listID() } aria-label={ props.Label } hidden>
+				@comboboxOptions(props.listID(), props.Options)
+			</ul>
+		</div>
+		<input { props.valueAttributes()... }/>
+		@fieldMessages(props.field())
+	</div>
+}
+
+templ comboboxOptions(listID string, options []Option) {
+	for i, option := range options {
+		<li
+			role="option"
+			class="gosh-option"
+			id={ listID + "-" + strconv.Itoa(i) }
+			data-value={ option.Value }
+			aria-selected="false"
+			if option.Disabled {
+				aria-disabled="true"
+			}
+		>{ option.Label }</li>
+	}
+}
+
+templ fileField(props FileFieldProps) {
+	<div { props.field().wrapper(props.Class)... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		if props.MaxSize > 0 {
+			<div class="flex flex-col gap-stack-xs" x-data="goshFile">
+				<input { props.inputAttributes()... }/>
+				<p class="gosh-error" role="alert" x-text="error"></p>
+			</div>
+		} else {
+			<input { props.inputAttributes()... }/>
+		}
+		@fieldMessages(props.field())
+	</div>
+}

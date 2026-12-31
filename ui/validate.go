@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"strings"
 
 	"github.com/a-h/templ"
 )
@@ -28,6 +29,12 @@ func checkKnown[K ~int, V any](field string, value K, known map[K]V) error {
 
 // checkClass reports an error if the class attribute cannot be merged.
 func checkClass(attrs templ.Attributes) error {
+	for name := range attrs {
+		// A second class attribute would escape the merge.
+		if name != "class" && strings.EqualFold(name, "class") {
+			return fmt.Errorf("write the attribute %q as class", name)
+		}
+	}
 	value, found := attrs["class"]
 	if !found {
 		return nil

@@ -1,0 +1,30 @@
+package ui
+
+templ dialog(props DialogProps, attrs templ.Attributes) {
+	<dialog { attrs... }>
+		<div class="flex items-start justify-between gap-4 pb-4">
+			<h2 class="gosh-heading text-lg" id={ props.titleID() }>{ props.Title }</h2>
+			<button type="button" class="gosh-link" command="close" commandfor={ props.ID } aria-label={ props.closeLabel() }>&times;</button>
+		</div>
+		{ children... }
+		if props.Source != "" {
+			@lazyRegion(props.Source, false)
+		}
+	</dialog>
+}
+
+templ popover(source string, attrs templ.Attributes) {
+	<div { attrs... }>
+		{ children... }
+		if source != "" {
+			@lazyRegion(source, false)
+		}
+	</div>
+}
+
+// lazyRegion receives content from the server, with a spinner meanwhile.
+templ lazyRegion(source string, visible bool) {
+	<div x-bind="region" { lazyAttributes(source, visible)... }>
+		@Spinner(SpinnerProps{Class: "htmx-indicator"})
+	</div>
+}

@@ -3,5 +3,8 @@ package ui
 templ button(props ButtonProps) {
 	<button { props.attributes()... }>
 		{ children... }
+		if props.Indicator {
+			<span class="htmx-indicator"><span class="gosh-spinner" aria-hidden="true"></span></span>
+		}
 	</button>
 }
