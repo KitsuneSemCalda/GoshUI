@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: jdx/mise-action@v5
+
+      - name: Generated files are up to date
+        run: |
+          templ generate
+          (cd test && templ generate)
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+
+      - name: Format
+        run: |
+          gofmt -l .
+          test -z "$(gofmt -l .)"
+
+      - name: Vet
+        run: |
+          go vet ./...
+          cd test && go vet -tags e2e ./...
+
+      - name: Install Chromium
+        working-directory: test
+        run: go run github.com/mxschmitt/playwright-go/cmd/playwright install --with-deps chromium
+
+      - name: Unit, integration and end-to-end tests
+        run: mise run test:all
