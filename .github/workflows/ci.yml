@@ -26,6 +26,7 @@ jobs:
         run: |
           templ generate
           (cd test && templ generate)
+          (cd examples && templ generate)
           git status --porcelain
           test -z "$(git status --porcelain)"
 
@@ -37,11 +38,23 @@ jobs:
       - name: Vet
         run: |
           go vet ./...
+          (cd examples && go vet ./...)
           cd test && go vet -tags e2e ./...
 
-      - name: Install Chromium
+      - name: Known vulnerabilities
+        run: |
+          go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+          cd examples && go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+      - name: Install browsers
         working-directory: test
-        run: go run github.com/mxschmitt/playwright-go/cmd/playwright install --with-deps chromium
+        run: go run github.com/mxschmitt/playwright-go/cmd/playwright install --with-deps chromium firefox webkit
 
       - name: Unit, integration and end-to-end tests
         run: mise run test:all
+
+      - name: End-to-end tests in Firefox
+        run: GOSHUI_BROWSER=firefox mise run test:e2e
+
+      - name: End-to-end tests in WebKit
+        run: GOSHUI_BROWSER=webkit mise run test:e2e
