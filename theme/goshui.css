@@ -24,6 +24,7 @@
     --gosh-color-on-primary: #ffffff;
     --gosh-color-border: #737373;
     --gosh-color-focus: #005fcc;
+    --gosh-color-danger: #b91c1c;
     --gosh-color-primary-hover: color-mix(in srgb, var(--gosh-color-primary) 85%, var(--gosh-color-background));
 
     /* Spacing */
@@ -88,6 +89,7 @@
   --color-on-primary: var(--gosh-color-on-primary);
   --color-border: var(--gosh-color-border);
   --color-focus: var(--gosh-color-focus);
+  --color-danger: var(--gosh-color-danger);
 
   --spacing-1: var(--gosh-space-1);
   --spacing-2: var(--gosh-space-2);
@@ -153,6 +155,8 @@
     align-items: center;
     justify-content: center;
     gap: var(--gosh-space-2);
+    padding-block: var(--gosh-space-1);
+    text-align: center;
     border-width: 1px;
     border-radius: var(--gosh-radius-md);
     font-weight: var(--gosh-font-weight-medium);
@@ -174,7 +178,42 @@
     cursor: pointer;
   }
 
+  .gosh-label {
+    font-weight: var(--gosh-font-weight-medium);
+  }
+
+  .gosh-input {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: var(--gosh-space-2) var(--gosh-space-3);
+    border: 1px solid var(--gosh-color-border);
+    border-radius: var(--gosh-radius-md);
+    background-color: var(--gosh-color-background);
+    color: var(--gosh-color-foreground);
+    font-size: var(--gosh-text-base);
+
+    &[aria-invalid="true"] {
+      border-width: 2px;
+      border-color: var(--gosh-color-danger);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .gosh-help,
+  .gosh-error {
+    font-size: var(--gosh-text-sm);
+  }
+
+  .gosh-error {
+    color: var(--gosh-color-danger);
+  }
+
   .gosh-button:focus-visible,
+  .gosh-input:focus-visible,
   .gosh-summary:focus-visible {
     outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
     outline-offset: var(--gosh-focus-offset);

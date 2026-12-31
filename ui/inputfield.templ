@@ -1,0 +1,14 @@
+package ui
+
+templ inputField(props InputFieldProps) {
+	<div { props.wrapperAttributes()... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		<input { props.inputAttributes()... }/>
+		if props.Help != "" {
+			<p class="gosh-help" id={ props.helpID() }>{ props.Help }</p>
+		}
+		if props.Error != "" {
+			<p class="gosh-error" id={ props.errorID() } role="alert">{ props.Error }</p>
+		}
+	</div>
+}

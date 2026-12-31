@@ -51,7 +51,7 @@ browser  <->  presentation (Go + Templ)  <->  logic API (Go, Rails or other)  <-
 
 ## Current state
 
-Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the components are `Box`, `Stack`, `Button` and `Disclosure`.
+Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the components are `Box`, `Stack`, `Button`, `Disclosure` and `InputField`.
 
 | Path | Content |
 | --- | --- |
@@ -103,6 +103,8 @@ Tailwind runs through the standalone CLI, without Node. Applications run `go mod
 - Style through design tokens and semantic tokens, not hardcoded colors or spacing.
 - Write Tailwind class names in full. Classes assembled from string fragments are not detected by Tailwind.
 
+Forms with HTMX: the server answers with the whole `InputField`, swapped with `hx-target="#<id>-field"` and `hx-swap="outerHTML"`. HTMX does not swap 4xx responses by default, so return validation errors with status 200 or configure HTMX to swap them.
+
 ## Accessibility
 
 Accessibility is a requirement for a component to be complete:
@@ -116,6 +118,25 @@ Accessibility is a requirement for a component to be complete:
 
 - Test the rendered HTML of each component, including variants and accessibility attributes.
 - Run the tests before reporting a change as done.
+
+## Definition of Done
+
+A component is done only when it meets all of these:
+
+| Criterion | How to check |
+| --- | --- |
+| Renders correctly on the server | HTML tests |
+| Semantically valid HTML | Review of the rendered output |
+| Documented Go API | Doc comments on every exported name |
+| Works with theming | Only semantic tokens; no palette colors |
+| Keyboard navigation, when applicable | Native elements; check focus in a browser |
+| Responsive behavior | Check at 320px wide |
+| Survives HTMX DOM replacement | No client-side setup; stable ids; state comes from props |
+| Usage example | `Example` function with `Output` in `ui/example_test.go` |
+| Automated tests | `go test ./...` |
+| No unnecessary dependencies | Review of `go.mod` |
+
+Report any criterion that was not checked.
 
 ## Git
 

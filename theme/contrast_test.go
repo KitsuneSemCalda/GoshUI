@@ -50,6 +50,8 @@ func TestContrast(t *testing.T) {
 		{"border", "background", 3},
 		{"focus", "background", 3},
 		{"focus", "surface", 3},
+		{"danger", "background", 4.5},
+		{"danger", "surface", 4.5},
 	}
 	for _, pair := range pairs {
 		if colors[pair.front] == "" || colors[pair.back] == "" {

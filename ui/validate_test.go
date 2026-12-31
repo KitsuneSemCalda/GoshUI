@@ -50,7 +50,7 @@ func TestStylesheet(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{".gosh-button", ".gosh-summary"} {
+	for _, name := range []string{".gosh-button", ".gosh-summary", ".gosh-label", ".gosh-input", ".gosh-help", ".gosh-error"} {
 		if !strings.Contains(string(css), name) {
 			t.Errorf("%s is not defined", name)
 		}
