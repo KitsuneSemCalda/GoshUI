@@ -1,0 +1,46 @@
+package main
+
+import (
+	"time"
+
+	"github.com/KitsuneSemCalda/GoshUI/secure"
+	"github.com/KitsuneSemCalda/GoshUI/ui"
+)
+
+// layout is the shell shared by the pages.
+templ layout(theme, path, title string) {
+	<!DOCTYPE html>
+	<html lang="en" data-theme={ theme }>
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<meta name="htmx-config" content={ secure.HTMXConfig }/>
+			<title>{ title } · GoshUI example</title>
+			<link rel="icon" href="data:,"/>
+			<link rel="stylesheet" href="/static/app.css"/>
+			<script src="/static/htmx.min.js" defer></script>
+			<script src="/static/goshui.js" defer></script>
+			<script src="/static/alpine.min.js" defer></script>
+		</head>
+		<body class="bg-background text-foreground py-4">
+			@ui.Container(ui.ContainerProps{Size: ui.ContainerMd}) {
+				@ui.Stack(ui.StackProps{Gap: ui.GapLg}) {
+					@ui.TabNav(ui.NavProps{Label: "Sections", Items: nav(path)})
+					@ui.Stack(ui.StackProps{As: ui.AsMain}) {
+						@ui.Heading(ui.HeadingProps{Level: ui.H1}) {
+							{ title }
+						}
+						{ children... }
+					}
+				}
+			}
+			@ui.ToastRegion(ui.ToastRegionProps{ID: "toasts"})
+		</body>
+	</html>
+}
+
+templ notify(status ui.Status, message string) {
+	@ui.Toast(ui.ToastProps{Region: "toasts", Status: status, Duration: 6 * time.Second}) {
+		{ message }
+	}
+}

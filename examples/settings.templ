@@ -1,0 +1,78 @@
+package main
+
+import (
+	"github.com/KitsuneSemCalda/GoshUI/ui"
+)
+
+// settingsPage saves each control as soon as it changes.
+templ settingsPage(theme string) {
+	@layout(theme, "/settings", "Settings") {
+		@ui.Tabs(ui.TabsProps{ID: "settings", Label: "Settings", Items: []ui.Tab{
+			{Label: "Preferences", Content: preferences(theme)},
+			{Label: "Profile", Content: profile()},
+			{Label: "Activity", Source: "/settings/activity"},
+		}})
+	}
+}
+
+templ preferences(theme string) {
+	@ui.Grid(ui.GridProps{Columns: ui.TwoColumns}) {
+		@ui.Card(ui.CardProps{As: ui.AsSection}) {
+			@ui.CardHeader(ui.SlotProps{}) {
+				@ui.Heading(ui.HeadingProps{}) {
+					Appearance
+				}
+			}
+			@ui.SelectField(ui.SelectFieldProps{
+				ID: "theme", Name: "theme", Label: "Theme", Options: themes, Value: theme,
+				Attrs: templ.Attributes{"hx-post": "/settings/theme", "hx-swap": "none"},
+			})
+		}
+		@ui.Card(ui.CardProps{As: ui.AsSection}) {
+			@ui.CardHeader(ui.SlotProps{}) {
+				@ui.Heading(ui.HeadingProps{}) {
+					Notifications
+				}
+			}
+			@ui.Switch(ui.CheckboxProps{
+				ID: "alerts", Name: "alerts", Label: "E-mail alerts",
+				Attrs: templ.Attributes{"hx-post": "/settings/alerts", "hx-swap": "none"},
+			})
+			@ui.Progress(ui.ProgressProps{Label: "Profile completion", Value: 60})
+		}
+	}
+}
+
+// profile uploads a picture and searches the cities on the server.
+templ profile() {
+	<form hx-post="/settings/profile" hx-encoding="multipart/form-data" hx-swap="none">
+		@ui.Stack(ui.StackProps{}) {
+			@ui.Combobox(ui.ComboboxProps{ID: "city", Name: "city", Label: "City", Source: "/cities", Help: "Type to search."})
+			@ui.FileField(ui.FileFieldProps{ID: "photo", Name: "photo", Label: "Photo", Accept: "image/*", Help: "Up to 1 MB.", MaxSize: maxPhoto})
+			@ui.Tooltip(ui.TooltipProps{ID: "save-hint", Text: "The photo is not stored"}, ui.ButtonProps{Type: ui.TypeSubmit}) {
+				Save profile
+			}
+		}
+	</form>
+}
+
+// activity is only rendered when its tab is opened.
+templ activity(entries []string) {
+	<ul class="flex flex-col gap-stack-sm">
+		for _, entry := range entries {
+			<li class="border-b border-border pb-2">{ entry }</li>
+		}
+	</ul>
+}
+
+templ profileSaved(status ui.Status, message string) {
+	@notify(status, message)
+}
+
+templ alertsSaved(on bool) {
+	if on {
+		@notify(ui.StatusSuccess, "Alerts turned on.")
+	} else {
+		@notify(ui.StatusInfo, "Alerts turned off.")
+	}
+}

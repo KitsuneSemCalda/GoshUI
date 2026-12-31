@@ -1,0 +1,35 @@
+package main
+
+import (
+	"github.com/KitsuneSemCalda/GoshUI/ui"
+)
+
+// dashboardPage gathers figures, lazy content and small controls.
+templ dashboardPage(theme string) {
+	@layout(theme, "/dashboard", "Dashboard") {
+		@ui.Steps(ui.StepsProps{Items: []string{"Account", "Team", "Done"}, Current: 1})
+		@ui.Grid(ui.GridProps{Columns: ui.ThreeColumns}) {
+			@ui.Stat(ui.StatProps{Label: "Users", Value: "7"})
+			@ui.Stat(ui.StatProps{Label: "Teams", Value: "2"})
+			@ui.Stat(ui.StatProps{Label: "Invites", Value: "0", Help: "none pending"})
+		}
+		@ui.Skeleton(ui.SkeletonProps{Source: "/settings/activity"})
+		@ui.NumberField(ui.NumberFieldProps{ID: "seats", Name: "seats", Label: "Seats", Value: 5, Min: 1, Max: 50})
+		@ui.SliderField(ui.SliderFieldProps{ID: "quota", Name: "quota", Label: "Storage quota", Value: 40})
+		@ui.TagsField(ui.TagsFieldProps{ID: "labels", Name: "label", Label: "Labels", Values: []string{"beta"}, Help: "Press Enter or comma to add."})
+		@ui.CopyButton(ui.CopyButtonProps{Text: "INVITE-2026", Label: "Copy invite code", Button: ui.ButtonProps{Variant: ui.Outline}})
+		@ui.Accordion(ui.AccordionProps{ID: "help", Items: []ui.AccordionItem{
+			{Title: "Recent activity", Source: "/settings/activity"},
+			{Title: "Who can invite?", Content: answer()},
+		}})
+		@ui.EmptyState(ui.EmptyStateProps{Title: "No invoices", Description: "They appear after the first payment."}) {
+			@ui.ButtonLink(ui.LinkProps{Href: "/signup"}, ui.Solid, ui.ButtonMd) {
+				Choose a plan
+			}
+		}
+	}
+}
+
+templ answer() {
+	<p>Administrators.</p>
+}

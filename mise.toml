@@ -22,6 +22,22 @@ description = "End-to-end tests in Chromium"
 dir = "test"
 run = "go test -count=1 -tags e2e ./e2e/..."
 
+[tasks."example:css"]
+description = "Build the stylesheet of the example application"
+dir = "examples"
+run = "tailwindcss -i app.css -o static/app.css --minify"
+
+[tasks.example]
+description = "Run the example application on http://127.0.0.1:8080"
+depends = ["example:css"]
+dir = "examples"
+run = "go run ."
+
+[tasks."test:examples"]
+description = "Tests of the example application"
+dir = "examples"
+run = "go test -race ./..."
+
 [tasks."test:all"]
-description = "Unit, integration and end-to-end tests"
-depends = ["test", "test:integration", "test:e2e"]
+description = "Unit, integration, end-to-end and example tests"
+depends = ["test", "test:integration", "test:e2e", "test:examples"]

@@ -1,0 +1,7 @@
+/*
+ * Inside this repository the theme is one folder up. An application imports it
+ * from vendor/github.com/KitsuneSemCalda/GoshUI/theme/goshui.css.
+ */
+@import "tailwindcss" source(none);
+@import "../theme/goshui.css";
+@source "./*.templ";

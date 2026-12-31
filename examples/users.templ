@@ -1,0 +1,137 @@
+package main
+
+import (
+	"strconv"
+
+	"github.com/KitsuneSemCalda/GoshUI/ui"
+)
+
+// usersPage is a CRUD screen: search, paginate, create in a dialog and delete.
+templ usersPage(theme string, data userList) {
+	@layout(theme, "/", "Users") {
+		@ui.Stack(ui.StackProps{Class: "sm:flex-row", Align: ui.AlignEnd, Justify: ui.JustifyBetween}) {
+			@ui.InputField(ui.InputFieldProps{
+				ID: "q", Name: "q", Label: "Search", Type: ui.InputSearch, Value: data.Query,
+				Class: "w-full",
+				Attrs: templ.Attributes{
+					"hx-get": "/", "hx-target": "#users", "hx-swap": "outerHTML",
+					"hx-trigger": "input changed delay:300ms, search",
+				},
+			})
+			@ui.DialogTrigger("new-user", ui.ButtonProps{Class: "shrink-0"}) {
+				New user
+			}
+		}
+		@userTable(data)
+		@newUserDialog(nil)
+	}
+}
+
+// userTable is the fragment that search, pagination, create and delete replace.
+templ userTable(data userList) {
+	@ui.Stack(ui.StackProps{Attrs: templ.Attributes{"id": "users"}}) {
+		if len(data.Users) == 0 {
+			@ui.Alert(ui.AlertProps{}) {
+				No users match the search.
+			}
+		} else {
+			@ui.Table(ui.TableProps{Caption: "Users"}) {
+				<thead>
+					<tr>
+						<th scope="col">Name</th>
+						<th scope="col">Role</th>
+						<th scope="col"><span class="sr-only">Actions</span></th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, user := range data.Users {
+						<tr>
+							<td>
+								@ui.Stack(ui.StackProps{Direction: ui.Row, Gap: ui.GapSm, Align: ui.AlignCenter}) {
+									@ui.Avatar(ui.AvatarProps{Name: user.Name, Size: ui.AvatarSm})
+									<div>
+										<div>{ user.Name }</div>
+										@ui.Text(ui.TextProps{Size: ui.TextSm, Tone: ui.ToneMuted}) {
+											{ user.Email }
+										}
+									</div>
+								}
+							</td>
+							<td>
+								@ui.Badge(ui.BadgeProps{}) {
+									{ user.Role }
+								}
+							</td>
+							<td>
+								@rowActions(user)
+							</td>
+						</tr>
+					}
+				</tbody>
+			}
+			@ui.Pagination(ui.PaginationProps{
+				Page: data.Page, Pages: data.Pages, URL: data.url,
+				// The links become HTMX requests that replace the table.
+				Target: "users",
+			})
+		}
+	}
+}
+
+// rowActions is the menu of one user.
+templ rowActions(user User) {
+	@ui.Menu(ui.MenuProps{
+		ID: "user-" + strconv.Itoa(user.ID), Label: "Actions",
+		Button: ui.ButtonProps{
+			Variant: ui.Ghost, Size: ui.ButtonSm,
+			Attrs: templ.Attributes{"aria-label": "Actions for " + user.Name},
+		},
+		Items: []ui.MenuItem{
+			{Label: "Send e-mail", Href: "mailto:" + user.Email},
+			{Label: "Delete", Attrs: templ.Attributes{
+				"hx-delete":  "/users/" + strconv.Itoa(user.ID),
+				"hx-confirm": "Delete " + user.Name + "?",
+				"hx-target":  "#users",
+				"hx-swap":    "outerHTML",
+			}},
+		},
+	})
+}
+
+// newUserDialog holds the create form. Passing hx-swap-oob replaces the one in
+// the page, which also closes it.
+templ newUserDialog(attrs templ.Attributes) {
+	@ui.Dialog(ui.DialogProps{ID: "new-user", Title: "New user", Attrs: attrs}) {
+		<form hx-post="/users" hx-target="#new-user-fields" hx-swap="outerHTML">
+			@userFields(userForm{})
+			@ui.Stack(ui.StackProps{Direction: ui.Row, Justify: ui.JustifyEnd, Gap: ui.GapSm, Class: "mt-4"}) {
+				@ui.DialogClose("new-user", ui.ButtonProps{Variant: ui.Outline}) {
+					Cancel
+				}
+				@ui.Button(ui.ButtonProps{Type: ui.TypeSubmit}) {
+					Create
+				}
+			}
+		</form>
+	}
+}
+
+// userFields comes back with the errors of the logic API.
+templ userFields(form userForm) {
+	@ui.Stack(ui.StackProps{Attrs: templ.Attributes{"id": "new-user-fields"}}) {
+		@ui.InputField(ui.InputFieldProps{ID: "name", Name: "name", Label: "Name", Value: form.Name, Error: form.Errors["name"]})
+		@ui.InputField(ui.InputFieldProps{ID: "email", Name: "email", Label: "E-mail", Type: ui.InputEmail, Value: form.Email, Error: form.Errors["email"]})
+		@ui.SelectField(ui.SelectFieldProps{ID: "role", Name: "role", Label: "Role", Options: roles, Value: form.Role, Placeholder: "Choose", Error: form.Errors["role"]})
+	}
+}
+
+templ userCreated(data userList) {
+	@userTable(data)
+	@newUserDialog(templ.Attributes{"hx-swap-oob": "true"})
+	@notify(ui.StatusSuccess, "User created.")
+}
+
+templ userDeleted(data userList) {
+	@userTable(data)
+	@notify(ui.StatusSuccess, "User deleted.")
+}

@@ -1,0 +1,54 @@
+package main
+
+import (
+	"github.com/KitsuneSemCalda/GoshUI/ui"
+)
+
+// signupPage is a form validated on the server.
+templ signupPage(theme string) {
+	@layout(theme, "/signup", "Sign up") {
+		@signupForm(signup{})
+	}
+}
+
+// signupName is checked by the server as soon as it changes.
+templ signupName(value, message string) {
+	@ui.InputField(ui.InputFieldProps{
+		ID: "name", Name: "name", Label: "Name", Value: value, Error: message,
+		ValidateURL: "/signup/name", Attrs: templ.Attributes{"autocomplete": "name"},
+	})
+}
+
+// signupForm replaces itself with the answer. The password is never sent back.
+templ signupForm(form signup) {
+	@ui.Card(ui.CardProps{Attrs: templ.Attributes{"id": "signup"}}) {
+		if form.Done {
+			@ui.Alert(ui.AlertProps{Status: ui.StatusSuccess}) {
+				Welcome, { form.Name }. Your account is ready.
+			}
+		} else {
+			<form hx-post="/signup" hx-target="#signup" hx-swap="outerHTML">
+				@ui.Stack(ui.StackProps{}) {
+					@signupName(form.Name, form.Errors["name"])
+					@ui.InputField(ui.InputFieldProps{
+						ID: "password", Name: "password", Label: "Password", Type: ui.InputPassword, Reveal: true,
+						Help: "At least 8 characters.", Error: form.Errors["password"],
+						Attrs: templ.Attributes{"autocomplete": "new-password"},
+					})
+					@ui.TextareaField(ui.TextareaFieldProps{ID: "about", Name: "about", Label: "About you", Value: form.About, MaxLength: 200, Error: form.Errors["about"]})
+					@ui.RadioGroup(ui.RadioGroupProps{ID: "plan", Name: "plan", Label: "Plan", Options: plans, Value: form.Plan})
+					@ui.Checkbox(ui.CheckboxProps{ID: "terms", Name: "terms", Label: "I accept the terms", Checked: form.Terms, Error: form.Errors["terms"]})
+					@ui.Disclosure(ui.DisclosureProps{}) {
+						@ui.DisclosureSummary(ui.DisclosureSummaryProps{}) {
+							Read the terms
+						}
+						<p>This is an example. Nothing is stored.</p>
+					}
+					@ui.Button(ui.ButtonProps{Type: ui.TypeSubmit, Indicator: true}) {
+						Create account
+					}
+				}
+			</form>
+		}
+	}
+}
