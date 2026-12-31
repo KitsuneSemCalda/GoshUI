@@ -19,8 +19,8 @@ func TestButtonOptions(t *testing.T) {
 		props ButtonProps
 		want  []string
 	}{
-		{"outline", ButtonProps{Variant: Outline}, []string{"border-primary", "text-primary"}},
-		{"ghost", ButtonProps{Variant: Ghost}, []string{"border-transparent", "hover:bg-primary-subtle"}},
+		{"outline", ButtonProps{Variant: Outline}, []string{"border-border", "text-foreground"}},
+		{"ghost", ButtonProps{Variant: Ghost}, []string{"border-transparent", "hover:bg-surface"}},
 		{"small", ButtonProps{Size: ButtonSm}, []string{"min-h-8", "px-3"}},
 		{"large", ButtonProps{Size: ButtonLg}, []string{"min-h-12", "text-base"}},
 		{"submit", ButtonProps{Type: TypeSubmit}, []string{`type="submit"`}},
@@ -48,7 +48,7 @@ func TestButtonOverrides(t *testing.T) {
 			t.Errorf("unexpected %q in %s", gone, got)
 		}
 	}
-	for _, kept := range []string{"bg-red-700", "px-8", "hover:bg-primary-hover", "text-sm", "text-primary-fg"} {
+	for _, kept := range []string{"bg-red-700", "px-8", "hover:bg-primary-hover", "text-sm", "text-on-primary"} {
 		if !strings.Contains(got, kept) {
 			t.Errorf("missing %q in %s", kept, got)
 		}

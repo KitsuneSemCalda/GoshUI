@@ -72,7 +72,15 @@ Commit the generated `*_templ.go` files: applications that import the module nee
 
 Tailwind runs through the standalone CLI, without Node. Applications run `go mod vendor` and import `vendor/github.com/KitsuneSemCalda/GoshUI/theme/goshui.css` after `tailwindcss`.
 
-Color tokens assume a light page background; there is no dark theme yet. Add every new text color pair to `theme/contrast_test.go`.
+## Foundation
+
+`theme/goshui.css` defines the visual vocabulary: colors, spacing, typography, radius, elevation, motion, breakpoints, focus and layers.
+
+- Tokens are `--gosh-*` properties, mapped to Tailwind utilities with `@theme inline`. Breakpoints are the exception, declared in `@theme`.
+- Components use semantic color tokens (`bg-primary`, `text-on-primary`, `border-border`), never palette colors such as `bg-blue-700`.
+- Brand palettes belong to the consuming application, which overrides the `--gosh-color-*` properties.
+- A brand overrides `primary` together with `on-primary`. Text on the page background uses `foreground`, not `primary`, which may be too light to read there.
+- The default theme is light; there is no dark theme yet. Add every new color pair to `theme/contrast_test.go`.
 
 ## Class merging
 

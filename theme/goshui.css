@@ -1,29 +1,146 @@
 /*
- * GoshUI design tokens and structural component styles. Run "go mod vendor" and import after Tailwind, with a
- * path relative to your stylesheet:
+ * GoshUI foundation and structural component styles. Run "go mod vendor" and
+ * import after Tailwind, with a path relative to your stylesheet:
  *
  *   @import "tailwindcss";
  *   @import "./vendor/github.com/KitsuneSemCalda/GoshUI/theme/goshui.css";
  *
- * Override a token by redeclaring it in your own @theme block.
+ * Retheme by redeclaring --gosh-* properties in your own :root rule. Keep brand
+ * palettes in your application.
  */
 
 /* Make Tailwind scan the components for class names. */
 @source "../ui";
 @source not "../ui/**/*_test.go";
 
-@theme {
-  /* Colors assume a light page background. */
-  --color-primary: #1d4ed8;
-  --color-primary-hover: #1e40af;
-  --color-primary-fg: #ffffff;
-  --color-primary-subtle: #eff6ff;
+/* Declared in a layer so that an application's own :root rules always win. */
+@layer theme {
+  :root {
+    /* Colors: semantic tokens for a light theme. */
+    --gosh-color-background: #ffffff;
+    --gosh-color-surface: #f5f5f5;
+    --gosh-color-foreground: #171717;
+    --gosh-color-primary: #171717;
+    --gosh-color-on-primary: #ffffff;
+    --gosh-color-border: #737373;
+    --gosh-color-focus: #005fcc;
+    --gosh-color-primary-hover: color-mix(in srgb, var(--gosh-color-primary) 85%, var(--gosh-color-background));
 
-  --spacing-stack-xs: 0.25rem;
-  --spacing-stack-sm: 0.5rem;
-  --spacing-stack-md: 1rem;
-  --spacing-stack-lg: 1.5rem;
-  --spacing-stack-xl: 2rem;
+    /* Spacing */
+    --gosh-space-1: 0.25rem;
+    --gosh-space-2: 0.5rem;
+    --gosh-space-3: 0.75rem;
+    --gosh-space-4: 1rem;
+    --gosh-space-6: 1.5rem;
+    --gosh-space-8: 2rem;
+
+    /* Typography */
+    --gosh-font-sans: ui-sans-serif, system-ui, sans-serif;
+    --gosh-font-mono: ui-monospace, monospace;
+    --gosh-text-sm: 0.875rem;
+    --gosh-text-base: 1rem;
+    --gosh-text-lg: 1.125rem;
+    --gosh-text-xl: 1.25rem;
+    --gosh-text-2xl: 1.5rem;
+    --gosh-font-weight-normal: 400;
+    --gosh-font-weight-medium: 500;
+    --gosh-font-weight-bold: 700;
+
+    /* Radius */
+    --gosh-radius-sm: 0.25rem;
+    --gosh-radius-md: 0.5rem;
+    --gosh-radius-lg: 1rem;
+
+    /* Elevation */
+    --gosh-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+    --gosh-shadow-md: 0 4px 8px rgb(0 0 0 / 0.12);
+    --gosh-shadow-lg: 0 12px 24px rgb(0 0 0 / 0.16);
+
+    /* Motion */
+    --gosh-motion-fast: 100ms;
+    --gosh-motion-normal: 200ms;
+    --gosh-motion-slow: 300ms;
+    --gosh-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+    /* Focus */
+    --gosh-focus-width: 2px;
+    --gosh-focus-offset: 2px;
+
+    /* Layers */
+    --gosh-layer-dropdown: 1000;
+    --gosh-layer-sticky: 1100;
+    --gosh-layer-overlay: 1200;
+    --gosh-layer-modal: 1300;
+    --gosh-layer-toast: 1400;
+  }
+}
+
+/*
+ * Exposes the tokens as Tailwind utilities. "inline" makes the utilities read
+ * the --gosh-* property, so overriding it takes effect.
+ */
+@theme inline {
+  --color-background: var(--gosh-color-background);
+  --color-surface: var(--gosh-color-surface);
+  --color-foreground: var(--gosh-color-foreground);
+  --color-primary: var(--gosh-color-primary);
+  --color-primary-hover: var(--gosh-color-primary-hover);
+  --color-on-primary: var(--gosh-color-on-primary);
+  --color-border: var(--gosh-color-border);
+  --color-focus: var(--gosh-color-focus);
+
+  --spacing-1: var(--gosh-space-1);
+  --spacing-2: var(--gosh-space-2);
+  --spacing-3: var(--gosh-space-3);
+  --spacing-4: var(--gosh-space-4);
+  --spacing-6: var(--gosh-space-6);
+  --spacing-8: var(--gosh-space-8);
+  --spacing-stack-xs: var(--gosh-space-1);
+  --spacing-stack-sm: var(--gosh-space-2);
+  --spacing-stack-md: var(--gosh-space-4);
+  --spacing-stack-lg: var(--gosh-space-6);
+  --spacing-stack-xl: var(--gosh-space-8);
+
+  --font-sans: var(--gosh-font-sans);
+  --font-mono: var(--gosh-font-mono);
+  --text-sm: var(--gosh-text-sm);
+  --text-base: var(--gosh-text-base);
+  --text-lg: var(--gosh-text-lg);
+  --text-xl: var(--gosh-text-xl);
+  --text-2xl: var(--gosh-text-2xl);
+  --font-weight-normal: var(--gosh-font-weight-normal);
+  --font-weight-medium: var(--gosh-font-weight-medium);
+  --font-weight-bold: var(--gosh-font-weight-bold);
+
+  --radius-sm: var(--gosh-radius-sm);
+  --radius-md: var(--gosh-radius-md);
+  --radius-lg: var(--gosh-radius-lg);
+
+  --shadow-sm: var(--gosh-shadow-sm);
+  --shadow-md: var(--gosh-shadow-md);
+  --shadow-lg: var(--gosh-shadow-lg);
+
+  --transition-duration-fast: var(--gosh-motion-fast);
+  --transition-duration-normal: var(--gosh-motion-normal);
+  --transition-duration-slow: var(--gosh-motion-slow);
+  --ease-standard: var(--gosh-ease-standard);
+
+  --z-index-dropdown: var(--gosh-layer-dropdown);
+  --z-index-sticky: var(--gosh-layer-sticky);
+  --z-index-overlay: var(--gosh-layer-overlay);
+  --z-index-modal: var(--gosh-layer-modal);
+  --z-index-toast: var(--gosh-layer-toast);
+}
+
+/*
+ * Breakpoints are not --gosh-* properties because media queries cannot read
+ * them. Override them in your own @theme block.
+ */
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
 }
 
 /*
@@ -35,26 +152,31 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--spacing) * 2);
+    gap: var(--gosh-space-2);
     border-width: 1px;
-    border-radius: var(--radius-md);
-    font-weight: var(--font-weight-medium);
+    border-radius: var(--gosh-radius-md);
+    font-weight: var(--gosh-font-weight-medium);
     cursor: pointer;
+    transition: background-color var(--gosh-motion-fast) var(--gosh-ease-standard);
 
     &:disabled {
       cursor: not-allowed;
       opacity: 0.5;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .gosh-summary {
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--gosh-font-weight-medium);
     cursor: pointer;
   }
 
   .gosh-button:focus-visible,
   .gosh-summary:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+    outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
+    outline-offset: var(--gosh-focus-offset);
   }
 }

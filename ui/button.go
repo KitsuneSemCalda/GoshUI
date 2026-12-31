@@ -41,9 +41,9 @@ const (
 // Class names are written in full so that Tailwind can detect them.
 var (
 	buttonVariants = map[ButtonVariant]string{
-		Solid:   "border-transparent bg-primary text-primary-fg hover:bg-primary-hover",
-		Outline: "border-primary text-primary hover:bg-primary-subtle",
-		Ghost:   "border-transparent text-primary hover:bg-primary-subtle",
+		Solid:   "border-transparent bg-primary text-on-primary hover:bg-primary-hover",
+		Outline: "border-border text-foreground hover:bg-surface",
+		Ghost:   "border-transparent text-foreground hover:bg-surface",
 	}
 	buttonSizes = map[ButtonSize]string{
 		ButtonMd: "min-h-10 px-4 text-sm",
