@@ -1,5 +1,5 @@
 [tools]
-go = "latest"
+go = "1.27.5"
 "aqua:a-h/templ" = "0.3.1118"
 "aqua:tailwindlabs/tailwindcss" = "4.3.5"
 
