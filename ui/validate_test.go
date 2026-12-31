@@ -29,6 +29,8 @@ func TestInvalidProps(t *testing.T) {
 		{Button(ButtonProps{Type: 99}), "unknown type"},
 		{Button(ButtonProps{Attrs: templ.Attributes{"type": "submit"}}), "not Attrs"},
 		{Button(ButtonProps{Attrs: badClass}), "class attribute"},
+		{Disclosure(DisclosureProps{Attrs: badClass}), "ui: Disclosure:"},
+		{DisclosureSummary(DisclosureSummaryProps{Attrs: badClass}), "ui: DisclosureSummary:"},
 	}
 	for _, tt := range tests {
 		var out strings.Builder
@@ -48,7 +50,7 @@ func TestStylesheet(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{".gosh-button"} {
+	for _, name := range []string{".gosh-button", ".gosh-summary"} {
 		if !strings.Contains(string(css), name) {
 			t.Errorf("%s is not defined", name)
 		}

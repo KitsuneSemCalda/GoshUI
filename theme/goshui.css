@@ -47,7 +47,13 @@
     }
   }
 
-  .gosh-button:focus-visible {
+  .gosh-summary {
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+  }
+
+  .gosh-button:focus-visible,
+  .gosh-summary:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }

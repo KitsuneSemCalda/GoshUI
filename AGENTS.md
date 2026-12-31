@@ -51,7 +51,7 @@ browser  <->  presentation (Go + Templ)  <->  logic API (Go, Rails or other)  <-
 
 ## Current state
 
-Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the components are `Box`, `Stack` and `Button`.
+Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the components are `Box`, `Stack`, `Button` and `Disclosure`.
 
 | Path | Content |
 | --- | --- |

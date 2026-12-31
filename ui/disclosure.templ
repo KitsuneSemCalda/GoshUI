@@ -1,0 +1,13 @@
+package ui
+
+templ disclosure(props DisclosureProps) {
+	<details { props.attributes()... }>
+		{ children... }
+	</details>
+}
+
+templ disclosureSummary(props DisclosureSummaryProps) {
+	<summary { props.attributes()... }>
+		{ children... }
+	</summary>
+}
