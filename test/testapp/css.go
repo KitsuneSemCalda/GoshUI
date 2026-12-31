@@ -27,7 +27,7 @@ func CompileCSS(extra string) ([]byte, error) {
 	input := filepath.Join(temp, "input.css")
 	output := filepath.Join(temp, "output.css")
 	source := fmt.Sprintf("@import \"tailwindcss\" source(none);\n@import %q;\n@source %q;\n%s\n",
-		theme, filepath.Join(dir, "page.templ"), extra)
+		theme, filepath.Join(dir, "*.templ"), extra)
 	if err := os.WriteFile(input, []byte(source), 0o600); err != nil {
 		return nil, err
 	}

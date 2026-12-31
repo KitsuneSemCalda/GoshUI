@@ -1,0 +1,232 @@
+package testapp
+
+import (
+	"strconv"
+	"time"
+
+	"github.com/KitsuneSemCalda/GoshUI/secure"
+	"github.com/KitsuneSemCalda/GoshUI/ui"
+)
+
+var (
+	navItems = []ui.NavItem{{Label: "Home", Href: "/"}, {Label: "Components", Href: "/components", Current: true}}
+	countries = []ui.Option{{Value: "at", Label: "Áustria"}, {Value: "br", Label: "Brasil"}, {Value: "ca", Label: "Canadá"}}
+	roles    = []ui.Option{{Value: "admin", Label: "Administrator"}, {Value: "reader", Label: "Reader"}}
+)
+
+func pageURL(n int) string { return "/components?page=" + strconv.Itoa(n) }
+
+// components shows every component in the given theme.
+templ components(theme string) {
+	<!DOCTYPE html>
+	<html lang="en" data-theme={ theme }>
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<title>GoshUI components</title>
+			<meta name="htmx-config" content={ secure.HTMXConfig }/>
+			<link rel="icon" href="data:,"/>
+			<link rel="stylesheet" href="/app.css"/>
+			<script src="/htmx.min.js"></script>
+			<script src="/goshui.js" defer></script>
+			<script src="/alpine.min.js" defer></script>
+		</head>
+		<body class="bg-background text-foreground py-4">
+			@ui.Container(ui.ContainerProps{As: ui.AsMain}) {
+				@ui.Stack(ui.StackProps{}) {
+					@ui.Breadcrumb(ui.NavProps{Items: navItems})
+					@ui.Heading(ui.HeadingProps{Level: ui.H1}) {
+						Components
+					}
+					@ui.TabNav(ui.NavProps{Items: navItems})
+					@ui.Text(ui.TextProps{Tone: ui.ToneMuted}) {
+						Every component on one page, with a { " " }
+						@ui.Link(ui.LinkProps{Href: "/"}) {
+							link home
+						}
+						.
+					}
+					@ui.Grid(ui.GridProps{Columns: ui.TwoColumns}) {
+						@ui.Card(ui.CardProps{As: ui.AsArticle}) {
+							@ui.CardHeader(ui.SlotProps{}) {
+								@ui.Heading(ui.HeadingProps{}) {
+									Profile
+								}
+							}
+							@ui.CardBody(ui.SlotProps{Class: "flex flex-col gap-stack-md"}) {
+								@ui.Avatar(ui.AvatarProps{Name: "Ana Souza"})
+								@ui.TextareaField(ui.TextareaFieldProps{ID: "bio", Name: "bio", Label: "Biography", Help: "Up to 200 characters"})
+								@ui.SelectField(ui.SelectFieldProps{ID: "role", Name: "role", Label: "Role", Options: roles, Placeholder: "Choose"})
+								@ui.RadioGroup(ui.RadioGroupProps{ID: "access", Name: "access", Label: "Access", Options: roles, Value: "reader"})
+								@ui.Checkbox(ui.CheckboxProps{ID: "terms", Name: "terms", Label: "Accept the terms"})
+								@ui.Switch(ui.CheckboxProps{ID: "alerts", Name: "alerts", Label: "E-mail alerts"})
+							}
+							@ui.CardFooter(ui.SlotProps{}) {
+								@ui.ButtonLink(ui.LinkProps{Href: "/"}, ui.Outline, ui.ButtonMd) {
+									Cancel
+								}
+								@ui.Button(ui.ButtonProps{Variant: ui.Danger}) {
+									Delete
+								}
+							}
+						}
+						@ui.Card(ui.CardProps{}) {
+							@ui.Alert(ui.AlertProps{Status: ui.StatusWarning}) {
+								The trial ends tomorrow.
+							}
+							@ui.Badge(ui.BadgeProps{Status: ui.StatusSuccess}) {
+								Active
+							}
+							@ui.Separator(ui.SlotProps{})
+							@ui.Spinner(ui.SpinnerProps{})
+							@ui.Progress(ui.ProgressProps{Label: "Upload", Value: 40})
+							@ui.DialogTrigger("edit", ui.ButtonProps{}) {
+								Edit profile
+							}
+							@ui.PopoverTrigger("actions", ui.ButtonProps{Variant: ui.Outline}) {
+								Actions
+							}
+							@ui.Button(ui.ButtonProps{Variant: ui.Ghost, Attrs: templ.Attributes{"hx-post": "/toast", "hx-swap": "none"}}) {
+								Save
+							}
+						}
+					}
+					@ui.Table(ui.TableProps{Caption: "Members"}) {
+						<thead><tr><th scope="col">Name</th><th scope="col">E-mail</th><th scope="col">Role</th></tr></thead>
+						<tbody><tr><td>Ana Souza</td><td>ana.souza@a-rather-long-domain.example.com</td><td>Administrator</td></tr></tbody>
+					}
+					@ui.Pagination(ui.PaginationProps{Page: 5, Pages: 9, URL: pageURL})
+					@widgets()
+				}
+			}
+			@ui.Dialog(ui.DialogProps{ID: "edit", Title: "Edit profile"}) {
+				@ui.InputField(ui.InputFieldProps{ID: "name", Name: "name", Label: "Name"})
+				@ui.DialogClose("edit", ui.ButtonProps{Variant: ui.Outline, Class: "mt-4"}) {
+					Done
+				}
+			}
+			@ui.Popover(ui.PopoverProps{ID: "actions"}) {
+				@ui.ButtonLink(ui.LinkProps{Href: "/"}, ui.Ghost, ui.ButtonMd) {
+					Go home
+				}
+			}
+			@ui.ToastRegion(ui.ToastRegionProps{ID: "toasts"})
+		</body>
+	</html>
+}
+
+// widgets are the components that theme.Script drives.
+templ widgets() {
+	@ui.Tabs(ui.TabsProps{ID: "tabs", Label: "Account", Items: []ui.Tab{
+		{Label: "Summary", Content: templ.Raw("<p>Summary panel.</p>")},
+		{Label: "History", Content: templ.Raw("<p>History panel.</p>")},
+		{Label: "Billing", Content: templ.Raw("<p>Billing panel.</p>")},
+		{Label: "Activity", Source: "/activity"},
+	}})
+	@ui.Menu(ui.MenuProps{
+		ID: "file", Label: "File", Button: ui.ButtonProps{Variant: ui.Outline, Class: "self-start"},
+		Items: []ui.MenuItem{
+			{Label: "Open home", Href: "/"},
+			{Label: "Rename", Attrs: templ.Attributes{"command": "show-modal", "commandfor": "edit"}},
+			{Label: "Save file", Attrs: templ.Attributes{"hx-post": "/toast", "hx-swap": "none"}},
+		},
+	})
+	@ui.Tooltip(ui.TooltipProps{ID: "tip", Text: "Sends the report by e-mail"}, ui.ButtonProps{Variant: ui.Outline}) {
+		Send
+	}
+	<form hx-get="/fragment" hx-target="#output">
+		@ui.Combobox(ui.ComboboxProps{ID: "country", Name: "country", Label: "Country", Options: countries})
+		@ui.Combobox(ui.ComboboxProps{ID: "city", Name: "city", Label: "City", Source: "/cities"})
+	</form>
+	<div id="output"></div>
+	@ui.FileField(ui.FileFieldProps{ID: "photo", Name: "photo", Label: "Photo", Accept: "image/*"})
+	@enhancements()
+	@extras()
+}
+
+// enhancements shows the optional behavior of the components.
+templ enhancements() {
+	@ui.InputField(ui.InputFieldProps{ID: "nick", Name: "nick", Label: "Nickname", ValidateURL: "/validate"})
+	@ui.InputField(ui.InputFieldProps{ID: "secret", Name: "secret", Label: "Secret", Type: ui.InputPassword, Reveal: true, RevealLabel: "Reveal secret"})
+	@ui.TextareaField(ui.TextareaFieldProps{ID: "note", Name: "note", Label: "Note", MaxLength: 20})
+	@ui.FileField(ui.FileFieldProps{ID: "doc", Name: "doc", Label: "Document", MaxSize: 4})
+	@ui.Alert(ui.AlertProps{Dismissible: true, CloseLabel: "Close notice"}) {
+		A notice.
+	}
+	@ui.Button(ui.ButtonProps{Indicator: true, Attrs: templ.Attributes{"hx-get": "/slow", "hx-target": "#slow"}}) {
+		Run slowly
+	}
+	<div id="slow"></div>
+	@ui.Progress(ui.ProgressProps{Label: "Job", Value: 10, Source: "/job"})
+	@ui.Disclosure(ui.DisclosureProps{Source: "/activity"}) {
+		@ui.DisclosureSummary(ui.DisclosureSummaryProps{}) {
+			History
+		}
+	}
+	@ui.DialogTrigger("lazy", ui.ButtonProps{}) {
+		Open lazy dialog
+	}
+	@ui.Dialog(ui.DialogProps{ID: "lazy", Title: "Lazy dialog", Source: "/activity"})
+	@ui.PopoverTrigger("more", ui.ButtonProps{}) {
+		Open lazy popover
+	}
+	@ui.Popover(ui.PopoverProps{ID: "more", Source: "/activity"})
+	@ui.Avatar(ui.AvatarProps{Name: "Broken Picture", Src: "/missing.png"})
+	@ui.Button(ui.ButtonProps{Attrs: templ.Attributes{"hx-post": "/brief", "hx-swap": "none"}}) {
+		Brief toast
+	}
+}
+
+templ extras() {
+	@ui.Accordion(ui.AccordionProps{ID: "faq", Items: []ui.AccordionItem{
+		{Title: "First question", Content: templ.Raw("<p>First answer.</p>")},
+		{Title: "Second question", Source: "/activity"},
+	}})
+	@ui.NumberField(ui.NumberFieldProps{ID: "seats", Name: "seats", Label: "Seats", Value: 1, Min: 1, Max: 3})
+	@ui.SliderField(ui.SliderFieldProps{ID: "volume", Name: "volume", Label: "Volume", Value: 50})
+	<form hx-post="/tags" hx-target="#sent">
+		@ui.TagsField(ui.TagsFieldProps{ID: "skills", Name: "skill", Label: "Skills", Values: []string{"Go"}, Max: 3})
+		@ui.Button(ui.ButtonProps{Type: ui.TypeSubmit}) {
+			Submit skills
+		}
+	</form>
+	<div id="sent"></div>
+	@ui.CopyButton(ui.CopyButtonProps{Text: "secret code", Label: "Copy code"})
+	@ui.DialogTrigger("confirm", ui.ButtonProps{}) {
+		Erase data
+	}
+	@ui.ConfirmDialog(ui.ConfirmDialogProps{ID: "confirm", Title: "Erase?", Message: "This cannot be undone.", ConfirmLabel: "Yes, erase", Action: templ.Attributes{"hx-get": "/fragment", "hx-target": "#erased"}})
+	<div id="erased"></div>
+	@ui.Skeleton(ui.SkeletonProps{Source: "/activity"})
+	@ui.Steps(ui.StepsProps{Items: []string{"Account", "Payment", "Review"}, Current: 1})
+	@ui.Stat(ui.StatProps{Label: "Members", Value: "42", Help: "since Monday"})
+	@ui.EmptyState(ui.EmptyStateProps{Title: "No invoices", Description: "They appear after the first payment."})
+}
+
+templ sent(values string) {
+	<p>Sent: { values }</p>
+}
+
+templ brief() {
+	@ui.Toast(ui.ToastProps{Region: "toasts", Duration: 500 * time.Millisecond}) {
+		Gone soon.
+	}
+}
+
+templ nickname(value, message string) {
+	@ui.InputField(ui.InputFieldProps{ID: "nick", Name: "nick", Label: "Nickname", Value: value, Error: message, ValidateURL: "/validate"})
+}
+
+templ job() {
+	@ui.Progress(ui.ProgressProps{Label: "Job", Value: 100})
+}
+
+templ activity() {
+	<p>Loaded from the server.</p>
+}
+
+templ saved() {
+	@ui.Toast(ui.ToastProps{Region: "toasts", Status: ui.StatusSuccess}) {
+		Saved.
+	}
+}

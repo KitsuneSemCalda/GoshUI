@@ -9,8 +9,12 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 
 	"github.com/KitsuneSemCalda/GoshUI/etag"
+	"github.com/KitsuneSemCalda/GoshUI/secure"
+	"github.com/KitsuneSemCalda/GoshUI/theme"
+	"github.com/KitsuneSemCalda/GoshUI/ui"
 	"github.com/a-h/templ"
 )
 
@@ -18,6 +22,11 @@ import (
 //
 //go:embed htmx.min.js
 var htmx []byte
+
+// The CSP build of Alpine.js 3.17.6, from https://github.com/alpinejs/alpine (MIT license).
+//
+//go:embed alpine.min.js
+var alpine []byte
 
 type validation struct {
 	Error string `json:"error"`
@@ -45,6 +54,47 @@ func New(apiURL string, css []byte) http.Handler {
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, page())
 	})
+	// Every component has to work under the strict policy.
+	mux.Handle("GET /components", secure.Headers(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, components(r.URL.Query().Get("theme")))
+	})))
+	mux.HandleFunc("POST /validate", func(w http.ResponseWriter, r *http.Request) {
+		value, message := r.FormValue("nick"), ""
+		if len(value) < 3 {
+			message = "Too short."
+		}
+		render(w, r, nickname(value, message))
+	})
+	mux.HandleFunc("GET /slow", func(w http.ResponseWriter, r *http.Request) {
+		time.Sleep(700 * time.Millisecond)
+		render(w, r, fragment())
+	})
+	mux.HandleFunc("GET /job", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, job())
+	})
+	mux.HandleFunc("POST /brief", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, brief())
+	})
+	mux.HandleFunc("POST /tags", func(w http.ResponseWriter, r *http.Request) {
+		r.ParseForm()
+		render(w, r, sent(strings.Join(r.PostForm["skill"], "+")))
+	})
+	mux.HandleFunc("GET /activity", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, activity())
+	})
+	mux.HandleFunc("GET /cities", func(w http.ResponseWriter, r *http.Request) {
+		var found []ui.Option
+		query := strings.ToLower(r.FormValue("city-query"))
+		for _, name := range []string{"Recife", "Rio de Janeiro", "Salvador"} {
+			if query != "" && strings.HasPrefix(strings.ToLower(name), query) {
+				found = append(found, ui.Option{Value: strings.ToLower(name), Label: name})
+			}
+		}
+		render(w, r, ui.ComboboxOptions("city", found))
+	})
+	mux.HandleFunc("POST /toast", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, saved())
+	})
 	mux.HandleFunc("GET /fragment", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, fragment())
 	})
@@ -58,6 +108,8 @@ func New(apiURL string, css []byte) http.Handler {
 		render(w, r, emailField(email, result.Error))
 	})
 	mux.HandleFunc("GET /app.css", asset("text/css; charset=utf-8", css))
+	mux.HandleFunc("GET /goshui.js", asset("text/javascript; charset=utf-8", theme.Script))
+	mux.HandleFunc("GET /alpine.min.js", asset("text/javascript; charset=utf-8", alpine))
 	mux.HandleFunc("GET /htmx.min.js", asset("text/javascript; charset=utf-8", htmx))
 	return mux
 }

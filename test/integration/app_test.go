@@ -106,6 +106,7 @@ func TestStylesheet(t *testing.T) {
 	}
 	for _, want := range []string{
 		".gosh-button", ".gosh-input", ".gap-stack-md", ".bg-primary", ".md\\:flex-row",
+		".gosh-dialog", ".gosh-switch", ".text-muted", ".border-warning", ".bg-danger", `data-theme="dark"`,
 		"var(--gosh-color-primary)",
 	} {
 		if !strings.Contains(string(css), want) {

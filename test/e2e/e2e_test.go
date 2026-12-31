@@ -1,6 +1,7 @@
 //go:build e2e
 
-// Package e2e drives the test application in a real Chromium with Playwright.
+// Package e2e drives the test application in a real browser with Playwright.
+// GOSHUI_BROWSER selects chromium (default), firefox or webkit.
 package e2e
 
 import (
@@ -9,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"slices"
+	"strings"
 	"sync"
 	"testing"
 
@@ -38,7 +40,15 @@ func run(m *testing.M) int {
 		return 1
 	}
 	defer pw.Stop()
-	if browser, err = pw.Chromium.Launch(); err != nil {
+	engines := map[string]playwright.BrowserType{
+		"": pw.Chromium, "chromium": pw.Chromium, "firefox": pw.Firefox, "webkit": pw.WebKit,
+	}
+	engine, ok := engines[os.Getenv("GOSHUI_BROWSER")]
+	if !ok {
+		log.Printf("unknown GOSHUI_BROWSER %q", os.Getenv("GOSHUI_BROWSER"))
+		return 1
+	}
+	if browser, err = engine.Launch(); err != nil {
 		log.Print(err)
 		return 1
 	}
@@ -98,13 +108,15 @@ func open(t *testing.T) (playwright.Page, *recorder) {
 
 	page.OnPageError(func(err error) { t.Errorf("page error: %v", err) })
 	page.OnConsole(func(message playwright.ConsoleMessage) {
-		if message.Type() == "error" {
+		// One test asks for a picture that does not exist.
+		if message.Type() == "error" && !(t.Name() == "TestStrictPolicy" && strings.Contains(message.Text(), "script-src")) && !strings.HasSuffix(message.Location().URL, "/missing.png") {
 			t.Errorf("console error: %s", message.Text())
 		}
 	})
 	// HTMX binds the listeners of swapped elements only when it settles them.
 	check(t, page.AddInitScript(playwright.Script{Content: playwright.String(
-		"window.settles = 0; document.addEventListener('htmx:afterSettle', () => window.settles++)")}))
+		"document.addEventListener('securitypolicyviolation', e => console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI));" +
+			"window.settles = 0; document.addEventListener('htmx:afterSettle', () => window.settles++)")}))
 	_, err = page.Goto(app.URL)
 	check(t, err)
 	return page, seen
