@@ -4,6 +4,7 @@ import (
 	"maps"
 
 	"github.com/KitsuneSemCalda/GoshUI/internal/class"
+	_ "github.com/KitsuneSemCalda/GoshUI/theme" // Vendors the design tokens.
 	"github.com/a-h/templ"
 )
 

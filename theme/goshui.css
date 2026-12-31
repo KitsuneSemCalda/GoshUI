@@ -1,8 +1,9 @@
 /*
- * GoshUI design tokens. Import after Tailwind:
+ * GoshUI design tokens. Run "go mod vendor" and import after Tailwind, with a
+ * path relative to your stylesheet:
  *
  *   @import "tailwindcss";
- *   @import "path/to/GoshUI/theme/goshui.css";
+ *   @import "./vendor/github.com/KitsuneSemCalda/GoshUI/theme/goshui.css";
  *
  * Override a token by redeclaring it in your own @theme block.
  */
