@@ -57,6 +57,7 @@ Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the componen
 | --- | --- |
 | `ui/` | Components |
 | `internal/class/` | Tailwind class merging |
+| `etag/` | Serves components with ETag revalidation (`etag.Render`) |
 | `theme/goshui.css` | Design tokens and structural styles (the Go package exists so vendoring copies the file) |
 
 Tools are managed with mise (`mise.toml`); run `mise install` to set them up.
