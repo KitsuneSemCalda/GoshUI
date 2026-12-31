@@ -26,3 +26,143 @@ GoshUI defines how their interfaces are composed, styled, and made interactive.
 GoshUI is neither a port nor a reimplementation of Chakra UI. It is an independent component library grounded in the architectural principles of Gosh.
 
 **The web is already a platform. Build on it.**
+
+## Installation
+
+```sh
+go get github.com/KitsuneSemCalda/GoshUI
+go mod vendor
+```
+
+Import the theme in your stylesheet, after Tailwind:
+
+```css
+@import "tailwindcss";
+@import "./vendor/github.com/KitsuneSemCalda/GoshUI/theme/goshui.css";
+```
+
+## Example application
+
+[`examples/`](examples/) is a Gosh application with a presentation server and a small logic API:
+
+```sh
+mise install
+mise run example   # http://127.0.0.1:8080
+```
+
+| Screen | Shows |
+| --- | --- |
+| Users (`/`) | Search, pagination, creation in a dialog, deletion and toasts |
+| Sign up (`/signup`) | Server validation of a form |
+| Dashboard (`/dashboard`) | Figures, lazy content, numbers, tags and copying |
+| Settings (`/settings`) | Tabs, theme choice, controls that save on change, city search and upload |
+
+## Components
+
+| Area | Components |
+| --- | --- |
+| Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter` |
+| Typography | `Heading`, `Text`, `Link`, `ButtonLink` |
+| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup` |
+| Feedback | `Alert`, `Badge`, `Spinner`, `Progress`, `ToastRegion`, `Toast` |
+| Overlays | `Dialog`, `DialogTrigger`, `DialogClose`, `Popover`, `PopoverTrigger`, `Disclosure`, `DisclosureSummary` |
+| Navigation | `Breadcrumb`, `TabNav`, `Pagination` |
+| Data | `Table`, `Avatar` |
+| Widgets | `Tabs`, `Menu`, `Combobox`, `ComboboxOptions`, `Tooltip`, `FileField` |
+| More | `Accordion`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `ConfirmDialog`, `Skeleton`, `Steps`, `Stat`, `EmptyState` |
+
+Each one has an example in [`ui/`](ui/), in the `*example_test.go` files.
+
+```go
+@ui.Card(ui.CardProps{}) {
+	@ui.InputField(ui.InputFieldProps{ID: "name", Name: "name", Label: "Name"})
+	@ui.CardFooter(ui.SlotProps{}) {
+		@ui.Button(ui.ButtonProps{Type: ui.TypeSubmit}) {
+			Save
+		}
+	}
+}
+```
+
+## Themes
+
+Override the `--gosh-color-*` properties in your own `:root` rule to apply a brand. The light theme is the default. Set `data-theme="dark"` on `<html>` for the dark one, or `data-theme="system"` to follow the operating system. Override dark colors in `:root[data-theme="dark"]`.
+
+## Toasts
+
+Render one `ToastRegion` per page. Any HTMX response can then include a `Toast`, which is appended to the region out of band. The close button of a toast needs Alpine.
+
+## Scripts
+
+Interactive behavior is made of [Alpine.js](https://alpinejs.dev) components defined in [`theme/goshui.js`](theme/goshui.js). Serve it from `theme.Script`:
+
+```go
+mux.HandleFunc("GET /goshui.js", func(w http.ResponseWriter, _ *http.Request) {
+	w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+	w.Write(theme.Script)
+})
+```
+
+Load it before Alpine.js, both deferred. HTMX is needed for the server options below and for `Toast`:
+
+```html
+<script src="/htmx.min.js" defer></script>
+<script src="/goshui.js" defer></script>
+<script src="/alpine.min.js" defer></script>
+```
+
+Alpine sets up content swapped in by HTMX on its own. Your own `x-*` attributes go in `Attrs`.
+
+## Optional behavior
+
+The zero value of each option keeps the component plain.
+
+| Component | Option | Does | With |
+| --- | --- | --- | --- |
+| Form fields and `Combobox` | `ValidateURL` | Posts a changed value and replaces the field | HTMX |
+| `Button` | `Indicator` | Spinner during a request | HTMX |
+| `Tabs` | `Tab.Source` | Loads a panel when first shown | HTMX, Alpine |
+| `Dialog`, `Popover`, `Disclosure` | `Source` | Loads content when first opened | HTMX, Alpine |
+| `Progress` | `Source` | Refreshes every two seconds | HTMX |
+| `Pagination` | `Target` | Replaces an element instead of the page | HTMX |
+| `Combobox` | `Source` | Searches on the server | HTMX, Alpine |
+| `InputField` | `Reveal` | Shows a password | Alpine |
+| `TextareaField` | `MaxLength` | Counts characters | Alpine |
+| `FileField` | `MaxSize` | Rejects large files before sending | Alpine |
+| `Alert` | `Dismissible` | Can be closed | Alpine |
+| `Toast` | `Duration` | Closes by itself | Alpine |
+| `Accordion` | `AccordionItem.Source` | Loads a section when first opened | HTMX, Alpine |
+| `Skeleton` | `Source` | Loads content when it comes into view | HTMX |
+| `Stat` | `Source` | Refreshes every five seconds | HTMX |
+| `NumberField`, `SliderField`, `TagsField` | `ValidateURL` | Posts a changed value | HTMX |
+
+`Tabs`, `Menu`, `Combobox`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton` and an `Avatar` with a picture always use Alpine. Layout and typography are only HTML and Tailwind.
+
+## Uploads
+
+The `MaxSize` of a `FileField` only helps the user: enforce the limit on the server with [`upload.Files`](upload/).
+
+```go
+files, err := upload.Files(w, r, "photo", upload.Limits{MaxSize: 1 << 20})
+if errors.Is(err, upload.ErrTooLarge) {
+	// Answer with a message.
+}
+```
+
+It bounds the request body and checks the size and number of files. It does not check their content.
+
+## Security
+
+Read [SECURITY.md](SECURITY.md). In short: wrap the server with `secure.Handler`, add `secure.HTMXConfig` to your pages and serve the CSP build of Alpine.js.
+
+```go
+handler := secure.Handler(mux, secure.Options{})
+```
+
+```templ
+<meta name="htmx-config" content={ secure.HTMXConfig }/>
+```
+
+## Browser support
+
+`Dialog` opens with the HTML `command` attribute. Browsers older than Chrome or Edge 135, Firefox 144 or Safari 26.2 need `goshui.js`. `Popover` and `Menu` sit next to their trigger where CSS anchor positioning is supported, and are centered elsewhere.
