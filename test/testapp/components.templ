@@ -155,6 +155,75 @@ templ widgets() {
 	@advanced()
 	@media()
 	@choices()
+	@blocks()
+}
+
+func dueCalendar(month time.Time, selected string) templ.Component {
+	props := ui.CalendarProps{
+		ID: "due", Name: "due", Label: "Due date", Month: month, Today: date(2027, 1, 1), Max: date(2027, 3, 31),
+		URL: func(m time.Time) string { return "/due?month=" + m.Format("2006-01") },
+	}
+	props.Selected, _ = time.Parse("2006-01-02", selected)
+	return ui.Calendar(props)
+}
+
+func birthCalendar(month time.Time) templ.Component {
+	return ui.Calendar(ui.CalendarProps{
+		ID: "birth-calendar", Name: "birth-day", Label: "Pick a day", Month: month,
+		URL: func(m time.Time) string { return "/birth?month=" + m.Format("2006-01") },
+	})
+}
+
+func date(year int, month time.Month, day int) time.Time {
+	return time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
+}
+
+// blocks are the dates, collections, floating and panel components.
+templ blocks() {
+	<form hx-get="/due-sent" hx-target="#due-out">
+		@dueCalendar(date(2027, 1, 1), "")
+		@ui.DatePicker(ui.DatePickerProps{ID: "birth", Name: "birth", Label: "Birth date", Value: date(2027, 1, 5), CalendarURL: "/birth?month=2027-01"})
+		@ui.Listbox(ui.ListboxProps{ID: "squads", Name: "squad", Label: "Squads", Multiple: true, CountLabel: "squads chosen", Options: []ui.Option{{Value: "core", Label: "Core"}, {Value: "web", Label: "Web"}, {Value: "ops", Label: "Operations"}}})
+		@ui.Button(ui.ButtonProps{Type: ui.TypeSubmit}) {
+			Submit dates
+		}
+	</form>
+	<div id="due-out"></div>
+	@ui.TreeView(ui.TreeViewProps{Label: "Files", Nodes: []ui.TreeNode{
+		{Label: "sources", Children: []ui.TreeNode{{Label: "main file", Href: "/"}, {Label: "license"}}},
+		{Label: "remote folder", Source: "/tree"},
+	}})
+	<p>
+		@ui.HoverCard(ui.HoverCardProps{ID: "ana-card", Href: "/", Source: "/activity"}) {
+			Ana profile
+		}
+	</p>
+	@ui.ToggleTip(ui.ToggleTipProps{ID: "billing-tip", Label: "About billing", Text: "Billed every month."})
+	<form>
+		<label><input type="checkbox" name="row" value="1"/> Row one</label>
+		<label><input type="checkbox" name="row" value="2"/> Row two</label>
+		@ui.ActionBar(ui.ActionBarProps{Name: "row", Label: "Row actions"}) {
+			@ui.Button(ui.ButtonProps{}) {
+				Archive rows
+			}
+		}
+	</form>
+	@ui.Carousel(ui.CarouselProps{ID: "tour", Label: "Tour", Slides: []ui.Slide{
+		{Label: "First", Content: templ.Raw("<p>First slide.</p>")},
+		{Label: "Second", Content: templ.Raw("<p>Second slide.</p>")},
+		{Label: "Third", Source: "/activity"},
+	}})
+	@ui.ColorSwatch(ui.ColorSwatchProps{Color: "#005fcc", Label: "Brand blue", ShowLabel: true})
+	@ui.ScrollArea(ui.ScrollAreaProps{Label: "History log", Class: "max-h-32", NextURL: "/log"}) {
+		for i := range 8 {
+			<p>Entry { strconv.Itoa(i) }</p>
+		}
+	}
+	@ui.Splitter(ui.SplitterProps{ID: "panes", Label: "Resize panes", Name: "width", SaveURL: "/width", Start: templ.Raw("<p>Left pane.</p>"), End: templ.Raw("<p>Right pane with-a-rather-long-unbroken-word.</p>")})
+}
+
+templ moreLog() {
+	<p>Loaded entry.</p>
 }
 
 // choices are the groups of options and the small indicators.

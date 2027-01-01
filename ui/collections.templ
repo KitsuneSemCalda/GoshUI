@@ -1,0 +1,78 @@
+package ui
+
+templ listbox(props ListboxProps) {
+	<div { props.field().wrapper(props.Class)... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		if props.CountLabel != "" {
+			<div class="flex flex-col gap-stack-xs" x-data="goshSelected">
+				<select { props.selectAttributes()... }>
+					@selectOptions(props)
+				</select>
+				<p class="gosh-help text-muted" role="status" x-bind="count" hidden><span x-text="chosen"></span> { props.CountLabel }</p>
+			</div>
+		} else {
+			<select { props.selectAttributes()... }>
+				@selectOptions(props)
+			</select>
+		}
+		@fieldMessages(props.field())
+	</div>
+}
+
+templ selectOptions(props ListboxProps) {
+	for _, option := range props.Options {
+		<option value={ option.Value } selected?={ props.selected(option.Value) } disabled?={ option.Disabled }>{ option.Label }</option>
+	}
+}
+
+templ treeView(props TreeViewProps, attrs templ.Attributes) {
+	<ul { attrs... }>
+		for _, node := range props.Nodes {
+			@treeNode(node, props.LoadError)
+		}
+	</ul>
+}
+
+templ treeList(nodes []TreeNode, message string) {
+	<ul>
+		for _, node := range nodes {
+			@treeNode(node, message)
+		}
+	</ul>
+}
+
+templ treeNode(node TreeNode, message string) {
+	<li>
+		if node.branch() {
+			<details
+				open?={ node.Open }
+				if node.Source != "" {
+					x-data="goshLazy"
+				}
+			>
+				<summary class="gosh-tree-item">{ node.Label }</summary>
+				if node.Source != "" {
+					<div x-bind="region" { lazyAttributes(node.Source, false)... }>
+						@Spinner(SpinnerProps{Class: "htmx-indicator"})
+						@loadError(message)
+					</div>
+				} else {
+					@treeList(node.Children, message)
+				}
+			</details>
+		} else if node.Href != "" {
+			<a
+				class="gosh-tree-item gosh-link"
+				href={ templ.URL(node.Href) }
+				if node.Current {
+					aria-current="page"
+				}
+				if node.External {
+					rel={ externalRel }
+				}
+			>{ node.Label }</a>
+		} else {
+			<span class="gosh-tree-item">{ node.Label }</span>
+		}
+	</li>
+}

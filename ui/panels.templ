@@ -1,0 +1,78 @@
+package ui
+
+import "strconv"
+
+templ carousel(props CarouselProps, attrs templ.Attributes) {
+	<div { attrs... }>
+		<div class="gosh-slides" x-ref="slides" tabindex="0">
+			for _, slide := range props.Slides {
+				<div { slideAttributes(slide)... }>
+					if slide.Content != nil {
+						@slide.Content
+					} else {
+						@Spinner(SpinnerProps{})
+					}
+				</div>
+			}
+		</div>
+		<div class="flex justify-center gap-2" x-bind="controls" hidden>
+			<button type="button" class="gosh-button gosh-calendar-move" x-bind="previous" aria-label={ orDefault(props.PreviousLabel, "Previous slide") }>&lsaquo;</button>
+			<button type="button" class="gosh-button gosh-calendar-move" x-bind="next" aria-label={ orDefault(props.NextLabel, "Next slide") }>&rsaquo;</button>
+		</div>
+	</div>
+}
+
+templ colorSwatch(props ColorSwatchProps, attrs templ.Attributes) {
+	<span { attrs... }>
+		<svg viewBox="0 0 1 1" aria-hidden="true" focusable="false"><rect width="1" height="1" fill={ props.Color }></rect></svg>
+		if props.ShowLabel {
+			<span>{ props.Label }</span>
+		}
+	</span>
+}
+
+templ scrollArea(next string, attrs templ.Attributes) {
+	<div { attrs... }>
+		{ children... }
+		if next != "" {
+			@ScrollMore(next)
+		}
+	</div>
+}
+
+templ scrollMore(attrs templ.Attributes) {
+	<div { attrs... }>
+		@Spinner(SpinnerProps{})
+	</div>
+}
+
+templ splitter(props SplitterProps, attrs templ.Attributes) {
+	<div { attrs... }>
+		// The size goes on an element without an id: HTMX would copy the style of
+		// one with an id on a swap, which the strict policy forbids.
+		<div class="gosh-pane" x-ref="start">
+			<div id={ props.ID + "-start" }>
+				@props.Start
+			</div>
+		</div>
+		<div
+			class="gosh-handle"
+			role="separator"
+			tabindex="0"
+			aria-orientation="vertical"
+			aria-label={ props.Label }
+			aria-controls={ props.ID + "-start" }
+			aria-valuemin="10"
+			aria-valuemax="90"
+			aria-valuenow={ strconv.Itoa(props.size()) }
+			x-bind="handle"
+			hidden
+		></div>
+		<div class="gosh-pane">
+			@props.End
+		</div>
+		if props.Name != "" {
+			<input { props.valueAttributes()... }/>
+		}
+	</div>
+}

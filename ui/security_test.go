@@ -4,6 +4,7 @@ import (
 	"context"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/a-h/templ"
 )
@@ -30,6 +31,17 @@ func TestUserTextIsEscaped(t *testing.T) {
 		"ring":       ProgressCircle(ProgressCircleProps{Label: attack, Source: attack}),
 		"quote":      Blockquote(BlockquoteProps{Cite: attack, Href: attack}),
 		"highlight":  Highlight(HighlightProps{Text: attack + attack, Query: []string{"<script", `"'>`}}),
+		"calendar":   Calendar(CalendarProps{ID: "a", Name: attack, Label: attack, Month: on(1, 1), Selected: on(2, 1), Help: attack, Error: attack, Weekdays: []string{attack, attack, attack, attack, attack, attack, attack}, MonthLabel: func(time.Time) string { return attack }, DayLabel: func(time.Time) string { return attack }, URL: func(time.Time) string { return attack }, PreviousLabel: attack, NextLabel: attack}),
+		"datepicker": DatePicker(DatePickerProps{ID: "a", Name: attack, Label: attack, Help: attack, CalendarURL: attack, OpenLabel: attack, LoadError: attack}),
+		"listbox":    Listbox(ListboxProps{ID: "a", Name: attack, Label: attack, Options: options, Multiple: true, CountLabel: attack}),
+		"tree":       TreeView(TreeViewProps{Label: attack, LoadError: attack, Nodes: []TreeNode{{Label: attack, Source: attack}, {Label: attack, Href: "/"}, {Label: attack}}}),
+		"hovercard":  HoverCard(HoverCardProps{ID: "a", Href: attack, Source: attack}),
+		"toggletip":  ToggleTip(ToggleTipProps{ID: "a", Label: attack, Text: attack}),
+		"actionbar":  ActionBar(ActionBarProps{Name: attack, Label: attack, CountLabel: attack, ClearLabel: attack}),
+		"carousel":   Carousel(CarouselProps{ID: "a", Label: attack, PreviousLabel: attack, NextLabel: attack, Slides: []Slide{{Label: attack, Source: attack}}}),
+		"swatch":     ColorSwatch(ColorSwatchProps{Color: "#fff", Label: attack, ShowLabel: true}),
+		"scrollarea": ScrollArea(ScrollAreaProps{Label: attack, NextURL: attack}),
+		"splitter":   Splitter(SplitterProps{ID: "a", Label: attack, Name: attack, SaveURL: attack, Start: templ.Raw(""), End: templ.Raw("")}),
 		"combobox":   Combobox(ComboboxProps{ID: "a", Name: attack, Label: attack, Options: options, Value: attack, EmptyLabel: attack, ChoiceError: attack}),
 		"options":    ComboboxOptions("a", options),
 		"tags":       TagsField(TagsFieldProps{ID: "a", Name: attack, Label: attack, Values: []string{attack}, RemoveLabel: attack}),

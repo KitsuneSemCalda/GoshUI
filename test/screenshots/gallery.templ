@@ -1,6 +1,9 @@
 package main
 
-import "github.com/KitsuneSemCalda/GoshUI/ui"
+import (
+	"github.com/KitsuneSemCalda/GoshUI/ui"
+	"time"
+)
 
 templ shotBox() {
 @ui.Box(ui.BoxProps{As: ui.AsSection, Class: "rounded-md bg-surface p-4"}) {
@@ -573,4 +576,71 @@ templ shotHighlight() {
 	<p>
 		@ui.Highlight(ui.HighlightProps{Text: "Rio de Janeiro and Rio Branco", Query: []string{"rio"}})
 	</p>
+}
+
+templ shotCalendar() {
+	@ui.Calendar(ui.CalendarProps{ID: "due", Name: "due", Label: "Due date", Month: time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC), Selected: time.Date(2027, 1, 14, 0, 0, 0, 0, time.UTC), Today: time.Date(2027, 1, 6, 0, 0, 0, 0, time.UTC), URL: func(time.Time) string { return "/due" }})
+}
+
+templ shotDatePicker() {
+	@ui.DatePicker(ui.DatePickerProps{ID: "birth", Name: "birth", Label: "Birth date", CalendarURL: "/birth?month=2027-01"})
+}
+
+templ shotListbox() {
+	@ui.Listbox(ui.ListboxProps{ID: "squads", Name: "squad", Label: "Squads", Multiple: true, CountLabel: "chosen", Values: []string{"web"}, Options: []ui.Option{{Value: "core", Label: "Core"}, {Value: "web", Label: "Web"}, {Value: "ops", Label: "Operations"}}})
+}
+
+templ shotTreeView() {
+	@ui.TreeView(ui.TreeViewProps{Label: "Files", Nodes: []ui.TreeNode{{Label: "ui", Open: true, Children: []ui.TreeNode{{Label: "button.go", Href: "/", Current: true}, {Label: "forms.go", Href: "/"}}}, {Label: "theme", Children: []ui.TreeNode{{Label: "goshui.css"}}}, {Label: "README.md"}}})
+}
+
+templ shotHoverCard() {
+	<p>
+		{ "Written by " }
+		@ui.HoverCard(ui.HoverCardProps{ID: "ana", Href: "/", Content: templ.Raw("<strong>Ana Souza</strong><br>Maintainer since 2025.")}) {
+			Ana Souza
+		}
+	</p>
+}
+
+templ shotToggleTip() {
+	<div class="flex items-center gap-1">
+		<span>Billing</span>
+		@ui.ToggleTip(ui.ToggleTipProps{ID: "billing", Label: "About billing", Text: "Billed on the first day of every month."})
+	</div>
+}
+
+templ shotActionBar() {
+	<form>
+		<label class="flex gap-2"><input type="checkbox" name="row" checked/> Ana Souza</label>
+		<label class="flex gap-2 pb-4"><input type="checkbox" name="row" checked/> Bruno Lima</label>
+		@ui.ActionBar(ui.ActionBarProps{Name: "row", Label: "Selected members"}) {
+			@ui.Button(ui.ButtonProps{Variant: ui.Outline}) {
+				Archive
+			}
+		}
+	</form>
+}
+
+templ shotCarousel() {
+	@ui.Carousel(ui.CarouselProps{ID: "tour", Label: "Tour", Slides: []ui.Slide{{Label: "Welcome", Content: templ.Raw("<div class=\"rounded-md bg-surface p-8 text-center\">Welcome to the tour</div>")}, {Label: "Next", Content: templ.Raw("<div>Next</div>")}}})
+}
+
+templ shotColorSwatch() {
+	<div class="flex gap-4">
+		@ui.ColorSwatch(ui.ColorSwatchProps{Color: "#005fcc", Label: "Ocean", ShowLabel: true})
+		@ui.ColorSwatch(ui.ColorSwatchProps{Color: "#b91c1c", Label: "Brick", ShowLabel: true})
+	</div>
+}
+
+templ shotScrollArea() {
+	@ui.ScrollArea(ui.ScrollAreaProps{Label: "History", Class: "max-h-32"}) {
+		for _, line := range []string{"Account created", "Plan changed", "Member invited", "Invoice paid", "Password changed", "Member removed"} {
+			<p>{ line }</p>
+		}
+	}
+}
+
+templ shotSplitter() {
+	@ui.Splitter(ui.SplitterProps{ID: "mail", Label: "Resize the list", Size: 35, Start: templ.Raw("<p>Inbox</p><p>Sent</p>"), End: templ.Raw("<p>Choose a message to read it here.</p>")})
 }

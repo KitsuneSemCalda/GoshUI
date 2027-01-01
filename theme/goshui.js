@@ -675,7 +675,275 @@
     },
   });
 
+  // Calendar: the up and down arrows move by a week. Left and right are native.
+  const calendar = () => ({
+    grid: {
+      "@keydown"(event) {
+        const step = { ArrowUp: -7, ArrowDown: 7 }[event.key];
+        if (!step || event.target.type !== "radio") return;
+        event.preventDefault();
+        const days = [...this.$root.querySelectorAll("input[type=radio]")];
+        const to = days[days.indexOf(event.target) + step];
+        if (!to || to.disabled) return;
+        to.focus();
+        to.click();
+      },
+    },
+  });
+
+  // DatePicker with CalendarURL: copies the day chosen in the popover.
+  const datePicker = () => ({
+    commit(day) {
+      const input = this.$refs.input;
+      input.value = day.value;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      day.closest("[popover]").hidePopover();
+      input.focus();
+    },
+    // Marks the day of the input in a calendar that just arrived.
+    mark() {
+      for (const day of this.$root.querySelectorAll("[popover] input[type=radio]")) {
+        if (day.value === this.$refs.input.value) day.checked = true;
+      }
+    },
+    trigger: {
+      ":hidden"() {
+        return false;
+      },
+    },
+    root: {
+      "@click"(event) {
+        // The arrow keys also click, with no detail; they only move.
+        if (event.detail > 0 && event.target.matches("[popover] input[type=radio]")) this.commit(event.target);
+      },
+      "@keydown.enter"(event) {
+        if (!event.target.matches("[popover] input[type=radio]")) return;
+        event.preventDefault();
+        this.commit(event.target);
+      },
+      "@htmx:after-settle"() {
+        this.mark();
+      },
+    },
+  });
+
+  // Listbox with CountLabel.
+  const selected = () => ({
+    chosen: 0,
+    init() {
+      this.chosen = this.$el.querySelector("select").selectedOptions.length;
+    },
+    input: {
+      "@change"(event) {
+        this.chosen = event.target.selectedOptions.length;
+      },
+    },
+    count: {
+      ":hidden"() {
+        return false;
+      },
+    },
+  });
+
+  // TreeView: the arrow keys. Enter, Space and Tab are native.
+  const tree = () => ({
+    tree: {
+      "@keydown"(event) {
+        const item = event.target.closest(".gosh-tree-item");
+        if (!item) return;
+        const branch = item.matches("summary") ? item.parentElement : null;
+        const items = [...this.$root.querySelectorAll("summary, a.gosh-tree-item")]
+          .filter((el) => el.getClientRects().length > 0);
+        let to = null;
+        if (event.key === "ArrowRight" && branch && !branch.open) branch.open = true;
+        else if (event.key === "ArrowLeft" && branch?.open) branch.open = false;
+        else if (event.key === "ArrowLeft") to = (branch ?? item).parentElement.closest("details")?.querySelector(":scope > summary");
+        else {
+          const index = move(event.key, items.indexOf(item), items.length, "ArrowUp", "ArrowDown");
+          if (index < 0) return;
+          to = items[index];
+        }
+        event.preventDefault();
+        to?.focus();
+      },
+    },
+  });
+
+  // ActionBar: counts the checked boxes with its name.
+  const actionBar = () => ({
+    count: 0,
+    announcement: "",
+    observer: null,
+    init() {
+      this.recount();
+      // Boxes may arrive or leave with a swap.
+      this.observer = new MutationObserver((records) => {
+        if (records.some((r) => !this.$root.contains(r.target))) this.recount();
+      });
+      this.observer.observe(document.body, { childList: true, subtree: true });
+      this.change = () => queueMicrotask(() => this.recount());
+      document.addEventListener("change", this.change);
+    },
+    destroy() {
+      this.observer.disconnect();
+      document.removeEventListener("change", this.change);
+    },
+    boxes() {
+      return [...document.getElementsByName(this.$root.dataset.name)].filter((box) => box.type === "checkbox");
+    },
+    recount() {
+      const count = this.boxes().filter((box) => box.checked).length;
+      if (count === this.count) return;
+      this.count = count;
+      const label = this.$root.querySelector("[x-bind=counted]").lastChild.textContent.trim();
+      this.announcement = `${count} ${label}`;
+    },
+    bar: {
+      ":hidden"() {
+        return this.count === 0;
+      },
+    },
+    counted: {
+      ":hidden"() {
+        return false;
+      },
+    },
+    clear: {
+      ":hidden"() {
+        return false;
+      },
+      "@click"() {
+        const boxes = this.boxes();
+        for (const box of boxes) box.checked = false;
+        // The focus is on the bar, which is about to hide.
+        boxes[0]?.focus();
+        boxes[0]?.dispatchEvent(new Event("change", { bubbles: true }));
+      },
+    },
+  });
+
+  // Carousel: buttons that scroll by one slide.
+  const carousel = () => ({
+    first: true,
+    last: false,
+    // The slide the buttons are scrolling to, so that a second click during the
+    // animation goes one further.
+    target: null,
+    init() {
+      const slides = this.$refs.slides;
+      this.update = () => {
+        // Negative when lines go from right to left.
+        const at = Math.abs(slides.scrollLeft);
+        this.first = at <= 1;
+        this.last = at + slides.clientWidth >= slides.scrollWidth - 1;
+        if (this.target !== null && Math.abs(at - this.target * slides.clientWidth) <= 1) this.target = null;
+      };
+      this.release = () => (this.target = null);
+      slides.addEventListener("scroll", this.update, { passive: true });
+      for (const name of ["pointerdown", "wheel", "keydown"]) {
+        slides.addEventListener(name, this.release, { passive: true });
+      }
+      this.observer = new ResizeObserver(this.update);
+      this.observer.observe(slides);
+    },
+    destroy() {
+      this.observer.disconnect();
+    },
+    go(step) {
+      const slides = this.$refs.slides;
+      const width = slides.clientWidth;
+      const from = this.target ?? Math.round(Math.abs(slides.scrollLeft) / width);
+      this.target = Math.min(slides.children.length - 1, Math.max(0, from + step));
+      const side = getComputedStyle(slides).direction === "rtl" ? -1 : 1;
+      slides.scrollTo({ left: side * this.target * width });
+    },
+    controls: {
+      ":hidden"() {
+        return false;
+      },
+    },
+    // Not disabled, which would drop the focus at either end.
+    previous: {
+      ":aria-disabled"() {
+        return String(this.first);
+      },
+      "@click"() {
+        this.go(-1);
+      },
+    },
+    next: {
+      ":aria-disabled"() {
+        return String(this.last);
+      },
+      "@click"() {
+        this.go(1);
+      },
+    },
+  });
+
+  // Splitter. The size is set through CSSOM, which the strict policy allows.
+  const splitter = () => ({
+    size: 50,
+    saved: 50,
+    init() {
+      this.size = this.saved = Number(this.$el.dataset.size);
+      this.apply();
+    },
+    apply() {
+      this.$refs.start.style.setProperty("--gosh-split", `${this.size}%`);
+    },
+    resize(size) {
+      this.size = Math.min(90, Math.max(10, Math.round(size)));
+      this.apply();
+    },
+    save() {
+      const value = this.$refs.value;
+      if (this.size === this.saved) return;
+      this.saved = this.size;
+      if (!value) return;
+      value.value = this.size;
+      value.dispatchEvent(new Event("change", { bubbles: true }));
+    },
+    handle: {
+      ":hidden"() {
+        return false;
+      },
+      ":aria-valuenow"() {
+        return this.size;
+      },
+      "@keydown"(event) {
+        const rtl = getComputedStyle(this.$root).direction === "rtl";
+        const step = { ArrowLeft: rtl ? 5 : -5, ArrowRight: rtl ? -5 : 5, Home: -100, End: 100 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        this.resize(this.size + step);
+        this.save();
+      },
+      "@pointerdown"(event) {
+        event.preventDefault();
+        event.target.setPointerCapture(event.pointerId);
+        event.target.focus();
+      },
+      "@pointermove"(event) {
+        if (!event.target.hasPointerCapture(event.pointerId)) return;
+        const box = this.$root.getBoundingClientRect();
+        const share = ((event.clientX - box.left) / box.width) * 100;
+        this.resize(getComputedStyle(this.$root).direction === "rtl" ? 100 - share : share);
+      },
+      "@lostpointercapture"() {
+        this.save();
+      },
+    },
+  });
+
   document.addEventListener("alpine:init", () => {
+    window.Alpine.data("goshCalendar", calendar);
+    window.Alpine.data("goshDatePicker", datePicker);
+    window.Alpine.data("goshSelected", selected);
+    window.Alpine.data("goshTree", tree);
+    window.Alpine.data("goshActionBar", actionBar);
+    window.Alpine.data("goshCarousel", carousel);
+    window.Alpine.data("goshSplitter", splitter);
     window.Alpine.data("goshChecks", checks);
     window.Alpine.data("goshImage", image);
     window.Alpine.data("goshPin", pin);

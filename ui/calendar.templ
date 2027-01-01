@@ -1,0 +1,63 @@
+package ui
+
+templ calendar(props CalendarProps) {
+	<fieldset { props.attributes()... }>
+		<legend class="gosh-label">{ props.Label }</legend>
+		<div class="flex items-center justify-between gap-2">
+			if props.URL != nil {
+				<button { props.monthButton(-1, "previous", orDefault(props.PreviousLabel, "Previous month"))... }>&lsaquo;</button>
+			}
+			<span class="font-medium" aria-live="polite">{ props.monthLabel() }</span>
+			if props.URL != nil {
+				<button { props.monthButton(1, "next", orDefault(props.NextLabel, "Next month"))... }>&rsaquo;</button>
+			}
+		</div>
+		<table class="gosh-days">
+			<thead>
+				<tr>
+					for _, header := range props.weekdays() {
+						<th scope="col" abbr={ header.full }>{ header.short }</th>
+					}
+				</tr>
+			</thead>
+			<tbody>
+				for _, week := range props.weeks() {
+					<tr>
+						for _, cell := range week {
+							<td>
+								if cell.value != "" {
+									<label class="gosh-day">
+										<input { cell.input... }/>
+										<span aria-hidden="true">{ cell.number }</span>
+									</label>
+								}
+							</td>
+						}
+					</tr>
+				}
+			</tbody>
+		</table>
+		if props.keeps() {
+			<input type="hidden" name={ props.Name } value={ formatDay(props.Selected) }/>
+		}
+		@fieldMessages(props.field())
+	</fieldset>
+}
+
+templ datePicker(props DatePickerProps) {
+	<div { props.wrapperAttributes()... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		<div class="flex items-center gap-2">
+			<input { props.inputAttributes()... }/>
+			if props.CalendarURL != "" {
+				@button(props.trigger().withAttr("popovertarget", props.popoverID())) {
+					<span aria-hidden="true">&#128197;</span>
+				}
+			}
+		</div>
+		if props.CalendarURL != "" {
+			@Popover(PopoverProps{ID: props.popoverID(), Source: props.CalendarURL, LoadError: props.LoadError, Attrs: map[string]any{"aria-label": props.Label}})
+		}
+		@fieldMessages(props.field())
+	</div>
+}

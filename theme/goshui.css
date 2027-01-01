@@ -648,6 +648,12 @@
     }
   }
 
+  /* The parts of a date take the focus, not always the input itself. */
+  .gosh-input[type="date"]:focus-within {
+    outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
+    outline-offset: var(--gosh-focus-offset);
+  }
+
   .gosh-textarea {
     min-height: 6rem;
   }
@@ -1121,6 +1127,268 @@
 
     &[data-dismissed] > [role="tooltip"] {
       display: none;
+    }
+  }
+
+  .gosh-calendar {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .gosh-calendar-move {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    border-color: var(--gosh-color-border);
+
+    &[aria-disabled="true"] {
+      opacity: 0.5;
+    }
+  }
+
+  .gosh-days {
+    border-collapse: collapse;
+    text-align: center;
+    font-size: var(--gosh-text-sm);
+
+    & th {
+      color: var(--gosh-color-muted);
+      font-weight: var(--gosh-font-weight-medium);
+    }
+
+    & :is(th, td) {
+      padding: 0;
+    }
+  }
+
+  .gosh-day {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--gosh-radius-sm);
+
+    /* Today is underlined and the chosen day filled, not only colored. */
+    &:has([aria-current="date"]) {
+      font-weight: var(--gosh-font-weight-bold);
+      text-decoration: underline;
+    }
+
+    &:has(input:checked) {
+      border-color: var(--gosh-color-primary);
+      background-color: var(--gosh-color-primary);
+      color: var(--gosh-color-on-primary);
+    }
+
+    &:has(input:disabled) {
+      opacity: 0.4;
+      text-decoration: line-through;
+    }
+
+    &:has(input:focus-visible) {
+      outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
+      outline-offset: var(--gosh-focus-offset);
+    }
+
+    @media (forced-colors: active) {
+      &:has(input:checked) {
+        border: 3px solid Highlight;
+      }
+    }
+  }
+
+  .gosh-list-select {
+    min-height: 6rem;
+    height: auto;
+  }
+
+  .gosh-tree,
+  .gosh-tree ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .gosh-tree ul {
+    margin-inline-start: var(--gosh-space-2);
+    padding-inline-start: var(--gosh-space-3);
+    border-inline-start: 1px solid var(--gosh-color-border);
+  }
+
+  .gosh-tree-item {
+    display: block;
+    padding: var(--gosh-space-1) var(--gosh-space-2);
+    border-radius: var(--gosh-radius-sm);
+    overflow-wrap: anywhere;
+
+    &[aria-current="page"] {
+      font-weight: var(--gosh-font-weight-bold);
+    }
+
+    &:focus-visible {
+      outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
+    }
+  }
+
+  summary.gosh-tree-item {
+    display: list-item;
+    cursor: pointer;
+  }
+
+  .gosh-hover-card {
+    position: relative;
+    display: inline-block;
+
+    & > .gosh-card-preview {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: var(--gosh-layer-dropdown);
+      width: max-content;
+      max-width: min(18rem, 80vw);
+      padding: var(--gosh-space-3);
+      border: 1px solid var(--gosh-color-border);
+      border-radius: var(--gosh-radius-md);
+      background-color: var(--gosh-color-background);
+      color: var(--gosh-color-foreground);
+      box-shadow: var(--gosh-shadow-md);
+      font-size: var(--gosh-text-sm);
+    }
+
+    &:not([data-dismissed]):is(:hover, :focus-within) > .gosh-card-preview:not(:empty) {
+      display: block;
+    }
+  }
+
+  .gosh-popover.gosh-toggle-tip {
+    max-width: 16rem;
+    padding: var(--gosh-space-3);
+    font-size: var(--gosh-text-sm);
+  }
+
+  .gosh-action-bar {
+    position: sticky;
+    bottom: var(--gosh-space-4);
+    z-index: var(--gosh-layer-sticky);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gosh-space-3);
+    padding: var(--gosh-space-3) var(--gosh-space-4);
+    border: 1px solid var(--gosh-color-border);
+    border-radius: var(--gosh-radius-lg);
+    background-color: var(--gosh-color-background);
+    box-shadow: var(--gosh-shadow-lg);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .gosh-carousel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gosh-space-2);
+    min-width: 0;
+  }
+
+  .gosh-slides {
+    /* Holds absolute content, which would otherwise widen the page. */
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    &:focus-visible {
+      outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
+      outline-offset: var(--gosh-focus-offset);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
+  }
+
+  .gosh-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .gosh-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gosh-space-2);
+
+    & > svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border: 1px solid var(--gosh-color-border);
+      border-radius: var(--gosh-radius-sm);
+      /* The sample is the information, so forced colors keep it. */
+      forced-color-adjust: none;
+    }
+  }
+
+  .gosh-scroll-area {
+    position: relative;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--gosh-color-border);
+    border-radius: var(--gosh-radius-md);
+    padding: var(--gosh-space-3);
+
+    &:focus-visible {
+      outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
+      outline-offset: var(--gosh-focus-offset);
+    }
+  }
+
+  .gosh-splitter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gosh-space-2);
+
+    & > .gosh-pane {
+      position: relative;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      overflow: auto;
+    }
+
+    & > .gosh-handle {
+      display: none;
+    }
+
+    @media (min-width: 40rem) {
+      flex-direction: row;
+
+      & > .gosh-pane {
+        flex: 1 1 0;
+      }
+
+      & > .gosh-pane:first-child {
+        flex: 0 0 var(--gosh-split, 50%);
+      }
+
+      & > .gosh-handle:not([hidden]) {
+        display: block;
+        flex: 0 0 0.5rem;
+        border-radius: 999px;
+        background-color: var(--gosh-color-border);
+        cursor: col-resize;
+        touch-action: none;
+
+        &:focus-visible {
+          outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
+          outline-offset: var(--gosh-focus-offset);
+        }
+      }
     }
   }
 

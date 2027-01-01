@@ -1,0 +1,32 @@
+package ui
+
+templ hoverCard(props HoverCardProps, link, card templ.Attributes) {
+	<span class="gosh-hover-card" x-data="goshTooltip" x-bind="root">
+		<a href={ templ.URL(props.Href) } { link... }>
+			{ children... }
+		</a>
+		<span { card... }>
+			if props.Content != nil {
+				@props.Content
+			}
+		</span>
+	</span>
+}
+
+templ toggleTip(props ToggleTipProps) {
+	@IconButton(props.Label, ButtonProps{Variant: Ghost, Size: ButtonSm, Attrs: map[string]any{"popovertarget": props.ID}}) {
+		<span aria-hidden="true">&#9432;</span>
+	}
+	<div id={ props.ID } class="gosh-popover gosh-toggle-tip" popover="auto">{ props.Text }</div>
+}
+
+templ actionBar(props ActionBarProps, attrs templ.Attributes) {
+	<div x-data="goshActionBar" data-name={ props.Name }>
+		<span class="sr-only" role="status" x-text="announcement"></span>
+		<div { attrs... }>
+			<p class="text-sm font-medium" x-bind="counted" hidden><span x-text="count"></span> { orDefault(props.CountLabel, "selected") }</p>
+			{ children... }
+			<button type="button" class="gosh-link underline" x-bind="clear" hidden>{ orDefault(props.ClearLabel, "Clear") }</button>
+		</div>
+	</div>
+}

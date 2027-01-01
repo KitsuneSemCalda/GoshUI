@@ -103,6 +103,27 @@ func New(apiURL string, css []byte) http.Handler {
 	})
 	// An empty answer removes the tag.
 	mux.HandleFunc("DELETE /tag", func(http.ResponseWriter, *http.Request) {})
+	month := func(r *http.Request) time.Time {
+		m, _ := time.Parse("2006-01", r.URL.Query().Get("month"))
+		return m
+	}
+	mux.HandleFunc("GET /due", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, dueCalendar(month(r), r.URL.Query().Get("due")))
+	})
+	mux.HandleFunc("GET /birth", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, birthCalendar(month(r)))
+	})
+	mux.HandleFunc("GET /due-sent", func(w http.ResponseWriter, r *http.Request) {
+		r.ParseForm()
+		render(w, r, sent(r.Form.Get("due")+"|"+r.Form.Get("birth")+"|"+strings.Join(r.Form["squad"], ",")))
+	})
+	mux.HandleFunc("GET /tree", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, ui.TreeNodes([]ui.TreeNode{{Label: "remote file"}}))
+	})
+	mux.HandleFunc("GET /log", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, moreLog())
+	})
+	mux.HandleFunc("POST /width", func(http.ResponseWriter, *http.Request) {})
 	mux.HandleFunc("GET /picks", func(w http.ResponseWriter, r *http.Request) {
 		r.ParseForm()
 		picks := strings.Join(r.Form["day"], ",") + "|" + strings.Join(r.Form["addon"], ",") + "|" + r.Form.Get("plan")
