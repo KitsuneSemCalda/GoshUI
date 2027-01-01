@@ -253,3 +253,16 @@ A value edited in place (HTMX). `Editable` shows it with a button that asks the 
 - Answer an invalid value with the form and its `Error`, with status 200.
 - Escape cancels when `theme.Script` and Alpine.js are loaded.
 - `Type` picks the input; passwords are rejected.
+
+## Listbox
+
+<img src="images/listbox.png" alt="Listbox" width="480">
+
+A native select that shows several options at once. `Multiple` lets more than one be chosen, and `CountLabel` counts them with Alpine. `ValidateURL` posts a changed choice.
+
+```templ
+@ui.Listbox(ui.ListboxProps{
+	ID: "squads", Name: "squad", Label: "Squads", Multiple: true, CountLabel: "chosen",
+	Options: []ui.Option{{Value: "core", Label: "Core"}, {Value: "web", Label: "Web"}},
+})
+```

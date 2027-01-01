@@ -138,3 +138,40 @@ Several lines of code, kept as written. Long lines scroll, also with the keyboar
 
 - `Label` is required and names the block.
 - `Copy` adds a button (Alpine.js).
+
+## TreeView
+
+<img src="images/tree-view.png" alt="TreeView" width="480">
+
+Nested lists whose branches are native `details` elements. Alpine adds the arrow keys. A node with `Source` is loaded when first opened: answer with `ui.TreeNodes`.
+
+```templ
+@ui.TreeView(ui.TreeViewProps{Label: "Files", Nodes: []ui.TreeNode{
+	{Label: "ui", Children: []ui.TreeNode{{Label: "button.go", Href: "/files/button"}}},
+	{Label: "vendor", Source: "/files/vendor"},
+}})
+```
+
+## ActionBar
+
+<img src="images/action-bar.png" alt="ActionBar" width="480">
+
+The actions on the checked rows. It counts the checkboxes named `Name` and, with Alpine, hides while none is checked. Put it in their form, and check on the server which rows the person may act on.
+
+```templ
+@ui.ActionBar(ui.ActionBarProps{Name: "user", Label: "Selected users"}) {
+	@ui.Button(ui.ButtonProps{Type: ui.TypeSubmit}) {
+		Archive
+	}
+}
+```
+
+## ColorSwatch
+
+<img src="images/color-swatch.png" alt="ColorSwatch" width="480">
+
+A sample of a color that is data, such as that of a product. `Color` must be hexadecimal.
+
+```templ
+@ui.ColorSwatch(ui.ColorSwatchProps{Color: "#005fcc", Label: "Ocean", ShowLabel: true})
+```

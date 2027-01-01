@@ -136,3 +136,25 @@ Sections that open and close, one at a time unless `Multiple` is set.
 ```
 
 - An item takes `Content`, a component, or `Source`, loaded when first opened (HTMX and Alpine.js).
+
+## HoverCard
+
+<img src="images/hover-card.png" alt="HoverCard" width="480">
+
+A link that previews its target on hover and focus; Escape hides the card. With `Source`, HTMX loads the card once. Touch screens never show it, so the link must lead to the same information. Keep the card to text and inline elements, as it may sit in a paragraph.
+
+```templ
+@ui.HoverCard(ui.HoverCardProps{ID: "ana", Href: "/users/ana", Source: "/users/ana/card"}) {
+	Ana Souza
+}
+```
+
+## ToggleTip
+
+<img src="images/toggle-tip.png" alt="ToggleTip" width="480">
+
+A button that shows a short explanation on click. Unlike a `Tooltip`, touch screens and keyboards reach it. It needs no script.
+
+```templ
+@ui.ToggleTip(ui.ToggleTipProps{ID: "billing", Label: "About billing", Text: "Billed every month."})
+```

@@ -63,7 +63,8 @@ make example   # http://127.0.0.1:8080
 | --- | --- |
 | Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Center`, `Wrap`, `AspectRatio`, `Image`, `VisuallyHidden` |
 | Typography | `Heading`, `Text`, `Link`, `ButtonLink`, `Blockquote`, `Highlight` |
-| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup`, `RadioCards`, `CheckboxGroup`, `CheckboxCards`, `Fieldset`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm` |
+| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup`, `RadioCards`, `CheckboxGroup`, `CheckboxCards`, `Fieldset`, `Listbox`, `Calendar`, `DatePicker`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm` |
+| Panels | `Carousel`, `ScrollArea`, `ScrollMore`, `Splitter`, `ColorSwatch`, `HoverCard`, `ToggleTip`, `ActionBar`, `TreeView`, `TreeNodes` |
 | Feedback | `Alert`, `Badge`, `StatusDot`, `Spinner`, `Progress`, `ProgressCircle`, `ToastRegion`, `Toast` |
 | App shell | `SkipNav`, `IconButton`, `CloseButton`, `ButtonGroup` |
 | Overlays | `Dialog`, `DialogTrigger`, `DialogClose`, `Popover`, `PopoverTrigger`, `Disclosure`, `DisclosureSummary` |
@@ -152,6 +153,15 @@ The zero value of each option keeps the component plain.
 | `CheckboxGroup`, `CheckboxCards` | `Max`, `SelectAll` | Limits the choices, or checks them all | Alpine |
 | `ProgressCircle` | `Source` | Refreshes every two seconds | HTMX |
 | `StatusDot` | `Source` | Refreshes every five seconds | HTMX |
+| `Calendar` | `URL` | Moves between months | HTMX |
+| `DatePicker` | `CalendarURL` | Chooses the day in a calendar of the server | HTMX, Alpine |
+| `Listbox` | `CountLabel` | Counts the chosen options | Alpine |
+| `Listbox`, `DatePicker` | `ValidateURL` | Posts a changed choice | HTMX |
+| `TreeView` | `TreeNode.Source` | Loads a branch when first opened | HTMX, Alpine |
+| `HoverCard` | `Source` | Loads the card on first hover or focus | HTMX |
+| `Carousel` | `Slide.Source` | Loads a slide when it comes into view | HTMX |
+| `ScrollArea` | `NextURL` | Loads more at the end | HTMX |
+| `Splitter` | `SaveURL` | Posts the new size | HTMX, Alpine |
 | `PinInput` | `AutoSubmit` | Sends the form once complete | Alpine |
 | `Editable` | `EditURL` | Edits a value in place | HTMX, Alpine |
 | `Tag` | `Dismissible` | Can be removed from the page | Alpine |
@@ -164,7 +174,7 @@ The zero value of each option keeps the component plain.
 
 When a `Source` fails, `Dialog`, `Popover`, `Disclosure`, `Accordion` and `Tabs` announce it with the text of `LoadError`. A `Combobox` announces `EmptyLabel` when nothing matches, and keeps a form from sending text that chose no option, with `ChoiceError`.
 
-`Tabs`, `Menu`, `Combobox`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `EditableForm` and an `Avatar` with a picture always use Alpine. `Editable` needs HTMX. Layout and typography are only HTML and Tailwind.
+`Tabs`, `Menu`, `Combobox`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `EditableForm` and an `Avatar` with a picture always use Alpine. `Calendar`, `TreeView`, `ActionBar`, `Carousel`, `Splitter` and `HoverCard` use Alpine too, and stay usable without it, except for resizing a `Splitter`. `Editable` needs HTMX. Layout and typography are only HTML and Tailwind.
 
 ## Uploads
 

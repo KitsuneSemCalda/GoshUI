@@ -32,3 +32,16 @@ Keeps a shape while the width changes. The child, such as an `Image` or a `video
 ```
 
 - `Ratio`: `RatioVideo` (default), `RatioSquare`, `RatioPhoto`, `RatioPortrait`, `RatioWide`.
+
+## Carousel
+
+<img src="images/carousel.png" alt="Carousel" width="480">
+
+Slides side by side, scrolled with CSS snapping; it never moves by itself. Alpine adds the buttons. A slide with `Source` is loaded when it comes into view.
+
+```templ
+@ui.Carousel(ui.CarouselProps{ID: "tour", Label: "Tour", Slides: []ui.Slide{
+	{Label: "Welcome", Content: welcome()},
+	{Label: "Figures", Source: "/tour/figures"},
+}})
+```

@@ -2,7 +2,7 @@
 
 [All components](README.md)
 
-Plain HTML and Tailwind: no HTMX, Alpine.js or JavaScript.
+Plain HTML and Tailwind, except `ScrollArea` with `NextURL`, which uses HTMX, and `Splitter`, which uses Alpine.
 
 ## Box
 
@@ -148,4 +148,29 @@ Text for screen readers only, so there is no picture.
 @ui.VisuallyHidden(ui.SlotProps{}) {
 	Opens in a new tab
 }
+```
+
+## ScrollArea
+
+<img src="images/scroll-area.png" alt="ScrollArea" width="480">
+
+A bounded region that scrolls, by keyboard too. `Class` changes its height. With `NextURL`, HTMX loads more when the end comes into view: answer with the next items and, if there are more, a `ui.ScrollMore`.
+
+```templ
+@ui.ScrollArea(ui.ScrollAreaProps{Label: "History", NextURL: "/history?page=2"}) {
+	@entries(firstPage)
+}
+```
+
+## Splitter
+
+<img src="images/splitter.png" alt="Splitter" width="480">
+
+Two panes with a handle, dragged or moved by the arrow keys with Alpine. On screens narrower than 640px they stack. With `SaveURL`, HTMX posts the new size under `Name`; check it is a number from 10 to 90.
+
+```templ
+@ui.Splitter(ui.SplitterProps{
+	ID: "mail", Label: "Resize the list", Size: 35, Name: "size", SaveURL: "/layout",
+	Start: list(), End: message(),
+})
 ```
