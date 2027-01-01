@@ -432,3 +432,56 @@ templ shotAvatar() {
 @ui.Avatar(ui.AvatarProps{Name: "Carla Dias", Size: ui.AvatarLg})
 </div>
 }
+
+templ shotList() {
+@ui.List(ui.ListProps{}) {
+<li>Invite the team</li>
+<li>Choose a plan</li>
+}
+@ui.List(ui.ListProps{Marker: ui.MarkerNumber}) {
+<li>Create the account</li>
+<li>Confirm the e-mail</li>
+}
+}
+
+templ shotDataList() {
+@ui.DataList(ui.DataListProps{Horizontal: true, Items: []ui.DataItem{
+{Label: "Name", Value: "Ana Souza"},
+{Label: "Role", Value: "Administrator"},
+{Label: "Joined", Value: "2 March"},
+}})
+}
+
+templ shotTimeline() {
+@ui.Timeline(ui.TimelineProps{Items: []ui.TimelineItem{
+{Title: "Account created", When: "2 March"},
+{Title: "Plan changed", When: "9 March", Description: "Now on the team plan."},
+{Title: "Invoice paid", When: "1 April"},
+}})
+}
+
+templ shotTag() {
+<div class="flex flex-wrap gap-2">
+@ui.Tag(ui.TagProps{Label: "Design"})
+@ui.Tag(ui.TagProps{Label: "Go", Dismissible: true})
+@ui.Tag(ui.TagProps{Label: "HTMX", Remove: templ.Attributes{"hx-delete": "/tags/htmx"}})
+</div>
+}
+
+templ shotCode() {
+<p>
+{ "Run " }
+@ui.Code(ui.CodeProps{}) {
+	make test
+}
+{ " and press " }
+@ui.Kbd(ui.SlotProps{}) {
+	Esc
+}
+{ " to close." }
+</p>
+}
+
+templ shotCodeBlock() {
+@ui.CodeBlock(ui.CodeBlockProps{Label: "Install", Copy: true, Text: "go get github.com/KitsuneSemCalda/GoshUI\ngo mod vendor"})
+}

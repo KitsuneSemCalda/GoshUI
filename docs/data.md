@@ -42,3 +42,99 @@ One figure with its name.
 ```
 
 - `Source` refreshes it every five seconds (HTMX).
+
+## List
+
+<img src="images/list.png" alt="List" width="480">
+
+A `ul`, or an `ol` with `MarkerNumber`. The children are `li` elements.
+
+```templ
+@ui.List(ui.ListProps{Marker: ui.MarkerNumber}) {
+	<li>Create the account</li>
+	<li>Confirm the e-mail</li>
+}
+```
+
+- `Marker`: `MarkerBullet` (default), `MarkerNumber`, `MarkerNone`.
+
+## DataList
+
+<img src="images/data-list.png" alt="DataList" width="480">
+
+Names and their values as a description list, as in the details of a record.
+
+```templ
+@ui.DataList(ui.DataListProps{Horizontal: true, Items: []ui.DataItem{
+	{Label: "Name", Value: "Ana Souza"},
+	{Label: "Role", Value: "Administrator"},
+}})
+```
+
+- `Horizontal` puts each value beside its name where there is room.
+- `Content`, a component, replaces `Value`.
+
+## Timeline
+
+<img src="images/timeline.png" alt="Timeline" width="480">
+
+Events in sequence, shown in the order given.
+
+```templ
+@ui.Timeline(ui.TimelineProps{Items: []ui.TimelineItem{
+	{Title: "Account created", When: "2 March"},
+	{Title: "Plan changed", When: "9 March", Description: "Now on the team plan."},
+}})
+```
+
+- `When` is the date as shown. `Time` adds its machine-readable form.
+- `Content` adds a component below the description.
+
+## Tag
+
+<img src="images/tag.png" alt="Tag" width="480">
+
+A short neutral label that may be removed. For a status, use [Badge](feedback.md#badge).
+
+```templ
+@ui.Tag(ui.TagProps{Label: "Design"})
+@ui.Tag(ui.TagProps{Label: "Go", Dismissible: true})
+@ui.Tag(ui.TagProps{Label: "HTMX", Remove: templ.Attributes{"hx-delete": "/tags/htmx"}})
+```
+
+- `Dismissible` removes it from the page only (Alpine.js).
+- `Remove` asks the server (HTMX). Answer with status 200 and an empty body: HTMX does not swap a 204.
+- With `theme.Script` and Alpine.js, the focus moves to the next control after a removal.
+
+## Code and Kbd
+
+<img src="images/code.png" alt="Code and Kbd" width="480">
+
+Code, or a key to press, within a line of text.
+
+```templ
+<p>
+	{ "Run " }
+	@ui.Code(ui.CodeProps{}) {
+		make test
+	}
+	{ " and press " }
+	@ui.Kbd(ui.SlotProps{}) {
+		Esc
+	}
+	{ " to close." }
+</p>
+```
+
+## CodeBlock
+
+<img src="images/code-block.png" alt="CodeBlock" width="480">
+
+Several lines of code, kept as written. Long lines scroll, also with the keyboard.
+
+```templ
+@ui.CodeBlock(ui.CodeBlockProps{Label: "Install", Copy: true, Text: "go get github.com/KitsuneSemCalda/GoshUI\ngo mod vendor"})
+```
+
+- `Label` is required and names the block.
+- `Copy` adds a button (Alpine.js).

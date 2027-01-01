@@ -11,6 +11,6 @@ Each page shows the components, how to use them and their main options. The full
 | [Feedback and status](feedback.md) | [Alert](feedback.md#alert), [Badge](feedback.md#badge), [Toast](feedback.md#toast), [Spinner](feedback.md#spinner), [Progress](feedback.md#progress), [Skeleton](feedback.md#skeleton), [EmptyState](feedback.md#emptystate) |
 | [Overlays and disclosure](overlays.md) | [Dialog](overlays.md#dialog), [Drawer](overlays.md#drawer), [ConfirmDialog](overlays.md#confirmdialog), [Popover](overlays.md#popover), [Menu](overlays.md#menu), [Tooltip](overlays.md#tooltip), [Disclosure](overlays.md#disclosure), [Accordion](overlays.md#accordion) |
 | [Navigation](navigation.md) | [Breadcrumb](navigation.md#breadcrumb), [TabNav](navigation.md#tabnav), [Tabs](navigation.md#tabs), [Pagination](navigation.md#pagination), [Steps](navigation.md#steps) |
-| [Data display](data.md) | [Table](data.md#table), [Avatar](data.md#avatar), [Stat](data.md#stat) |
+| [Data display](data.md) | [Table](data.md#table), [Avatar](data.md#avatar), [Stat](data.md#stat), [List](data.md#list), [DataList](data.md#datalist), [Timeline](data.md#timeline), [Tag](data.md#tag), [Code and Kbd](data.md#code-and-kbd), [CodeBlock](data.md#codeblock) |
 
 The pictures show the default light theme in Chromium. Retake them with `make docs-screenshots` after changing how a component looks.

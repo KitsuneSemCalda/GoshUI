@@ -54,4 +54,10 @@ var shots = []shot{
 	{Name: "pagination", Body: shotPagination(), Width: 720},
 	{Name: "table", Body: shotTable()},
 	{Name: "avatar", Body: shotAvatar()},
+	{Name: "list", Body: shotList()},
+	{Name: "data-list", Body: shotDataList()},
+	{Name: "timeline", Body: shotTimeline()},
+	{Name: "tag", Body: shotTag()},
+	{Name: "code", Body: shotCode()},
+	{Name: "code-block", Body: shotCodeBlock()},
 }
