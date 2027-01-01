@@ -1,0 +1,63 @@
+# Typography and links
+
+[All components](README.md)
+
+Plain HTML and Tailwind.
+
+## Heading
+
+<img src="images/heading.png" alt="Heading" width="480">
+
+`h1` to `h4`. Choose the level by the page outline and change the size with `Class`.
+
+```templ
+@ui.Heading(ui.HeadingProps{Level: ui.H1}) {
+	Users
+}
+```
+
+- `Level`: `H2` (default), `H1`, `H3`, `H4`.
+
+## Text
+
+<img src="images/text.png" alt="Text" width="480">
+
+A paragraph or inline text.
+
+```templ
+@ui.Text(ui.TextProps{Size: ui.TextSm, Tone: ui.ToneMuted}) {
+	No results.
+}
+```
+
+- `As`: `TextP` (default), `TextSpan`, `TextDiv`.
+- `Size`: `TextBase` (default), `TextSm`, `TextLg`.
+- `Tone`: `ToneDefault`, `ToneMuted`, `ToneDanger`, `ToneSuccess`.
+
+## Link
+
+<img src="images/link.png" alt="Link" width="480">
+
+An underlined anchor.
+
+```templ
+@ui.Link(ui.LinkProps{Href: "/users"}) {
+	Users
+}
+```
+
+- Unsafe schemes such as `javascript:` are replaced.
+- An address on another site needs `External`, which adds `rel="noopener noreferrer"`.
+- `Current` marks the link to the page being shown.
+
+## ButtonLink
+
+<img src="images/button-link.png" alt="ButtonLink" width="480">
+
+An anchor that looks like a button, for navigation. It takes a variant and a size.
+
+```templ
+@ui.ButtonLink(ui.LinkProps{Href: "/users/new"}, ui.Solid, ui.ButtonMd) {
+	New user
+}
+```

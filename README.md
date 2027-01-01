@@ -72,7 +72,7 @@ make example   # http://127.0.0.1:8080
 | Widgets | `Tabs`, `Menu`, `Combobox`, `ComboboxOptions`, `Tooltip`, `FileField` |
 | More | `Accordion`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `ConfirmDialog`, `Skeleton`, `Steps`, `Stat`, `EmptyState` |
 
-Each one has an example in [`ui/`](ui/), in the `*example_test.go` files.
+[`docs/`](docs/README.md) shows each one with a picture and how to use it. There is also an example of each in [`ui/`](ui/), in the `*example_test.go` files.
 
 ```go
 @ui.Card(ui.CardProps{}) {

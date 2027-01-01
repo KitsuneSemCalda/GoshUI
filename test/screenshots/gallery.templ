@@ -1,0 +1,434 @@
+package main
+
+import "github.com/KitsuneSemCalda/GoshUI/ui"
+
+templ shotBox() {
+@ui.Box(ui.BoxProps{As: ui.AsSection, Class: "rounded-md bg-surface p-4"}) {
+A plain section with its own classes.
+}
+}
+
+templ shotStack() {
+@ui.Stack(ui.StackProps{Direction: ui.Row, Gap: ui.GapSm}) {
+@tile("One")
+@tile("Two")
+@tile("Three")
+}
+}
+
+templ shotGrid() {
+@ui.Grid(ui.GridProps{Columns: ui.ThreeColumns}) {
+@tile("One")
+@tile("Two")
+@tile("Three")
+@tile("Four")
+@tile("Five")
+@tile("Six")
+}
+}
+
+templ shotContainer() {
+@ui.Container(ui.ContainerProps{Size: ui.ContainerSm}) {
+@tile("Centered, at most max-w-xl wide")
+}
+}
+
+templ shotSeparator() {
+<p class="pb-2">Above</p>
+@ui.Separator(ui.SlotProps{})
+<p class="pt-2">Below</p>
+}
+
+templ shotCard() {
+@ui.Card(ui.CardProps{As: ui.AsArticle}) {
+@ui.CardHeader(ui.SlotProps{}) {
+@ui.Heading(ui.HeadingProps{Level: ui.H3}) {
+Profile
+}
+}
+@ui.CardBody(ui.SlotProps{}) {
+Ana Souza, administrator.
+}
+@ui.CardFooter(ui.SlotProps{}) {
+@ui.Button(ui.ButtonProps{Variant: ui.Outline}) {
+Cancel
+}
+@ui.Button(ui.ButtonProps{Variant: ui.Solid}) {
+Save
+}
+}
+}
+}
+
+templ shotHeading() {
+@ui.Heading(ui.HeadingProps{Level: ui.H1}) {
+Heading 1
+}
+@ui.Heading(ui.HeadingProps{}) {
+Heading 2
+}
+@ui.Heading(ui.HeadingProps{Level: ui.H3}) {
+Heading 3
+}
+@ui.Heading(ui.HeadingProps{Level: ui.H4}) {
+Heading 4
+}
+}
+
+templ shotText() {
+@ui.Text(ui.TextProps{Size: ui.TextLg}) {
+Large text
+}
+@ui.Text(ui.TextProps{}) {
+Default text
+}
+@ui.Text(ui.TextProps{Size: ui.TextSm, Tone: ui.ToneMuted}) {
+Small muted text
+}
+@ui.Text(ui.TextProps{Tone: ui.ToneDanger}) {
+Danger text
+}
+@ui.Text(ui.TextProps{Tone: ui.ToneSuccess}) {
+Success text
+}
+}
+
+templ shotLink() {
+@ui.Link(ui.LinkProps{Href: "/users"}) {
+Users
+}
+}
+
+templ shotButtonLink() {
+@ui.ButtonLink(ui.LinkProps{Href: "/users/new"}, ui.Solid, ui.ButtonMd) {
+New user
+}
+}
+
+templ shotButton() {
+<div class="flex flex-wrap items-center gap-2">
+@ui.Button(ui.ButtonProps{Variant: ui.Solid}) {
+Solid
+}
+@ui.Button(ui.ButtonProps{Variant: ui.Outline}) {
+Outline
+}
+@ui.Button(ui.ButtonProps{Variant: ui.Ghost}) {
+Ghost
+}
+@ui.Button(ui.ButtonProps{Variant: ui.Danger}) {
+Danger
+}
+</div>
+<div class="flex flex-wrap items-center gap-2">
+@ui.Button(ui.ButtonProps{Variant: ui.Solid, Size: ui.ButtonSm}) {
+Small
+}
+@ui.Button(ui.ButtonProps{Variant: ui.Solid}) {
+Medium
+}
+@ui.Button(ui.ButtonProps{Variant: ui.Solid, Size: ui.ButtonLg}) {
+Large
+}
+@ui.Button(ui.ButtonProps{Variant: ui.Solid, Disabled: true}) {
+Disabled
+}
+</div>
+}
+
+templ shotIconButton() {
+<div class="flex items-center gap-2">
+@ui.IconButton("Add", ui.ButtonProps{Size: ui.ButtonSm}) {
++
+}
+@ui.IconButton("Refresh", ui.ButtonProps{Variant: ui.Outline}) {
+&#8635;
+}
+@ui.IconButton("Open menu", ui.ButtonProps{Variant: ui.Ghost, Size: ui.ButtonLg}) {
+&#9776;
+}
+</div>
+}
+
+templ shotCloseButton() {
+@ui.CloseButton(ui.CloseButtonProps{})
+}
+
+templ shotButtonGroup() {
+@ui.ButtonGroup(ui.ButtonGroupProps{Label: "Actions"}) {
+@ui.Button(ui.ButtonProps{Variant: ui.Outline}) {
+Cancel
+}
+@ui.Button(ui.ButtonProps{Variant: ui.Solid}) {
+Save
+}
+}
+@ui.ButtonGroup(ui.ButtonGroupProps{Label: "View", Attached: true}) {
+@ui.Button(ui.ButtonProps{Variant: ui.Outline}) {
+List
+}
+@ui.Button(ui.ButtonProps{Variant: ui.Outline}) {
+Board
+}
+@ui.Button(ui.ButtonProps{Variant: ui.Outline}) {
+Calendar
+}
+}
+}
+
+templ shotCopyButton() {
+@ui.CopyButton(ui.CopyButtonProps{Text: "INVITE-2027", Label: "Copy invite code", Button: ui.ButtonProps{Variant: ui.Outline}})
+}
+
+templ shotSkipNav() {
+@ui.SkipNav(ui.SkipNavProps{})
+<p class="pt-8">The link shows when it has the focus.</p>
+}
+
+templ shotInputField() {
+@ui.InputField(ui.InputFieldProps{ID: "name", Name: "name", Label: "Name", Value: "Ana Souza", Help: "As shown to your team"})
+@ui.InputField(ui.InputFieldProps{ID: "email", Name: "email", Label: "E-mail", Type: ui.InputEmail, Value: "ana@", Error: "Enter a valid e-mail."})
+@ui.InputField(ui.InputFieldProps{ID: "password", Name: "password", Label: "Password", Type: ui.InputPassword, Reveal: true})
+}
+
+templ shotTextareaField() {
+@ui.TextareaField(ui.TextareaFieldProps{ID: "bio", Name: "bio", Label: "Biography", Value: "Writes Go.", MaxLength: 200})
+}
+
+templ shotSelectField() {
+@ui.SelectField(ui.SelectFieldProps{ID: "role", Name: "role", Label: "Role", Options: roles, Placeholder: "Choose a role"})
+}
+
+templ shotCheckbox() {
+@ui.Checkbox(ui.CheckboxProps{ID: "terms", Name: "terms", Label: "Accept the terms", Checked: true})
+@ui.Checkbox(ui.CheckboxProps{ID: "news", Name: "news", Label: "Receive news"})
+}
+
+templ shotSwitch() {
+@ui.Switch(ui.CheckboxProps{ID: "alerts", Name: "alerts", Label: "E-mail alerts", Checked: true})
+@ui.Switch(ui.CheckboxProps{ID: "sms", Name: "sms", Label: "SMS alerts"})
+}
+
+templ shotRadioGroup() {
+@ui.RadioGroup(ui.RadioGroupProps{ID: "access", Name: "access", Label: "Access", Options: roles, Value: "reader"})
+}
+
+templ shotNumberField() {
+@ui.NumberField(ui.NumberFieldProps{ID: "seats", Name: "seats", Label: "Seats", Value: 5, Min: 1, Max: 50})
+}
+
+templ shotSliderField() {
+@ui.SliderField(ui.SliderFieldProps{ID: "quota", Name: "quota", Label: "Storage quota", Value: 40})
+}
+
+templ shotTagsField() {
+@ui.TagsField(ui.TagsFieldProps{ID: "skills", Name: "skill", Label: "Skills", Values: []string{"Go", "HTMX"}, Help: "Press Enter or comma to add."})
+}
+
+templ shotCombobox() {
+@ui.Combobox(ui.ComboboxProps{ID: "country", Name: "country", Label: "Country", Options: countries})
+}
+
+templ shotFileField() {
+@ui.FileField(ui.FileFieldProps{ID: "photo", Name: "photo", Label: "Photo", Accept: "image/*", Help: "PNG or JPEG"})
+}
+
+templ shotAlert() {
+@ui.Alert(ui.AlertProps{Status: ui.StatusInfo}) {
+A new version is available.
+}
+@ui.Alert(ui.AlertProps{Status: ui.StatusSuccess}) {
+Your changes were saved.
+}
+@ui.Alert(ui.AlertProps{Status: ui.StatusWarning, Dismissible: true}) {
+The trial ends tomorrow.
+}
+@ui.Alert(ui.AlertProps{Status: ui.StatusDanger}) {
+The payment failed.
+}
+}
+
+templ shotBadge() {
+<div class="flex gap-2">
+@ui.Badge(ui.BadgeProps{Status: ui.StatusInfo}) {
+New
+}
+@ui.Badge(ui.BadgeProps{Status: ui.StatusSuccess}) {
+Active
+}
+@ui.Badge(ui.BadgeProps{Status: ui.StatusWarning}) {
+Pending
+}
+@ui.Badge(ui.BadgeProps{Status: ui.StatusDanger}) {
+Blocked
+}
+</div>
+}
+
+templ shotSpinner() {
+@ui.Spinner(ui.SpinnerProps{})
+}
+
+templ shotProgress() {
+@ui.Progress(ui.ProgressProps{Label: "Upload", Value: 40})
+}
+
+templ shotToast() {
+@ui.ToastRegion(ui.ToastRegionProps{ID: "toasts"})
+@ui.Button(ui.ButtonProps{Attrs: templ.Attributes{"hx-post": "/toast", "hx-swap": "none"}}) {
+Save
+}
+}
+
+templ shotSkeleton() {
+@ui.Skeleton(ui.SkeletonProps{})
+}
+
+templ shotStat() {
+@ui.Stat(ui.StatProps{Label: "Members", Value: "42", Help: "since Monday"})
+}
+
+templ shotSteps() {
+@ui.Steps(ui.StepsProps{Items: []string{"Account", "Payment", "Review"}, Current: 1})
+}
+
+templ shotEmptyState() {
+@ui.EmptyState(ui.EmptyStateProps{Title: "No invoices", Description: "They appear after the first payment."}) {
+@ui.Button(ui.ButtonProps{Variant: ui.Solid}) {
+Choose a plan
+}
+}
+}
+
+templ shotDialog() {
+@ui.DialogTrigger("d", ui.ButtonProps{}) {
+Open
+}
+@ui.Dialog(ui.DialogProps{ID: "d", Title: "Edit profile"}) {
+@ui.InputField(ui.InputFieldProps{ID: "name", Name: "name", Label: "Name"})
+@ui.DialogClose("d", ui.ButtonProps{Class: "mt-4"}) {
+Done
+}
+}
+}
+
+templ shotDrawerStart() {
+@ui.DialogTrigger("d", ui.ButtonProps{}) {
+Open
+}
+@ui.Dialog(ui.DialogProps{ID: "d", Title: "Menu", Placement: ui.PlacementStart}) {
+@ui.InputField(ui.InputFieldProps{ID: "name", Name: "name", Label: "Name"})
+@ui.DialogClose("d", ui.ButtonProps{Class: "mt-4"}) {
+Done
+}
+}
+}
+
+templ shotDrawerEnd() {
+@ui.DialogTrigger("d", ui.ButtonProps{}) {
+Open
+}
+@ui.Dialog(ui.DialogProps{ID: "d", Title: "Filters", Placement: ui.PlacementEnd}) {
+@ui.InputField(ui.InputFieldProps{ID: "name", Name: "name", Label: "Name"})
+@ui.DialogClose("d", ui.ButtonProps{Class: "mt-4"}) {
+Done
+}
+}
+}
+
+templ shotDrawerBottom() {
+@ui.DialogTrigger("d", ui.ButtonProps{}) {
+Open
+}
+@ui.Dialog(ui.DialogProps{ID: "d", Title: "Share", Placement: ui.PlacementBottom}) {
+@ui.InputField(ui.InputFieldProps{ID: "name", Name: "name", Label: "Name"})
+@ui.DialogClose("d", ui.ButtonProps{Class: "mt-4"}) {
+Done
+}
+}
+}
+
+templ shotConfirmDialog() {
+@ui.DialogTrigger("remove", ui.ButtonProps{Variant: ui.Danger}) {
+Delete
+}
+@ui.ConfirmDialog(ui.ConfirmDialogProps{ID: "remove", Title: "Delete the user?", Message: "This cannot be undone.", Action: templ.Attributes{"hx-delete": "/users/1"}})
+}
+
+templ shotPopover() {
+@ui.PopoverTrigger("actions", ui.ButtonProps{Variant: ui.Outline}) {
+Actions
+}
+@ui.Popover(ui.PopoverProps{ID: "actions"}) {
+@ui.ButtonLink(ui.LinkProps{Href: "/"}, ui.Ghost, ui.ButtonMd) {
+Go home
+}
+}
+}
+
+templ shotDisclosure() {
+@ui.Disclosure(ui.DisclosureProps{Open: true}) {
+@ui.DisclosureSummary(ui.DisclosureSummaryProps{}) {
+Delivery time
+}
+<p class="pt-2">Two business days.</p>
+}
+}
+
+templ shotAccordion() {
+@ui.Accordion(ui.AccordionProps{ID: "faq", Items: []ui.AccordionItem{
+{Title: "Who can invite?", Content: paragraph("Administrators."), Open: true},
+{Title: "How is it billed?", Content: paragraph("Every month.")},
+}})
+}
+
+templ shotTooltip() {
+<div class="pt-12">
+@ui.Tooltip(ui.TooltipProps{ID: "tip", Text: "Sends the report by e-mail"}, ui.ButtonProps{Variant: ui.Outline}) {
+Send
+}
+</div>
+}
+
+templ shotMenu() {
+@ui.Menu(ui.MenuProps{ID: "file", Label: "File", Button: ui.ButtonProps{Variant: ui.Outline}, Items: []ui.MenuItem{
+{Label: "Open home", Href: "/"},
+{Label: "Rename"},
+{Label: "Save file"},
+}})
+}
+
+templ shotBreadcrumb() {
+@ui.Breadcrumb(ui.NavProps{Items: navItems})
+}
+
+templ shotTabNav() {
+@ui.TabNav(ui.NavProps{Items: navItems})
+}
+
+templ shotTabs() {
+@ui.Tabs(ui.TabsProps{ID: "tabs", Label: "Account", Items: []ui.Tab{
+{Label: "Summary", Content: paragraph("Summary panel.")},
+{Label: "History", Content: paragraph("History panel.")},
+{Label: "Billing", Content: paragraph("Billing panel.")},
+}})
+}
+
+templ shotPagination() {
+@ui.Pagination(ui.PaginationProps{Page: 5, Pages: 9, URL: pageURL})
+}
+
+templ shotTable() {
+@ui.Table(ui.TableProps{Caption: "Members"}) {
+<thead><tr><th scope="col">Name</th><th scope="col">Role</th></tr></thead>
+<tbody><tr><td>Ana Souza</td><td>Administrator</td></tr><tr><td>Bruno Lima</td><td>Reader</td></tr></tbody>
+}
+}
+
+templ shotAvatar() {
+<div class="flex items-center gap-2">
+@ui.Avatar(ui.AvatarProps{Name: "Ana Souza", Size: ui.AvatarSm})
+@ui.Avatar(ui.AvatarProps{Name: "Bruno Lima"})
+@ui.Avatar(ui.AvatarProps{Name: "Carla Dias", Size: ui.AvatarLg})
+</div>
+}

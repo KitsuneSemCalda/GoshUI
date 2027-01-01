@@ -1,0 +1,46 @@
+package main
+
+import (
+	"strconv"
+
+	"github.com/KitsuneSemCalda/GoshUI/secure"
+	"github.com/KitsuneSemCalda/GoshUI/ui"
+)
+
+var (
+	navItems  = []ui.NavItem{{Label: "Home", Href: "/"}, {Label: "Users", Href: "/users", Current: true}}
+	countries = []ui.Option{{Value: "at", Label: "Austria"}, {Value: "br", Label: "Brazil"}, {Value: "ca", Label: "Canada"}}
+	roles     = []ui.Option{{Value: "admin", Label: "Administrator"}, {Value: "reader", Label: "Reader"}}
+)
+
+func pageURL(n int) string { return "/users?page=" + strconv.Itoa(n) }
+
+// page shows one component, framed by #shot.
+templ page(body templ.Component) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<title>GoshUI screenshot</title>
+			<meta name="htmx-config" content={ secure.HTMXConfig }/>
+			<link rel="icon" href="data:,"/>
+			<link rel="stylesheet" href="/app.css"/>
+			<script src="/htmx.min.js" defer></script>
+			<script src="/goshui.js" defer></script>
+			<script src="/alpine.min.js" defer></script>
+		</head>
+		<body class="bg-background text-foreground font-sans">
+			<div id="shot" class="space-y-4 p-6">
+				@body
+			</div>
+		</body>
+	</html>
+}
+
+templ tile(text string) {
+	<div class="rounded-md border border-border bg-surface p-3">{ text }</div>
+}
+
+templ paragraph(text string) {
+	<p>{ text }</p>
+}

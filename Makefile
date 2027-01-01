@@ -3,7 +3,7 @@
 RUN ?= mise exec --
 
 .DEFAULT_GOAL := help
-.PHONY: help test test-integration e2e-install test-e2e example-css example test-examples test-all
+.PHONY: help test test-integration e2e-install test-e2e example-css example test-examples test-all docs-screenshots
 
 help: ## List the targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 20
@@ -30,3 +30,6 @@ test-examples: ## Tests of the example application
 	cd examples && $(RUN) go test -race ./...
 
 test-all: test test-integration test-e2e test-examples ## Unit, integration, end-to-end and example tests
+
+docs-screenshots: ## Retake the pictures of docs/
+	cd test && $(RUN) go run ./screenshots
