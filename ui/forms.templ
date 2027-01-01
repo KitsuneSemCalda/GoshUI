@@ -42,15 +42,10 @@ templ checkbox(props CheckboxProps, attrs templ.Attributes) {
 	</div>
 }
 
-templ radioGroup(props RadioGroupProps) {
+templ radioGroup(props RadioGroupProps, cards bool) {
 	<fieldset { props.fieldsetAttributes()... }>
 		<legend class="gosh-label">{ props.Label }</legend>
-		for i, option := range props.Options {
-			<div class="gosh-choice">
-				<input { props.radioAttributes(i, option)... }/>
-				<label for={ props.optionID(i) }>{ option.Label }</label>
-			</div>
-		}
+		@choiceList(props.choices(), cards)
 		@fieldMessages(props.field())
 	</fieldset>
 }

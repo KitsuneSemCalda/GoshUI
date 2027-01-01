@@ -33,6 +33,7 @@ func visitFailing(t *testing.T, pattern string) playwright.Page {
 func TestWithoutAlpine(t *testing.T) {
 	page := without(t)
 	check(t, expect.Locator(page.Locator("#file-trigger")).ToBeHidden())
+	check(t, expect.Locator(page.Locator("#days-all")).ToBeHidden())
 	check(t, expect.Locator(page.Locator("#tabs [role=tablist]")).ToBeHidden())
 	for _, text := range []string{"Summary panel.", "History panel.", "Billing panel."} {
 		check(t, expect.Locator(page.GetByText(text)).ToBeVisible())

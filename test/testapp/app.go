@@ -103,6 +103,25 @@ func New(apiURL string, css []byte) http.Handler {
 	})
 	// An empty answer removes the tag.
 	mux.HandleFunc("DELETE /tag", func(http.ResponseWriter, *http.Request) {})
+	mux.HandleFunc("GET /picks", func(w http.ResponseWriter, r *http.Request) {
+		r.ParseForm()
+		picks := strings.Join(r.Form["day"], ",") + "|" + strings.Join(r.Form["addon"], ",") + "|" + r.Form.Get("plan")
+		render(w, r, sent(picks))
+	})
+	mux.HandleFunc("POST /genres", func(w http.ResponseWriter, r *http.Request) {
+		r.ParseForm()
+		values, message := r.PostForm["genre"], ""
+		if len(values) < 2 {
+			message = "Choose both."
+		}
+		render(w, r, genres(values, message))
+	})
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, ui.StatusDot(ui.StatusDotProps{Label: "Online", Status: ui.StatusSuccess}))
+	})
+	mux.HandleFunc("GET /sync", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, ui.ProgressCircle(ui.ProgressCircleProps{Label: "Sync", Value: 100, ShowValue: true}))
+	})
 	mux.HandleFunc("GET /choices", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, sent(r.FormValue("view")+"+"+r.FormValue("score")))
 	})

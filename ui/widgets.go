@@ -258,13 +258,14 @@ func Combobox(props ComboboxProps) templ.Component {
 	if props.Source == "" || props.Value != "" {
 		errs = append(errs, checkOptions(props.Options, props.Value))
 	}
+	errs = append(errs, checkPlain(props.Options))
 	return validated("Combobox", errors.Join(errs...), combobox(props))
 }
 
 // ComboboxOptions renders the options of the Combobox with the given ID, for
 // the response to its Source. An empty list shows nothing.
 func ComboboxOptions(id string, options []Option) templ.Component {
-	return validated("ComboboxOptions", checkID(id), comboboxOptions(id+"-list", options))
+	return validated("ComboboxOptions", errors.Join(checkID(id), checkPlain(options)), comboboxOptions(id+"-list", options))
 }
 
 // FileFieldProps configures a FileField. ID, Name and Label are required.

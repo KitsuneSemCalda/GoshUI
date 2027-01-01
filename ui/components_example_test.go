@@ -106,7 +106,7 @@ func ExampleRadioGroup() {
 		Options: []ui.Option{{Value: "free", Label: "Free"}},
 	}))
 	// Output:
-	// <fieldset class="flex flex-col gap-stack-xs" id="plan-field"><legend class="gosh-label">Plan</legend> <div class="gosh-choice"><input class="gosh-check" id="plan-0" name="plan" type="radio" value="free"> <label for="plan-0">Free</label></div></fieldset>
+	// <fieldset class="flex flex-col gap-stack-xs" id="plan-field"><legend class="gosh-label">Plan</legend><div class="gosh-choice"><input class="gosh-check" id="plan-0" name="plan" type="radio" value="free"> <label for="plan-0">Free</label></div></fieldset>
 }
 
 func ExampleAlert() {

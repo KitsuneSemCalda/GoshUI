@@ -1,0 +1,51 @@
+package ui
+
+import "strconv"
+
+templ statusDot(attrs templ.Attributes, color, label string) {
+	<span { attrs... }>
+		<span class={ "gosh-status-dot " + color } aria-hidden="true"></span>
+		<span>{ label }</span>
+	</span>
+}
+
+templ progressCircle(attrs templ.Attributes, props ProgressCircleProps, maximum string, percent int) {
+	<span { attrs... }>
+		<progress class="sr-only" aria-label={ props.Label } value={ strconv.Itoa(props.Value) } max={ maximum }></progress>
+		<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+			<circle class="gosh-ring-track" cx="18" cy="18" r="16"></circle>
+			<circle class="gosh-ring-value" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray={ strconv.Itoa(percent) + " 100" } transform="rotate(-90 18 18)"></circle>
+		</svg>
+		if props.ShowValue {
+			<span class="gosh-ring-label" aria-hidden="true">{ strconv.Itoa(percent) }%</span>
+		}
+	</span>
+}
+
+templ blockquote(attrs templ.Attributes, props BlockquoteProps) {
+	<figure { attrs... }>
+		<blockquote
+			if props.Href != "" {
+				cite={ templ.URL(props.Href) }
+			}
+		>
+			{ children... }
+		</blockquote>
+		if props.Cite != "" {
+			<figcaption class="text-sm text-muted">
+				&mdash;
+				if props.Href == "" {
+					<cite>{ props.Cite }</cite>
+				} else {
+					<a
+						class="gosh-link underline"
+						href={ templ.URL(props.Href) }
+						if props.External {
+							rel={ externalRel }
+						}
+					><cite>{ props.Cite }</cite></a>
+				}
+			</figcaption>
+		}
+	</figure>
+}

@@ -20,6 +20,7 @@ func SegmentedControl(props RadioGroupProps) templ.Component {
 	err := errors.Join(
 		props.field().validate(props.Attrs, "id", "disabled", "aria-describedby"),
 		checkOptions(props.Options, props.Value),
+		checkPlain(props.Options),
 		checkValidation(props.ValidateURL, props.Attrs),
 	)
 	if props.ValidateURL != "" {

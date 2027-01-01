@@ -52,6 +52,7 @@ func TestContrast(t *testing.T) {
 		{"border", "background", 3},
 		{"focus", "background", 3},
 		{"focus", "surface", 3},
+		{"foreground", "highlight", 4.5},
 	}
 	for _, text := range []string{"foreground", "muted", "danger", "success", "warning", "info"} {
 		for _, back := range []string{"background", "surface"} {
@@ -68,6 +69,7 @@ func TestContrast(t *testing.T) {
 		}
 		// Mirrors the color-mix of --gosh-color-primary-hover.
 		colors["primary-hover"] = mix(t, colors["primary"], colors["background"], 0.85)
+		colors["highlight"] = mix(t, colors["warning"], colors["background"], 0.25)
 
 		for _, pair := range pairs {
 			if colors[pair.front] == "" || colors[pair.back] == "" {

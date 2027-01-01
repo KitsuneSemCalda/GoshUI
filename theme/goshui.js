@@ -628,7 +628,55 @@
     },
   });
 
+  // CheckboxGroup and CheckboxCards, with Max or SelectAll.
+  const checks = () => ({
+    max: 0,
+    init() {
+      this.max = Number(this.$el.dataset.max ?? 0);
+      this.sync();
+    },
+    boxes() {
+      return [...this.$root.querySelectorAll("input[type=checkbox][name]")];
+    },
+    // Applies the limit and shows in the SelectAll box how many are checked.
+    sync() {
+      const boxes = this.boxes();
+      const checked = boxes.filter((box) => box.checked).length;
+      if (this.max) {
+        for (const box of boxes) {
+          if (!box.hasAttribute("data-gosh-disabled")) box.disabled = !box.checked && checked >= this.max;
+        }
+      }
+      const all = this.$root.querySelector("[x-ref=all]");
+      if (!all) return;
+      // Disabled boxes cannot be changed, so they do not count.
+      const open = boxes.filter((box) => !box.disabled);
+      const marked = open.filter((box) => box.checked).length;
+      all.checked = open.length > 0 && marked === open.length;
+      all.indeterminate = marked > 0 && marked < open.length;
+    },
+    group: {
+      "@change"() {
+        this.sync();
+      },
+    },
+    allRow: {
+      ":hidden"() {
+        return false;
+      },
+    },
+    all: {
+      // Runs before the change reaches the fieldset, where HTMX reads it.
+      "@change"(event) {
+        for (const box of this.boxes()) {
+          if (!box.disabled) box.checked = event.target.checked;
+        }
+      },
+    },
+  });
+
   document.addEventListener("alpine:init", () => {
+    window.Alpine.data("goshChecks", checks);
     window.Alpine.data("goshImage", image);
     window.Alpine.data("goshPin", pin);
     window.Alpine.data("goshEditable", editable);

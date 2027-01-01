@@ -1,0 +1,55 @@
+package ui
+
+templ fieldset(props FieldsetProps) {
+	<fieldset { props.attributes()... }>
+		<legend class="gosh-label">{ props.Label }</legend>
+		{ children... }
+		@fieldMessages(props.field())
+	</fieldset>
+}
+
+templ checkboxGroup(props CheckboxGroupProps, cards bool) {
+	<fieldset { props.fieldsetAttributes()... }>
+		<legend class="gosh-label">{ props.Label }</legend>
+		if props.SelectAll != "" {
+			<div class="gosh-choice" x-bind="allRow" hidden>
+				<input class="gosh-check" type="checkbox" id={ props.ID + "-all" } x-ref="all" x-bind="all"/>
+				<label for={ props.ID + "-all" }>{ props.SelectAll }</label>
+			</div>
+		}
+		@choiceList(props.choices(), cards)
+		@fieldMessages(props.field())
+	</fieldset>
+}
+
+templ choiceList(choices []choice, cards bool) {
+	if cards {
+		<div class="gosh-cards">
+			for _, c := range choices {
+				<label class="gosh-choice-card" for={ c.id }>
+					<input { c.cardAttributes()... }/>
+					<span class="flex min-w-0 flex-col">
+						<span class="font-medium" id={ c.labelID() }>{ c.label }</span>
+						if c.description != "" {
+							<span class="gosh-help text-muted" id={ c.descriptionID() }>{ c.description }</span>
+						}
+					</span>
+				</label>
+			}
+		</div>
+	} else {
+		for _, c := range choices {
+			<div class="gosh-choice">
+				<input { c.input... }/>
+				if c.description != "" {
+					<div class="flex min-w-0 flex-col">
+						<label for={ c.id }>{ c.label }</label>
+						<span class="gosh-help text-muted" id={ c.descriptionID() }>{ c.description }</span>
+					</div>
+				} else {
+					<label for={ c.id }>{ c.label }</label>
+				}
+			</div>
+		}
+	}
+}

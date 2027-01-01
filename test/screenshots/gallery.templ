@@ -531,3 +531,46 @@ templ shotAspectRatio() {
 templ shotImage() {
 @ui.Image(ui.ImageProps{Src: "/picture.svg", Alt: "Hills at sunrise", Width: 640, Height: 360})
 }
+
+templ shotFieldset() {
+	@ui.Fieldset(ui.FieldsetProps{ID: "address", Label: "Address", Help: "Where to send the invoice"}) {
+		@ui.InputField(ui.InputFieldProps{ID: "street", Name: "street", Label: "Street"})
+		@ui.InputField(ui.InputFieldProps{ID: "city", Name: "city", Label: "City"})
+	}
+}
+
+templ shotCheckboxGroup() {
+	@ui.CheckboxGroup(ui.CheckboxGroupProps{ID: "notify", Name: "notify", Label: "Notify by", SelectAll: "All channels", Values: []string{"mail"}, Options: []ui.Option{{Value: "mail", Label: "E-mail", Description: "A daily summary."}, {Value: "sms", Label: "SMS"}}})
+}
+
+templ shotCheckboxCards() {
+	@ui.CheckboxCards(ui.CheckboxGroupProps{ID: "addons", Name: "addon", Label: "Add-ons", Values: []string{"backup"}, Options: []ui.Option{{Value: "backup", Label: "Backup", Description: "Daily copies."}, {Value: "audit", Label: "Audit log", Description: "Who did what."}}})
+}
+
+templ shotRadioCards() {
+	@ui.RadioCards(ui.RadioGroupProps{ID: "plan", Name: "plan", Label: "Plan", Value: "team", Options: []ui.Option{{Value: "free", Label: "Free", Description: "One user."}, {Value: "team", Label: "Team", Description: "Up to ten users."}}})
+}
+
+templ shotProgressCircle() {
+	@ui.ProgressCircle(ui.ProgressCircleProps{Label: "Upload", Value: 40, ShowValue: true})
+}
+
+templ shotStatusDot() {
+	<div class="flex gap-4">
+		@ui.StatusDot(ui.StatusDotProps{Status: ui.StatusSuccess, Label: "Online"})
+		@ui.StatusDot(ui.StatusDotProps{Status: ui.StatusWarning, Label: "Degraded"})
+		@ui.StatusDot(ui.StatusDotProps{Status: ui.StatusDanger, Label: "Down"})
+	</div>
+}
+
+templ shotBlockquote() {
+	@ui.Blockquote(ui.BlockquoteProps{Cite: "Antoine de Saint-Exupéry"}) {
+		Perfection is reached when there is nothing left to take away.
+	}
+}
+
+templ shotHighlight() {
+	<p>
+		@ui.Highlight(ui.HighlightProps{Text: "Rio de Janeiro and Rio Branco", Query: []string{"rio"}})
+	</p>
+}

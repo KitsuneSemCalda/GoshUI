@@ -154,6 +154,37 @@ templ widgets() {
 	@display()
 	@advanced()
 	@media()
+	@choices()
+}
+
+// choices are the groups of options and the small indicators.
+templ choices() {
+	@ui.Fieldset(ui.FieldsetProps{ID: "address", Label: "Address", Help: "Where to send it"}) {
+		@ui.InputField(ui.InputFieldProps{ID: "street", Name: "street", Label: "Street"})
+	}
+	<form hx-get="/picks" hx-target="#picked">
+		@ui.CheckboxGroup(ui.CheckboxGroupProps{ID: "days", Name: "day", Label: "Days", SelectAll: "Every day", Options: []ui.Option{{Value: "mon", Label: "Monday"}, {Value: "tue", Label: "Tuesday"}, {Value: "sun", Label: "Sunday", Disabled: true}}})
+		@ui.CheckboxCards(ui.CheckboxGroupProps{ID: "addons", Name: "addon", Label: "Add-ons", Max: 2, Options: []ui.Option{{Value: "backup", Label: "Backup", Description: "Daily copies."}, {Value: "audit", Label: "Audit log", Description: "Who did what."}, {Value: "sso", Label: "Single sign-on"}}})
+		@ui.RadioCards(ui.RadioGroupProps{ID: "plan", Name: "plan", Label: "Plan", Value: "free", Options: []ui.Option{{Value: "free", Label: "Free", Description: "One user."}, {Value: "team", Label: "Team", Description: "a-rather-long-unbroken-description-that-must-wrap"}}})
+		@ui.Button(ui.ButtonProps{Type: ui.TypeSubmit}) {
+			Submit picks
+		}
+	</form>
+	<div id="picked"></div>
+	@genres(nil, "")
+	@ui.StatusDot(ui.StatusDotProps{Label: "Deploying", Status: ui.StatusWarning, Source: "/health"})
+	@ui.ProgressCircle(ui.ProgressCircleProps{Label: "Sync", Value: 25, ShowValue: true, Source: "/sync"})
+	@ui.Blockquote(ui.BlockquoteProps{Cite: "Ana Souza", Href: "/"}) {
+		Less is more.
+	}
+	<p>
+		@ui.Highlight(ui.HighlightProps{Text: "Rio de Janeiro", Query: []string{"rio"}})
+	</p>
+}
+
+// genres is validated by the server on every change.
+templ genres(values []string, message string) {
+	@ui.CheckboxGroup(ui.CheckboxGroupProps{ID: "genres", Name: "genre", Label: "Genres", Values: values, Error: message, ValidateURL: "/genres", Options: []ui.Option{{Value: "jazz", Label: "Jazz"}, {Value: "samba", Label: "Samba"}}})
 }
 
 // media are the layout and picture components.

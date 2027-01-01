@@ -75,10 +75,21 @@ func TextareaField(props TextareaFieldProps) templ.Component {
 	return validated("TextareaField", errors.Join(errs...), textareaField(props))
 }
 
-// Option is a choice of a SelectField or RadioGroup.
+// Option is a choice of a field with several of them.
 type Option struct {
 	Value, Label string
 	Disabled     bool
+	// Description explains the option below its label. Only RadioGroup,
+	// RadioCards, CheckboxGroup and CheckboxCards show it; the others reject it.
+	Description string
+}
+
+// checkPlain reports options with a Description where it cannot be shown.
+func checkPlain(options []Option) error {
+	if slices.ContainsFunc(options, func(o Option) bool { return o.Description != "" }) {
+		return errors.New("Description of an Option cannot be shown here")
+	}
+	return nil
 }
 
 func checkOptions(options []Option, value string) error {
@@ -124,6 +135,7 @@ func SelectField(props SelectFieldProps) templ.Component {
 	err := errors.Join(
 		props.field().validate(props.Attrs, "id", "name", "required", "disabled", "aria-invalid", "aria-describedby"),
 		checkOptions(props.Options, props.Value),
+		checkPlain(props.Options),
 		checkValidation(props.ValidateURL, props.Attrs),
 	)
 	return validated("SelectField", err, selectField(props))
@@ -247,15 +259,27 @@ func (p RadioGroupProps) radioAttributes(i int, option Option) templ.Attributes 
 	return attrs
 }
 
+func (p RadioGroupProps) choices() []choice {
+	choices := make([]choice, len(p.Options))
+	for i, option := range p.Options {
+		choices[i] = newChoice(p.optionID(i), option, p.radioAttributes(i, option))
+	}
+	return choices
+}
+
+func (p RadioGroupProps) validate() error {
+	err := errors.Join(
+		p.field().validate(p.Attrs, "id", "disabled", "aria-describedby"),
+		checkOptions(p.Options, p.Value),
+		checkValidation(p.ValidateURL, p.Attrs),
+	)
+	if p.ValidateURL != "" {
+		err = errors.Join(err, checkReserved(p.Attrs, "hx-include"))
+	}
+	return err
+}
+
 // RadioGroup renders native radio buttons inside a fieldset named by its legend.
 func RadioGroup(props RadioGroupProps) templ.Component {
-	err := errors.Join(
-		props.field().validate(props.Attrs, "id", "disabled", "aria-describedby"),
-		checkOptions(props.Options, props.Value),
-		checkValidation(props.ValidateURL, props.Attrs),
-	)
-	if props.ValidateURL != "" {
-		err = errors.Join(err, checkReserved(props.Attrs, "hx-include"))
-	}
-	return validated("RadioGroup", err, radioGroup(props))
+	return validated("RadioGroup", props.validate(), radioGroup(props, false))
 }

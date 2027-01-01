@@ -14,6 +14,7 @@ const attack = `"'></textarea></template><script>x()</script><img src=x onerror=
 // Every text that may come from a user is escaped.
 func TestUserTextIsEscaped(t *testing.T) {
 	options := []Option{{Value: attack, Label: attack}}
+	described := []Option{{Value: attack, Label: attack, Description: attack}}
 	items := []NavItem{{Label: attack, Href: "/"}}
 	components := map[string]templ.Component{
 		"input":      InputField(InputFieldProps{ID: "a", Name: attack, Label: attack, Value: attack, Help: attack, Error: attack}),
@@ -21,6 +22,14 @@ func TestUserTextIsEscaped(t *testing.T) {
 		"select":     SelectField(SelectFieldProps{ID: "a", Name: "a", Label: "a", Options: options, Value: attack, Placeholder: attack}),
 		"checkbox":   Checkbox(CheckboxProps{ID: "a", Name: "a", Label: attack, Value: attack}),
 		"radio":      RadioGroup(RadioGroupProps{ID: "a", Name: attack, Label: attack, Options: options, Value: attack}),
+		"fieldset":   Fieldset(FieldsetProps{ID: "a", Label: attack, Help: attack, Error: attack}),
+		"checks":     CheckboxGroup(CheckboxGroupProps{ID: "a", Name: attack, Label: attack, Options: described, Values: []string{attack}, SelectAll: attack, Help: attack, Error: attack}),
+		"cards":      CheckboxCards(CheckboxGroupProps{ID: "a", Name: attack, Label: attack, Options: described}),
+		"radiocards": RadioCards(RadioGroupProps{ID: "a", Name: attack, Label: attack, Options: described, Value: attack}),
+		"dot":        StatusDot(StatusDotProps{Label: attack, Source: attack}),
+		"ring":       ProgressCircle(ProgressCircleProps{Label: attack, Source: attack}),
+		"quote":      Blockquote(BlockquoteProps{Cite: attack, Href: attack}),
+		"highlight":  Highlight(HighlightProps{Text: attack + attack, Query: []string{"<script", `"'>`}}),
 		"combobox":   Combobox(ComboboxProps{ID: "a", Name: attack, Label: attack, Options: options, Value: attack, EmptyLabel: attack, ChoiceError: attack}),
 		"options":    ComboboxOptions("a", options),
 		"tags":       TagsField(TagsFieldProps{ID: "a", Name: attack, Label: attack, Values: []string{attack}, RemoveLabel: attack}),
