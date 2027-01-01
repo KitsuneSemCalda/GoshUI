@@ -79,6 +79,52 @@ Radio buttons in a fieldset named by its legend.
 })
 ```
 
+## Fieldset
+
+<img src="images/fieldset.png" alt="Fieldset" width="480">
+
+Groups related fields under one legend. `Disabled` disables them all.
+
+```templ
+@ui.Fieldset(ui.FieldsetProps{ID: "address", Label: "Address"}) {
+	@ui.InputField(ui.InputFieldProps{ID: "street", Name: "street", Label: "Street"})
+}
+```
+
+## CheckboxGroup
+
+<img src="images/checkbox-group.png" alt="CheckboxGroup" width="480">
+
+Checkboxes that share a name: the server receives every checked value. An `Option` may have a `Description`.
+
+- `Max` limits how many can be checked. It needs Alpine; check the limit on the server too.
+- `SelectAll` adds a box that checks or clears the others. It needs Alpine, and cannot be used with `Max`.
+- `ValidateURL` posts the group when it changes, and swaps in the answer.
+
+There is no `Required`, which on a checkbox demands that very box. Validate on the server and answer with `Error`.
+
+```templ
+@ui.CheckboxGroup(ui.CheckboxGroupProps{
+	ID: "notify", Name: "notify", Label: "Notify by", SelectAll: "All channels",
+	Options: []ui.Option{{Value: "mail", Label: "E-mail"}, {Value: "sms", Label: "SMS"}},
+})
+```
+
+## CheckboxCards and RadioCards
+
+<img src="images/checkbox-cards.png" alt="CheckboxCards" width="480">
+
+<img src="images/radio-cards.png" alt="RadioCards" width="480">
+
+The same groups drawn as cards. The whole card is clickable, and the native box stays visible. `CheckboxCards` takes the props of `CheckboxGroup`, and `RadioCards` those of `RadioGroup`.
+
+```templ
+@ui.RadioCards(ui.RadioGroupProps{
+	ID: "plan", Name: "plan", Label: "Plan",
+	Options: []ui.Option{{Value: "free", Label: "Free", Description: "One user."}},
+})
+```
+
 ## NumberField
 
 <img src="images/number-field.png" alt="NumberField" width="480">

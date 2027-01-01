@@ -61,3 +61,25 @@ An anchor that looks like a button, for navigation. It takes a variant and a siz
 	New user
 }
 ```
+
+## Blockquote
+
+<img src="images/blockquote.png" alt="Blockquote" width="480">
+
+A quotation with its source. `Href` links the name in `Cite`; another site needs `External`.
+
+```templ
+@ui.Blockquote(ui.BlockquoteProps{Cite: "Ana Souza"}) {
+	Less is more.
+}
+```
+
+## Highlight
+
+<img src="images/highlight.png" alt="Highlight" width="480">
+
+Marks the parts of a text that match any of `Query`, ignoring case but not accents.
+
+```templ
+@ui.Highlight(ui.HighlightProps{Text: city.Name, Query: []string{search}})
+```

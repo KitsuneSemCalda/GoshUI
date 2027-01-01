@@ -72,6 +72,26 @@ A native progress bar.
 
 - `Source` refreshes it every two seconds (HTMX).
 
+## ProgressCircle
+
+<img src="images/progress-circle.png" alt="ProgressCircle" width="480">
+
+A native progress bar drawn as a ring. `ShowValue` writes the percentage. With `Source`, HTMX refreshes it every two seconds; answer without `Source` to stop.
+
+```templ
+@ui.ProgressCircle(ui.ProgressCircleProps{Label: "Upload", Value: 40, ShowValue: true})
+```
+
+## StatusDot
+
+<img src="images/status-dot.png" alt="StatusDot" width="480">
+
+A dot and the name of a state. With `Source`, HTMX refreshes it every five seconds.
+
+```templ
+@ui.StatusDot(ui.StatusDotProps{Status: ui.StatusSuccess, Label: "Online", Source: "/health"})
+```
+
 ## Skeleton
 
 <img src="images/skeleton.png" alt="Skeleton" width="480">

@@ -62,9 +62,9 @@ make example   # http://127.0.0.1:8080
 | Area | Components |
 | --- | --- |
 | Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Center`, `Wrap`, `AspectRatio`, `Image`, `VisuallyHidden` |
-| Typography | `Heading`, `Text`, `Link`, `ButtonLink` |
-| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm` |
-| Feedback | `Alert`, `Badge`, `Spinner`, `Progress`, `ToastRegion`, `Toast` |
+| Typography | `Heading`, `Text`, `Link`, `ButtonLink`, `Blockquote`, `Highlight` |
+| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup`, `RadioCards`, `CheckboxGroup`, `CheckboxCards`, `Fieldset`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm` |
+| Feedback | `Alert`, `Badge`, `StatusDot`, `Spinner`, `Progress`, `ProgressCircle`, `ToastRegion`, `Toast` |
 | App shell | `SkipNav`, `IconButton`, `CloseButton`, `ButtonGroup` |
 | Overlays | `Dialog`, `DialogTrigger`, `DialogClose`, `Popover`, `PopoverTrigger`, `Disclosure`, `DisclosureSummary` |
 | Navigation | `Breadcrumb`, `TabNav`, `Pagination` |
@@ -148,7 +148,10 @@ The zero value of each option keeps the component plain.
 | `Alert` | `Dismissible` | Can be closed | Alpine |
 | `Toast` | `Duration` | Closes by itself | Alpine |
 | `Image` | `Fallback` | Shows another picture when one fails | Alpine |
-| `SegmentedControl`, `Rating` | `ValidateURL` | Posts a changed choice | HTMX |
+| `SegmentedControl`, `Rating`, `RadioCards`, `CheckboxGroup`, `CheckboxCards` | `ValidateURL` | Posts a changed choice | HTMX |
+| `CheckboxGroup`, `CheckboxCards` | `Max`, `SelectAll` | Limits the choices, or checks them all | Alpine |
+| `ProgressCircle` | `Source` | Refreshes every two seconds | HTMX |
+| `StatusDot` | `Source` | Refreshes every five seconds | HTMX |
 | `PinInput` | `AutoSubmit` | Sends the form once complete | Alpine |
 | `Editable` | `EditURL` | Edits a value in place | HTMX, Alpine |
 | `Tag` | `Dismissible` | Can be removed from the page | Alpine |
