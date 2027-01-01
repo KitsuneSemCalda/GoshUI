@@ -60,4 +60,9 @@ var shots = []shot{
 	{Name: "tag", Body: shotTag()},
 	{Name: "code", Body: shotCode()},
 	{Name: "code-block", Body: shotCodeBlock()},
+	{Name: "segmented-control", Body: shotSegmentedControl()},
+	{Name: "rating", Body: shotRating()},
+	{Name: "pin-input", Body: shotPinInput()},
+	{Name: "editable", Body: shotEditable()},
+	{Name: "editable-form", Body: shotEditableForm()},
 }

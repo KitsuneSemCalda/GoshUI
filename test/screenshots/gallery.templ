@@ -485,3 +485,24 @@ templ shotCode() {
 templ shotCodeBlock() {
 @ui.CodeBlock(ui.CodeBlockProps{Label: "Install", Copy: true, Text: "go get github.com/KitsuneSemCalda/GoshUI\ngo mod vendor"})
 }
+
+templ shotSegmentedControl() {
+@ui.SegmentedControl(ui.RadioGroupProps{ID: "view", Name: "view", Label: "View", Value: "board", Options: []ui.Option{{Value: "list", Label: "List"}, {Value: "board", Label: "Board"}, {Value: "calendar", Label: "Calendar"}}})
+}
+
+templ shotRating() {
+@ui.Rating(ui.RatingProps{ID: "score", Name: "score", Label: "Score", Value: 3})
+@ui.RatingDisplay(ui.RatingDisplayProps{Label: "Average", Value: 4})
+}
+
+templ shotPinInput() {
+@ui.PinInput(ui.PinInputProps{ID: "code", Name: "code", Label: "One-time code", Help: "Sent to your e-mail"})
+}
+
+templ shotEditable() {
+@ui.Editable(ui.EditableProps{ID: "town", Label: "Home town", Value: "Recife", EditURL: "/town/edit"})
+}
+
+templ shotEditableForm() {
+@ui.EditableForm(ui.EditableFormProps{ID: "town", Name: "town", Label: "Home town", Value: "Recife", SaveURL: "/town", CancelURL: "/town"})
+}
