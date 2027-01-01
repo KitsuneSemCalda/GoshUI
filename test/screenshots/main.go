@@ -18,6 +18,11 @@ import (
 	"github.com/mxschmitt/playwright-go"
 )
 
+// picture is the landscape shown by the Image and AspectRatio pictures.
+const picture = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">` +
+	`<rect width="640" height="360" fill="#dbeafe"/><circle cx="500" cy="90" r="45" fill="#facc15"/>` +
+	`<path d="M0 360 220 130 360 280 450 200 640 360Z" fill="#166534"/></svg>`
+
 // shot is one picture.
 type shot struct {
 	Name string
@@ -52,6 +57,10 @@ func run() error {
 	mux := http.NewServeMux()
 	// The scripts, the stylesheet and POST /toast come from the test application.
 	mux.Handle("/", testapp.New("", css))
+	mux.HandleFunc("GET /picture.svg", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "image/svg+xml")
+		w.Write([]byte(picture))
+	})
 	for _, s := range shots {
 		mux.Handle("GET /shot/"+s.Name, templ.Handler(page(s.Body)))
 	}

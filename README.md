@@ -61,7 +61,7 @@ make example   # http://127.0.0.1:8080
 
 | Area | Components |
 | --- | --- |
-| Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter` |
+| Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Center`, `Wrap`, `AspectRatio`, `Image`, `VisuallyHidden` |
 | Typography | `Heading`, `Text`, `Link`, `ButtonLink` |
 | Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm` |
 | Feedback | `Alert`, `Badge`, `Spinner`, `Progress`, `ToastRegion`, `Toast` |
@@ -147,6 +147,7 @@ The zero value of each option keeps the component plain.
 | `FileField` | `MaxSize` | Rejects large files before sending | Alpine |
 | `Alert` | `Dismissible` | Can be closed | Alpine |
 | `Toast` | `Duration` | Closes by itself | Alpine |
+| `Image` | `Fallback` | Shows another picture when one fails | Alpine |
 | `SegmentedControl`, `Rating` | `ValidateURL` | Posts a changed choice | HTMX |
 | `PinInput` | `AutoSubmit` | Sends the form once complete | Alpine |
 | `Editable` | `EditURL` | Edits a value in place | HTMX, Alpine |
@@ -160,7 +161,7 @@ The zero value of each option keeps the component plain.
 
 When a `Source` fails, `Dialog`, `Popover`, `Disclosure`, `Accordion` and `Tabs` announce it with the text of `LoadError`. A `Combobox` announces `EmptyLabel` when nothing matches, and keeps a form from sending text that chose no option, with `ChoiceError`.
 
-`Tabs`, `Menu`, `Combobox`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton` and an `Avatar` with a picture always use Alpine. Layout and typography are only HTML and Tailwind.
+`Tabs`, `Menu`, `Combobox`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `EditableForm` and an `Avatar` with a picture always use Alpine. `Editable` needs HTMX. Layout and typography are only HTML and Tailwind.
 
 ## Uploads
 

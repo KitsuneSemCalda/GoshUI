@@ -506,3 +506,28 @@ templ shotEditable() {
 templ shotEditableForm() {
 @ui.EditableForm(ui.EditableFormProps{ID: "town", Name: "town", Label: "Home town", Value: "Recife", SaveURL: "/town", CancelURL: "/town"})
 }
+
+templ shotCenter() {
+@ui.Center(ui.CenterProps{Class: "min-h-32"}) {
+	@ui.Spinner(ui.SpinnerProps{})
+	<p>Loading the report</p>
+}
+}
+
+templ shotWrap() {
+@ui.Wrap(ui.WrapProps{Gap: ui.GapSm}) {
+	for _, city := range []string{"Recife", "Rio de Janeiro", "Salvador", "Fortaleza", "Belo Horizonte", "Porto Alegre"} {
+		@ui.Tag(ui.TagProps{Label: city})
+	}
+}
+}
+
+templ shotAspectRatio() {
+@ui.AspectRatio(ui.AspectRatioProps{Ratio: ui.RatioSquare, Class: "w-40"}) {
+	@ui.Image(ui.ImageProps{Src: "/picture.svg", Alt: "Hills at sunrise"})
+}
+}
+
+templ shotImage() {
+@ui.Image(ui.ImageProps{Src: "/picture.svg", Alt: "Hills at sunrise", Width: 640, Height: 360})
+}

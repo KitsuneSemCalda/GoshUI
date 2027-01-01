@@ -4,7 +4,7 @@ Each page shows the components, how to use them and their main options. The full
 
 | Page | Components |
 | --- | --- |
-| [Layout](layout.md) | [Box](layout.md#box), [Stack](layout.md#stack), [Grid](layout.md#grid), [Container](layout.md#container), [Separator](layout.md#separator), [Card](layout.md#card) |
+| [Layout](layout.md) | [Box](layout.md#box), [Stack](layout.md#stack), [Grid](layout.md#grid), [Container](layout.md#container), [Separator](layout.md#separator), [Card](layout.md#card), [Center](layout.md#center), [Wrap](layout.md#wrap), [AspectRatio](layout.md#aspectratio), [Image](layout.md#image), [VisuallyHidden](layout.md#visuallyhidden) |
 | [Typography and links](typography.md) | [Heading](typography.md#heading), [Text](typography.md#text), [Link](typography.md#link), [ButtonLink](typography.md#buttonlink) |
 | [Buttons and app shell](buttons.md) | [Button](buttons.md#button), [IconButton](buttons.md#iconbutton), [CloseButton](buttons.md#closebutton), [ButtonGroup](buttons.md#buttongroup), [CopyButton](buttons.md#copybutton), [SkipNav](buttons.md#skipnav) |
 | [Forms](forms.md) | [InputField](forms.md#inputfield), [TextareaField](forms.md#textareafield), [SelectField](forms.md#selectfield), [Checkbox](forms.md#checkbox), [Switch](forms.md#switch), [RadioGroup](forms.md#radiogroup), [NumberField](forms.md#numberfield), [SliderField](forms.md#sliderfield), [TagsField](forms.md#tagsfield), [Combobox](forms.md#combobox), [FileField](forms.md#filefield), [SegmentedControl](forms.md#segmentedcontrol), [Rating](forms.md#rating), [PinInput](forms.md#pininput), [Editable](forms.md#editable) |

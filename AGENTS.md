@@ -58,7 +58,9 @@ Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the componen
 | `ui/` | Components |
 | `internal/class/` | Tailwind class merging |
 | `examples/` | Example application, a separate Go module |
+| `docs/` | A page per group of components, with screenshots |
 | `test/` | Integration and end-to-end tests, with their test application |
+| `test/screenshots/` | Takes the pictures of `docs/` (`make docs-screenshots`) |
 | `etag/` | Serves components with ETag revalidation (`etag.Render`) |
 | `upload/` | Enforces size limits on uploaded files (`upload.Files`) |
 | `secure/` | Protections of the server (`secure.Handler`) and HTMX configuration |
@@ -175,6 +177,7 @@ A component is done only when it meets all of these:
 | Responsive behavior | Check at 320px wide |
 | Survives HTMX DOM replacement | No client-side setup; stable ids; state comes from props |
 | Usage example | `Example` function with `Output` in `ui/*example_test.go` |
+| Documented in `docs/` | Section with an example; picture added in `test/screenshots` |
 | Automated tests | `make test-all` |
 | No unnecessary dependencies | Review of `go.mod` |
 

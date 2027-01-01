@@ -65,4 +65,8 @@ var shots = []shot{
 	{Name: "pin-input", Body: shotPinInput()},
 	{Name: "editable", Body: shotEditable()},
 	{Name: "editable-form", Body: shotEditableForm()},
+	{Name: "center", Body: shotCenter()},
+	{Name: "wrap", Body: shotWrap()},
+	{Name: "aspect-ratio", Body: shotAspectRatio()},
+	{Name: "image", Body: shotImage()},
 }
