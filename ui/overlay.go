@@ -14,13 +14,20 @@ type Placement int
 // Dialog placements.
 const (
 	PlacementCenter Placement = iota
-	// PlacementEnd is a drawer on the side of the screen.
+	// PlacementEnd is a drawer on the side where lines of text end.
 	PlacementEnd
+	// PlacementStart is a drawer on the side where lines of text start, the usual
+	// place of a menu.
+	PlacementStart
+	// PlacementBottom is a drawer along the bottom of the screen.
+	PlacementBottom
 )
 
 var placements = map[Placement]string{
 	PlacementCenter: "gosh-dialog",
 	PlacementEnd:    "gosh-dialog gosh-drawer",
+	PlacementStart:  "gosh-dialog gosh-drawer gosh-drawer-start",
+	PlacementBottom: "gosh-dialog gosh-drawer-bottom",
 }
 
 // DialogProps configures a Dialog. ID and Title are required.

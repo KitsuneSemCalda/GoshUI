@@ -78,7 +78,7 @@ type TooltipProps struct {
 
 // Tooltip renders a Button described by a short hint, shown on hover and focus.
 // The hint adds to the name of the button and never replaces it, so a button
-// with only an icon still needs an aria-label. Touch screens have no hover, so
+// with only an icon still needs an IconLabel. Touch screens have no hover, so
 // put nothing essential in it.
 func Tooltip(props TooltipProps, trigger ButtonProps) templ.Component {
 	errs := []error{checkID(props.ID), trigger.validate(), checkReserved(trigger.Attrs, "aria-describedby")}
@@ -143,6 +143,9 @@ func Menu(props MenuProps) templ.Component {
 	}
 	if strings.TrimSpace(props.Label) == "" {
 		errs = append(errs, errors.New("Label is required to name the button"))
+	}
+	if props.Button.IconLabel != "" {
+		errs = append(errs, errors.New("Button shows Label, so it cannot have an IconLabel"))
 	}
 	if len(props.Items) == 0 {
 		errs = append(errs, errors.New("Items is required"))

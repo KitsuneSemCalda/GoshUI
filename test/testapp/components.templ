@@ -32,7 +32,8 @@ templ components(theme string) {
 			<script src="/alpine.min.js" defer></script>
 		</head>
 		<body class="bg-background text-foreground py-4">
-			@ui.Container(ui.ContainerProps{As: ui.AsMain}) {
+			@ui.SkipNav(ui.SkipNavProps{})
+			@ui.Container(ui.ContainerProps{As: ui.AsMain, Attrs: templ.Attributes{"id": "main", "tabindex": "-1"}}) {
 				@ui.Stack(ui.StackProps{}) {
 					@ui.Breadcrumb(ui.NavProps{Items: navItems})
 					@ui.Heading(ui.HeadingProps{Level: ui.H1}) {
@@ -149,6 +150,37 @@ templ widgets() {
 	@ui.FileField(ui.FileFieldProps{ID: "photo", Name: "photo", Label: "Photo", Accept: "image/*"})
 	@enhancements()
 	@extras()
+	@shell()
+}
+
+// shell are the components that frame an application.
+templ shell() {
+	@ui.DialogTrigger("side", ui.ButtonProps{Variant: ui.Outline, IconLabel: "Open menu"}) {
+		&#9776;
+	}
+	@ui.Dialog(ui.DialogProps{ID: "side", Title: "Menu", Placement: ui.PlacementStart}) {
+		@ui.Link(ui.LinkProps{Href: "/"}) {
+			Start page
+		}
+	}
+	@ui.DialogTrigger("sheet", ui.ButtonProps{}) {
+		Open sheet
+	}
+	@ui.Dialog(ui.DialogProps{ID: "sheet", Title: "Sheet", Placement: ui.PlacementBottom}) {
+		@ui.CloseButton(ui.CloseButtonProps{Label: "Dismiss sheet", Attrs: templ.Attributes{"command": "close", "commandfor": "sheet"}})
+	}
+	@ui.IconButton("Refresh", ui.ButtonProps{Indicator: true, Attrs: templ.Attributes{"hx-get": "/slow", "hx-target": "#refreshed"}}) {
+		&#8635;
+	}
+	<div id="refreshed"></div>
+	@ui.ButtonGroup(ui.ButtonGroupProps{Label: "View", Attached: true}) {
+		@ui.Button(ui.ButtonProps{Variant: ui.Outline}) {
+			List
+		}
+		@ui.Button(ui.ButtonProps{Variant: ui.Outline}) {
+			Board
+		}
+	}
 }
 
 // enhancements shows the optional behavior of the components.

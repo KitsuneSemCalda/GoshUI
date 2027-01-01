@@ -255,6 +255,9 @@ type CopyButtonProps struct {
 // HTTPS or localhost.
 func CopyButton(props CopyButtonProps) templ.Component {
 	errs := []error{props.Button.validate(), checkReserved(props.Button.Attrs, "x-bind")}
+	if props.Button.IconLabel != "" {
+		errs = append(errs, errors.New("Button shows Label, so it cannot have an IconLabel"))
+	}
 	if props.Text == "" {
 		errs = append(errs, errors.New("Text is required"))
 	}

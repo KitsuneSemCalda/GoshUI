@@ -65,6 +65,7 @@ make example   # http://127.0.0.1:8080
 | Typography | `Heading`, `Text`, `Link`, `ButtonLink` |
 | Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup` |
 | Feedback | `Alert`, `Badge`, `Spinner`, `Progress`, `ToastRegion`, `Toast` |
+| App shell | `SkipNav`, `IconButton`, `CloseButton`, `ButtonGroup` |
 | Overlays | `Dialog`, `DialogTrigger`, `DialogClose`, `Popover`, `PopoverTrigger`, `Disclosure`, `DisclosureSummary` |
 | Navigation | `Breadcrumb`, `TabNav`, `Pagination` |
 | Data | `Table`, `Avatar` |
@@ -81,6 +82,19 @@ Each one has an example in [`ui/`](ui/), in the `*example_test.go` files.
 			Save
 		}
 	}
+}
+```
+
+## Drawers and icon buttons
+
+A drawer is a `Dialog` with a `Placement`: `PlacementStart`, `PlacementEnd` or `PlacementBottom`. `IconLabel` turns any button, including a `DialogTrigger`, into a square one with only an icon.
+
+```templ
+@ui.DialogTrigger("menu", ui.ButtonProps{Variant: ui.Ghost, IconLabel: "Open menu"}) {
+	&#9776;
+}
+@ui.Dialog(ui.DialogProps{ID: "menu", Title: "Menu", Placement: ui.PlacementStart}) {
+	...
 }
 ```
 

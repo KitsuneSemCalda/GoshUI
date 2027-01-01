@@ -3,6 +3,7 @@ package ui
 import (
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/KitsuneSemCalda/GoshUI/internal/class"
 	"github.com/a-h/templ"
@@ -54,6 +55,11 @@ var (
 		ButtonSm: "min-h-8 px-3 text-sm",
 		ButtonLg: "min-h-12 px-6 text-base",
 	}
+	iconSizes = map[ButtonSize]string{
+		ButtonMd: "min-w-10 px-0",
+		ButtonSm: "min-w-8 px-0",
+		ButtonLg: "min-w-12 px-0",
+	}
 	buttonTypes = map[ButtonType]string{
 		TypeButton: "button",
 		TypeSubmit: "submit",
@@ -70,6 +76,9 @@ type ButtonProps struct {
 	// Indicator shows a Spinner while an HTMX request of the button, or of its
 	// form, is in flight. A button with its own request is disabled meanwhile.
 	Indicator bool
+	// IconLabel makes a square button with only an icon, and names it. The
+	// children are the icon, hidden from assistive technology.
+	IconLabel string
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	// Attrs adds HTML attributes, such as hx-*, x-* and aria-*. Set the button
@@ -92,6 +101,12 @@ func (p ButtonProps) validate() error {
 	if err := checkReserved(p.Attrs, "type"); err != nil {
 		errs = append(errs, fmt.Errorf("set the type with Type: %w", err))
 	}
+	if p.IconLabel != "" {
+		if strings.TrimSpace(p.IconLabel) == "" {
+			errs = append(errs, errors.New("IconLabel must have text to name the button"))
+		}
+		errs = append(errs, checkReserved(p.Attrs, "aria-label", "aria-labelledby"))
+	}
 	return errors.Join(errs...)
 }
 
@@ -99,7 +114,12 @@ func (p ButtonProps) attributes() templ.Attributes {
 	extra, _ := p.Attrs["class"].(string)
 
 	attrs := BoxProps{Attrs: p.Attrs}.attributes()
-	attrs["class"] = class.Merge("gosh-button", buttonVariants[p.Variant], buttonSizes[p.Size], extra, p.Class)
+	shape, square := "", ""
+	if p.IconLabel != "" {
+		shape, square = "gosh-icon-button", iconSizes[p.Size]
+		attrs["aria-label"] = p.IconLabel
+	}
+	attrs["class"] = class.Merge("gosh-button", shape, buttonVariants[p.Variant], buttonSizes[p.Size], square, extra, p.Class)
 	attrs["type"] = buttonTypes[p.Type]
 	if p.Disabled {
 		attrs["disabled"] = true
@@ -110,8 +130,8 @@ func (p ButtonProps) attributes() templ.Attributes {
 	return attrs
 }
 
-// Button renders a native button. Its accessible name comes from the children;
-// an icon-only button needs an aria-label in Attrs.
+// Button renders a native button. Its accessible name comes from the children,
+// or from IconLabel when they are only an icon.
 func Button(props ButtonProps) templ.Component {
 	return validated("Button", props.validate(), button(props))
 }

@@ -1,0 +1,17 @@
+package ui
+
+templ iconClose(props ButtonProps) {
+	@button(props) {
+		&times;
+	}
+}
+
+templ buttonGroup(attrs templ.Attributes) {
+	<div { attrs... }>
+		{ children... }
+	</div>
+}
+
+templ skipNav(target, label string, attrs templ.Attributes) {
+	<a href={ templ.URL("#" + target) } { attrs... }>{ label }</a>
+}

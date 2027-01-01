@@ -318,3 +318,27 @@ func ExampleFileField() {
 	// Output:
 	// <div class="flex flex-col gap-stack-xs" id="photo-field"><label class="gosh-label" for="photo">Photo</label> <input accept="image/*" class="gosh-input gosh-file" id="photo" name="photo" type="file"></div>
 }
+
+func ExampleIconButton() {
+	render(ui.IconButton("Open menu", ui.ButtonProps{Variant: ui.Ghost}), templ.Raw("☰"))
+	// Output:
+	// <button aria-label="Open menu" class="gosh-button gosh-icon-button border-transparent text-foreground hover:bg-surface min-h-10 text-sm min-w-10 px-0" type="button"><span class="gosh-icon" aria-hidden="true">☰</span> </button>
+}
+
+func ExampleCloseButton() {
+	render(ui.CloseButton(ui.CloseButtonProps{Attrs: templ.Attributes{"command": "close", "commandfor": "menu"}}))
+	// Output:
+	// <button aria-label="Close" class="gosh-button gosh-icon-button border-transparent text-foreground hover:bg-surface min-h-10 min-w-10 px-0 text-xl" command="close" commandfor="menu" type="button"><span class="gosh-icon" aria-hidden="true">&times;</span> </button>
+}
+
+func ExampleButtonGroup() {
+	render(ui.ButtonGroup(ui.ButtonGroupProps{Label: "Text alignment", Attached: true}), templ.Raw("..."))
+	// Output:
+	// <div aria-label="Text alignment" class="gosh-button-group gosh-button-group-attached" role="group">...</div>
+}
+
+func ExampleSkipNav() {
+	render(ui.SkipNav(ui.SkipNavProps{}))
+	// Output:
+	// <a href="#main" class="gosh-skip-nav underline">Skip to content</a>
+}
