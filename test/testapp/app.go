@@ -101,6 +101,8 @@ func New(apiURL string, css []byte) http.Handler {
 	mux.HandleFunc("POST /toast", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, saved())
 	})
+	// An empty answer removes the tag.
+	mux.HandleFunc("DELETE /tag", func(http.ResponseWriter, *http.Request) {})
 	mux.HandleFunc("GET /fragment", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, fragment())
 	})

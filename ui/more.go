@@ -3,6 +3,7 @@ package ui
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -261,14 +262,15 @@ func CopyButton(props CopyButtonProps) templ.Component {
 	if props.Text == "" {
 		errs = append(errs, errors.New("Text is required"))
 	}
-	button := props.Button
+	return validated("CopyButton", errors.Join(errs...), copyButton(props.withBehavior()))
+}
+
+// withBehavior adds to the button what theme.Script needs.
+func (p CopyButtonProps) withBehavior() CopyButtonProps {
 	attrs := templ.Attributes{"x-bind": "button", "hidden": true}
-	for name, value := range button.Attrs {
-		attrs[name] = value
-	}
-	button.Attrs = attrs
-	props.Button = button
-	return validated("CopyButton", errors.Join(errs...), copyButton(props))
+	maps.Copy(attrs, p.Button.Attrs)
+	p.Button.Attrs = attrs
+	return p
 }
 
 // ConfirmDialogProps configures a ConfirmDialog. ID, Title, Message and Action

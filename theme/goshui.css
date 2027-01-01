@@ -278,6 +278,107 @@
     }
   }
 
+  .gosh-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gosh-space-1);
+    overflow-wrap: anywhere;
+  }
+
+  .gosh-list-bullet {
+    padding-inline-start: var(--gosh-space-6);
+    list-style: disc;
+  }
+
+  .gosh-list-number {
+    padding-inline-start: var(--gosh-space-6);
+    list-style: decimal;
+  }
+
+  .gosh-data-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gosh-space-3);
+    overflow-wrap: anywhere;
+  }
+
+  .gosh-data-list-horizontal .gosh-data-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--gosh-space-1) var(--gosh-space-4);
+
+    & > dt {
+      flex: 0 0 10rem;
+    }
+
+    & > dd {
+      flex: 1 1 12rem;
+      min-width: 0;
+    }
+  }
+
+  .gosh-timeline {
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+  }
+
+  /* The line and its dots are the start border of each item. */
+  .gosh-timeline-item {
+    position: relative;
+    padding-inline-start: var(--gosh-space-6);
+    padding-bottom: var(--gosh-space-4);
+    border-inline-start: 2px solid var(--gosh-color-border);
+    margin-inline-start: 0.375rem;
+
+    &:last-child {
+      border-inline-start-color: transparent;
+      padding-bottom: 0;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -0.4375rem;
+      top: 0.375rem;
+      width: 0.75rem;
+      height: 0.75rem;
+      border: 2px solid var(--gosh-color-primary);
+      border-radius: 50%;
+      background-color: var(--gosh-color-background);
+    }
+  }
+
+  .gosh-code,
+  .gosh-kbd,
+  .gosh-code-block {
+    font-family: var(--gosh-font-mono);
+    font-size: var(--gosh-text-sm);
+    border-radius: var(--gosh-radius-sm);
+  }
+
+  .gosh-code,
+  .gosh-code-block {
+    background-color: var(--gosh-color-surface);
+  }
+
+  .gosh-code {
+    padding-inline: var(--gosh-space-1);
+    overflow-wrap: anywhere;
+  }
+
+  .gosh-kbd {
+    padding-inline: var(--gosh-space-2);
+    border: 1px solid var(--gosh-color-border);
+    border-bottom-width: 2px;
+  }
+
+  .gosh-code-block {
+    padding: var(--gosh-space-3);
+    overflow-x: auto;
+  }
+
   /* Out of sight until it has the focus. */
   .gosh-skip-nav {
     position: fixed;
@@ -862,7 +963,8 @@
   .gosh-switch:focus-visible,
   .gosh-page:focus-visible,
   .gosh-tab:focus-visible,
-  .gosh-table-scroll:focus-visible {
+  .gosh-table-scroll:focus-visible,
+  .gosh-code-block:focus-visible {
     outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
     outline-offset: var(--gosh-focus-offset);
   }

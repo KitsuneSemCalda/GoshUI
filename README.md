@@ -68,7 +68,7 @@ make example   # http://127.0.0.1:8080
 | App shell | `SkipNav`, `IconButton`, `CloseButton`, `ButtonGroup` |
 | Overlays | `Dialog`, `DialogTrigger`, `DialogClose`, `Popover`, `PopoverTrigger`, `Disclosure`, `DisclosureSummary` |
 | Navigation | `Breadcrumb`, `TabNav`, `Pagination` |
-| Data | `Table`, `Avatar` |
+| Data | `Table`, `Avatar`, `List`, `DataList`, `Timeline`, `Tag`, `Code`, `Kbd`, `CodeBlock` |
 | Widgets | `Tabs`, `Menu`, `Combobox`, `ComboboxOptions`, `Tooltip`, `FileField` |
 | More | `Accordion`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `ConfirmDialog`, `Skeleton`, `Steps`, `Stat`, `EmptyState` |
 
@@ -147,6 +147,9 @@ The zero value of each option keeps the component plain.
 | `FileField` | `MaxSize` | Rejects large files before sending | Alpine |
 | `Alert` | `Dismissible` | Can be closed | Alpine |
 | `Toast` | `Duration` | Closes by itself | Alpine |
+| `Tag` | `Dismissible` | Can be removed from the page | Alpine |
+| `Tag` | `Remove` | Removes it on the server | HTMX, Alpine |
+| `CodeBlock` | `Copy` | Copies the code | Alpine |
 | `Accordion` | `AccordionItem.Source` | Loads a section when first opened | HTMX, Alpine |
 | `Skeleton` | `Source` | Loads content when it comes into view | HTMX |
 | `Stat` | `Source` | Refreshes every five seconds | HTMX |

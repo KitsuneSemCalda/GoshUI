@@ -1,0 +1,83 @@
+package ui
+
+import "time"
+
+templ list(ordered bool, attrs templ.Attributes) {
+	if ordered {
+		<ol { attrs... }>
+			{ children... }
+		</ol>
+	} else {
+		<ul { attrs... }>
+			{ children... }
+		</ul>
+	}
+}
+
+templ dataList(items []DataItem, attrs templ.Attributes) {
+	<dl { attrs... }>
+		for _, item := range items {
+			<div class="gosh-data-item">
+				<dt class="text-sm text-muted">{ item.Label }</dt>
+				<dd>
+					if item.Content != nil {
+						@item.Content
+					} else {
+						{ item.Value }
+					}
+				</dd>
+			</div>
+		}
+	</dl>
+}
+
+templ timeline(items []TimelineItem, attrs templ.Attributes) {
+	<ol { attrs... }>
+		for _, item := range items {
+			<li class="gosh-timeline-item">
+				<p class="font-medium">{ item.Title }</p>
+				if !item.Time.IsZero() {
+					<time class="text-sm text-muted" datetime={ item.Time.Format(time.RFC3339) }>{ item.When }</time>
+				} else if item.When != "" {
+					<p class="text-sm text-muted">{ item.When }</p>
+				}
+				if item.Description != "" {
+					<p>{ item.Description }</p>
+				}
+				if item.Content != nil {
+					@item.Content
+				}
+			</li>
+		}
+	</ol>
+}
+
+templ tagLabel(props TagProps, attrs templ.Attributes) {
+	<span { attrs... }>
+		<span>{ props.Label }</span>
+		if props.removable() {
+			<button { props.removeAttributes()... }>&times;</button>
+		}
+	</span>
+}
+
+templ code(attrs templ.Attributes) {
+	<code { attrs... }>
+		{ children... }
+	</code>
+}
+
+templ kbd(attrs templ.Attributes) {
+	<kbd { attrs... }>
+		{ children... }
+	</kbd>
+}
+
+templ codeBlock(props CodeBlockProps, attrs templ.Attributes) {
+	<div class="flex flex-col gap-stack-xs">
+		<pre { attrs... }><code>{ props.Text }</code></pre>
+		if props.Copy {
+			@copyButton(props.copyButton().withBehavior())
+		}
+	</div>
+}

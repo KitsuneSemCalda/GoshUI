@@ -342,3 +342,45 @@ func ExampleSkipNav() {
 	// Output:
 	// <a href="#main" class="gosh-skip-nav underline">Skip to content</a>
 }
+
+func ExampleList() {
+	render(ui.List(ui.ListProps{}), templ.Raw("<li>One</li>"))
+	// Output:
+	// <ul class="gosh-list gosh-list-bullet"><li>One</li></ul>
+}
+
+func ExampleDataList() {
+	render(ui.DataList(ui.DataListProps{Items: []ui.DataItem{{Label: "Role", Value: "Admin"}}}))
+	// Output:
+	// <dl class="gosh-data-list"><div class="gosh-data-item"><dt class="text-sm text-muted">Role</dt><dd>Admin</dd></div></dl>
+}
+
+func ExampleTimeline() {
+	render(ui.Timeline(ui.TimelineProps{Items: []ui.TimelineItem{{Title: "Account created", When: "2 March"}}}))
+	// Output:
+	// <ol class="gosh-timeline"><li class="gosh-timeline-item"><p class="font-medium">Account created</p><p class="text-sm text-muted">2 March</p></li></ol>
+}
+
+func ExampleTag() {
+	render(ui.Tag(ui.TagProps{Label: "Go", Remove: templ.Attributes{"hx-delete": "/tags/go"}}))
+	// Output:
+	// <span class="gosh-tag" x-bind="server" x-data="goshDismiss"><span>Go</span> <button aria-label="Remove Go" class="gosh-link gosh-close" hx-delete="/tags/go" hx-swap="outerHTML" hx-target="closest .gosh-tag" type="button">&times;</button></span>
+}
+
+func ExampleCode() {
+	render(ui.Code(ui.CodeProps{}), templ.Raw("go test"))
+	// Output:
+	// <code class="gosh-code">go test</code>
+}
+
+func ExampleKbd() {
+	render(ui.Kbd(ui.SlotProps{}), templ.Raw("Esc"))
+	// Output:
+	// <kbd class="gosh-kbd">Esc</kbd>
+}
+
+func ExampleCodeBlock() {
+	render(ui.CodeBlock(ui.CodeBlockProps{Label: "Install", Text: "go get example.com/pkg"}))
+	// Output:
+	// <div class="flex flex-col gap-stack-xs"><pre aria-label="Install" class="gosh-code-block" role="region" tabindex="0"><code>go get example.com/pkg</code></pre></div>
+}

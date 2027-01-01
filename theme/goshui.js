@@ -346,9 +346,9 @@
 
   const focusable = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), ' +
     'textarea:not(:disabled), summary, [tabindex]:not([tabindex="-1"])';
-  // Removes an element, moving the focus on if it was inside, so that it is not
-  // lost to the body.
-  const remove = (root) => {
+  // Moves the focus out of an element about to be removed, if it was inside, so
+  // that it is not lost to the body.
+  const leave = (root) => {
     if (root.contains(document.activeElement)) {
       // A modal dialog keeps the focus inside it.
       const scope = root.closest("dialog, [popover]") ?? document;
@@ -357,10 +357,13 @@
       const next = others.find((el) => root.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
       (next ?? others.at(-1))?.focus();
     }
+  };
+  const remove = (root) => {
+    leave(root);
     root.remove();
   };
 
-  // Alert and Toast. Removes itself on request, or after data-duration.
+  // Alert, Toast and Tag. Removes itself on request, or after data-duration.
   const dismiss = () => ({
     timer: 0,
     init() {
@@ -384,6 +387,12 @@
       },
       "@click"() {
         remove(this.$root);
+      },
+    },
+    // A Tag that the server removes, by answering over it.
+    server: {
+      "@htmx:before-swap"(event) {
+        if (event.detail.shouldSwap) leave(this.$root);
       },
     },
   });

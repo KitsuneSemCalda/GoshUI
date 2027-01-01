@@ -151,6 +151,40 @@ templ widgets() {
 	@enhancements()
 	@extras()
 	@shell()
+	@display()
+}
+
+// display are the components that show data.
+templ display() {
+	@ui.List(ui.ListProps{Marker: ui.MarkerNone, Attrs: templ.Attributes{"aria-label": "Plain"}}) {
+		<li>Only item</li>
+	}
+	@ui.DataList(ui.DataListProps{Horizontal: true, Items: []ui.DataItem{
+		{Label: "Owner", Value: "ana.souza@a-rather-long-domain.example.com"},
+		{Label: "State", Content: templ.Raw("<strong>Active</strong>")},
+	}})
+	@ui.Timeline(ui.TimelineProps{Items: []ui.TimelineItem{
+		{Title: "Account created", When: "2 March"},
+		{Title: "Plan changed", When: "9 March", Description: "Now on the team plan."},
+	}})
+	<div class="flex flex-wrap gap-2">
+		@ui.Tag(ui.TagProps{Label: "Local", Dismissible: true})
+		@ui.Tag(ui.TagProps{Label: "Stored", Remove: templ.Attributes{"hx-delete": "/tag"}})
+		@ui.Button(ui.ButtonProps{}) {
+			After tags
+		}
+	</div>
+	<p>
+		Press
+		@ui.Kbd(ui.SlotProps{}) {
+			Esc
+		}
+		or run
+		@ui.Code(ui.CodeProps{}) {
+			make test
+		}
+	</p>
+	@ui.CodeBlock(ui.CodeBlockProps{Label: "Install command", Copy: true, CopyLabel: "Copy command", Text: "go get github.com/KitsuneSemCalda/GoshUI && go mod vendor && echo a-rather-long-line-that-scrolls\ngo test ./..."})
 }
 
 // shell are the components that frame an application.
