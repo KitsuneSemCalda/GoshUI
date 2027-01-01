@@ -1,0 +1,11 @@
+package ui
+
+templ image(src string, attrs templ.Attributes) {
+	<img src={ templ.URL(src) } { attrs... }/>
+}
+
+templ visuallyHidden(attrs templ.Attributes) {
+	<span { attrs... }>
+		{ children... }
+	</span>
+}

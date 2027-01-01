@@ -123,6 +123,7 @@ func New(apiURL string, css []byte) http.Handler {
 			render(w, r, townForm(value, "Too short."))
 		}
 	})
+	mux.HandleFunc("GET /wide.svg", asset("image/svg+xml", []byte(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="100"><rect width="400" height="100" fill="gray"/></svg>`)))
 	mux.HandleFunc("GET /fragment", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, fragment())
 	})

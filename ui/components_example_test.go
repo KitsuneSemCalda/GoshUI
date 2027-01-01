@@ -425,3 +425,33 @@ func ExampleEditableForm() {
 	// Output:
 	// <form class="gosh-editable" hx-post="/name" hx-push-url="false" hx-swap="outerHTML" hx-target="this" id="name" method="post" x-bind="form" x-data="goshEditable"><div class="flex flex-col gap-stack-xs" id="name-input-field"><label class="gosh-label" for="name-input">Name</label> <input autofocus class="gosh-input" id="name-input" name="name" type="text" value="Ana"></div><div class="flex flex-wrap gap-2"><button type="submit" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-8 px-3 text-sm">Save</button> <button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-8 px-3 text-sm" hx-get="/name" hx-target="#name" hx-swap="outerHTML" x-ref="cancel">Cancel</button></div></form>
 }
+
+func ExampleCenter() {
+	render(ui.Center(ui.CenterProps{}), templ.Raw("..."))
+	// Output:
+	// <div class="flex flex-col items-center justify-center">...</div>
+}
+
+func ExampleWrap() {
+	render(ui.Wrap(ui.WrapProps{Gap: ui.GapSm}), templ.Raw("..."))
+	// Output:
+	// <div class="flex flex-wrap gap-stack-sm">...</div>
+}
+
+func ExampleAspectRatio() {
+	render(ui.AspectRatio(ui.AspectRatioProps{Ratio: ui.RatioSquare}), templ.Raw("..."))
+	// Output:
+	// <div class="gosh-aspect aspect-square">...</div>
+}
+
+func ExampleImage() {
+	render(ui.Image(ui.ImageProps{Src: "/team.jpg", Alt: "The team", Width: 640, Height: 360}))
+	// Output:
+	// <img src="/team.jpg" alt="The team" class="gosh-image object-cover" decoding="async" height="360" loading="lazy" width="640">
+}
+
+func ExampleVisuallyHidden() {
+	render(ui.VisuallyHidden(ui.SlotProps{}), templ.Raw("Opens in a new tab"))
+	// Output:
+	// <span class="sr-only">Opens in a new tab</span>
+}

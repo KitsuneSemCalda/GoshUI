@@ -32,6 +32,11 @@ var exact = map[string]string{
 	"underline": "decoration-line", "no-underline": "decoration-line",
 	"line-through": "decoration-line", "overline": "decoration-line",
 
+	"flex-wrap": "flex-wrap", "flex-nowrap": "flex-wrap", "flex-wrap-reverse": "flex-wrap",
+
+	"object-cover": "object-fit", "object-contain": "object-fit", "object-fill": "object-fit",
+	"object-none": "object-fit", "object-scale-down": "object-fit",
+
 	"rounded": "rounded", "border": "border-w", "outline": "outline-w",
 	"outline-none": "outline-style", "outline-hidden": "outline-style",
 	"outline-solid": "outline-style", "outline-dashed": "outline-style",
@@ -55,6 +60,7 @@ var prefixes = []struct{ prefix, group string }{
 	{"mb-", "mb"}, {"ml-", "ml"}, {"ms-", "ms"}, {"me-", "me"}, {"m-", "m"},
 	{"grid-cols-", "grid-cols"},
 	{"cursor-", "cursor"},
+	{"aspect-", "aspect"},
 	{"opacity-", "opacity"},
 	{"outline-offset-", "outline-offset"},
 }

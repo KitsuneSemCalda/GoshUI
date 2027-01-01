@@ -480,6 +480,25 @@
     overflow-wrap: anywhere;
   }
 
+  .gosh-image {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* After .gosh-image, so that the child fills the shape. */
+  .gosh-aspect {
+    overflow: hidden;
+
+    & > * {
+      width: 100%;
+      height: 100%;
+    }
+
+    & > :is(img, video) {
+      object-fit: cover;
+    }
+  }
+
   /* Out of sight until it has the focus. */
   .gosh-skip-nav {
     position: fixed;

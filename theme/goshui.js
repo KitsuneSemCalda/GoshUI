@@ -469,6 +469,26 @@
     },
   });
 
+  // Image with a Fallback: swaps the picture once if it cannot be shown.
+  const image = () => ({
+    used: false,
+    init() {
+      // The error may have happened before Alpine started.
+      const img = this.$el;
+      if (img.complete && img.naturalWidth === 0) img.decode().catch(() => this.fallback(img));
+    },
+    fallback(img) {
+      if (this.used) return;
+      this.used = true;
+      img.src = img.dataset.fallback;
+    },
+    image: {
+      "@error"(event) {
+        this.fallback(event.target);
+      },
+    },
+  });
+
   // Changes an input from code, so that HTMX and other listeners notice.
   const notify = (input) => {
     input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -609,6 +629,7 @@
   });
 
   document.addEventListener("alpine:init", () => {
+    window.Alpine.data("goshImage", image);
     window.Alpine.data("goshPin", pin);
     window.Alpine.data("goshEditable", editable);
     window.Alpine.data("goshStepper", stepper);

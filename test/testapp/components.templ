@@ -153,6 +153,28 @@ templ widgets() {
 	@shell()
 	@display()
 	@advanced()
+	@media()
+}
+
+// media are the layout and picture components.
+templ media() {
+	@ui.Center(ui.CenterProps{Class: "min-h-24", Attrs: templ.Attributes{"id": "centered"}}) {
+		<span>Middle</span>
+	}
+	@ui.Wrap(ui.WrapProps{Attrs: templ.Attributes{"id": "wrapped"}}) {
+		for _, name := range []string{"Recife", "Rio de Janeiro", "Salvador", "Fortaleza", "Belo Horizonte"} {
+			@ui.Badge(ui.BadgeProps{}) {
+				{ name }
+			}
+		}
+	}
+	@ui.AspectRatio(ui.AspectRatioProps{Ratio: ui.RatioSquare, Class: "w-40"}) {
+		@ui.Image(ui.ImageProps{Src: "/wide.svg", Alt: "Wide picture", Width: 400, Height: 100})
+	}
+	@ui.Image(ui.ImageProps{Src: "/missing.png", Alt: "Replaced picture", Fallback: "/wide.svg", Width: 200, Height: 50})
+	@ui.VisuallyHidden(ui.SlotProps{}) {
+		Only for screen readers
+	}
 }
 
 // advanced are the form controls beyond the native ones.

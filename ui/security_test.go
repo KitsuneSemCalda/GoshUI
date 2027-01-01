@@ -46,6 +46,7 @@ func TestUserTextIsEscaped(t *testing.T) {
 		"pin":        PinInput(PinInputProps{ID: "a", Name: attack, Label: attack, Help: attack, Error: attack}),
 		"editable":   Editable(EditableProps{ID: "a", Label: attack, Value: attack, EditURL: attack, EditLabel: attack}),
 		"editform":   EditableForm(EditableFormProps{ID: "a", Name: attack, Label: attack, Value: attack, Error: attack, SaveURL: attack, CancelURL: attack}),
+		"image":      Image(ImageProps{Src: attack, Alt: attack, Fallback: attack}),
 		"popover":    Popover(PopoverProps{ID: "a", Source: attack, LoadError: attack}),
 		"disclosure": Disclosure(DisclosureProps{Source: attack, LoadError: attack}),
 		"breadcrumb": Breadcrumb(NavProps{Label: attack, Items: items}),

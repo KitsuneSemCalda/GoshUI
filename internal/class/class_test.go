@@ -5,6 +5,10 @@ import "testing"
 func TestMerge(t *testing.T) {
 	tests := []struct{ input, want string }{
 		{"", ""},
+		{"flex flex-wrap flex-nowrap", "flex flex-nowrap"},
+		{"aspect-video aspect-square", "aspect-square"},
+		{"aspect-4/3 aspect-[3/2]", "aspect-[3/2]"},
+		{"object-cover object-center object-contain", "object-center object-contain"},
 		{"flex flex-col items-center p-4", "flex flex-col items-center p-4"},
 		{"flex flex-col flex-row", "flex flex-row"},
 		{"p-4 flex p-4", "flex p-4"},
