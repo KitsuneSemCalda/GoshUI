@@ -4,7 +4,7 @@ import "strconv"
 
 templ tabs(props TabsProps, attrs templ.Attributes) {
 	<div { attrs... }>
-		<div role="tablist" aria-label={ props.Label } class="gosh-list-nav">
+		<div role="tablist" aria-label={ props.Label } class="gosh-list-nav" x-bind="list" hidden>
 			for i, item := range props.Items {
 				<button
 					type="button"
@@ -24,11 +24,14 @@ templ tabs(props TabsProps, attrs templ.Attributes) {
 			}
 		</div>
 		for i, item := range props.Items {
-			<div role="tabpanel" class="gosh-tabpanel" x-bind="panel" id={ props.panelID(i) } aria-labelledby={ props.tabID(i) } tabindex="0" hidden?={ i != props.Selected } { props.panelAttributes(i)... }>
+			<div role="tabpanel" class="gosh-tabpanel" x-bind="panel" id={ props.panelID(i) } aria-labelledby={ props.tabID(i) } tabindex="0" hidden?={ i != props.Selected && item.Source != "" } { props.panelAttributes(i)... }>
 				if item.Content != nil {
 					@item.Content
 				} else {
-					@Spinner(SpinnerProps{})
+					@Spinner(SpinnerProps{Class: "gosh-loading"})
+				}
+				if item.Source != "" {
+					@loadError(props.LoadError)
 				}
 			</div>
 		}
@@ -69,6 +72,7 @@ templ combobox(props ComboboxProps) {
 			<ul x-ref="list" x-bind="list" role="listbox" class="gosh-listbox" id={ props.listID() } aria-label={ props.Label } hidden>
 				@comboboxOptions(props.listID(), props.Options)
 			</ul>
+			<p class="gosh-help text-muted" role="status" x-ref="status" data-text={ orDefault(props.EmptyLabel, "No results") }></p>
 		</div>
 		<input { props.valueAttributes()... }/>
 		@fieldMessages(props.field())

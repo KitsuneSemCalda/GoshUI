@@ -31,6 +31,9 @@ type TabsProps struct {
 	Items []Tab
 	// Selected is the index of the panel shown when the page is rendered.
 	Selected int
+	// LoadError is shown when the Source of a tab fails. It defaults to
+	// "Could not load.".
+	LoadError string
 	// Class adds classes.
 	Class string
 	Attrs templ.Attributes
@@ -47,7 +50,8 @@ func (p TabsProps) panelAttributes(i int) templ.Attributes {
 }
 
 // Tabs switches between panels without leaving the page. For one page per tab,
-// use TabNav.
+// use TabNav. Until Alpine.js starts, the tabs are hidden and every panel
+// without a Source is shown.
 func Tabs(props TabsProps) templ.Component {
 	errs := []error{checkID(props.ID), checkClass(props.Attrs), checkReserved(props.Attrs, "id", "x-data")}
 	if strings.TrimSpace(props.Label) == "" {
@@ -112,7 +116,7 @@ func (p MenuProps) trigger() ButtonProps {
 	button := p.Button
 	attrs := templ.Attributes{
 		"id": p.ID + "-trigger", "popovertarget": p.ID,
-		"aria-haspopup": "menu", "x-bind": "trigger",
+		"aria-haspopup": "menu", "x-bind": "trigger", "hidden": true,
 	}
 	for name, value := range button.Attrs {
 		attrs[name] = value
@@ -124,7 +128,6 @@ func (p MenuProps) trigger() ButtonProps {
 func (i MenuItem) attributes() templ.Attributes {
 	attrs := styled(i.Attrs, "", "gosh-menuitem")
 	attrs["role"] = "menuitem"
-	attrs["tabindex"] = "-1"
 	if i.External {
 		attrs["rel"] = externalRel
 	}
@@ -136,7 +139,7 @@ func (i MenuItem) attributes() templ.Attributes {
 func Menu(props MenuProps) templ.Component {
 	errs := []error{
 		checkID(props.ID), props.Button.validate(),
-		checkReserved(props.Button.Attrs, "id", "popovertarget", "aria-haspopup", "x-bind"),
+		checkReserved(props.Button.Attrs, "id", "popovertarget", "aria-haspopup", "x-bind", "hidden"),
 	}
 	if strings.TrimSpace(props.Label) == "" {
 		errs = append(errs, errors.New("Label is required to name the button"))
@@ -175,6 +178,12 @@ type ComboboxProps struct {
 	// ValidateURL is posted by HTMX when an option is chosen. It answers with
 	// the whole field.
 	ValidateURL string
+	// EmptyLabel is announced when no option matches. It defaults to "No
+	// results".
+	EmptyLabel string
+	// ChoiceError keeps a form from sending text that chose no option. It
+	// defaults to "Choose an option from the list.".
+	ChoiceError string
 	// Class adds classes to the wrapper.
 	Class string
 	// Attrs adds attributes to the text input.
@@ -214,6 +223,7 @@ func (p ComboboxProps) inputAttributes() templ.Attributes {
 	attrs["aria-expanded"] = "false"
 	attrs["aria-controls"] = p.listID()
 	attrs["value"] = p.selectedLabel()
+	attrs["data-choice-error"] = orDefault(p.ChoiceError, "Choose an option from the list.")
 	if p.Source != "" {
 		attrs["hx-get"] = p.Source
 		attrs["hx-trigger"] = "input changed delay:200ms"
@@ -240,7 +250,7 @@ func (p ComboboxProps) valueAttributes() templ.Attributes {
 func Combobox(props ComboboxProps) templ.Component {
 	errs := []error{props.field().validate(props.Attrs,
 		"id", "name", "type", "role", "value", "required", "disabled", "autocomplete",
-		"aria-invalid", "aria-describedby", "aria-autocomplete", "aria-expanded", "aria-controls", "x-ref", "x-bind")}
+		"aria-invalid", "aria-describedby", "aria-autocomplete", "aria-expanded", "aria-controls", "x-ref", "x-bind", "data-choice-error")}
 	errs = append(errs, checkValidation(props.ValidateURL, props.Attrs))
 	if props.Source == "" || props.Value != "" {
 		errs = append(errs, checkOptions(props.Options, props.Value))

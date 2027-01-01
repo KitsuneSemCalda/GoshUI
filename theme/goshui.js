@@ -39,13 +39,23 @@
   // Text without case or accents, for searching.
   const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
 
+  // Says in a region that its request failed, or takes that back.
+  const fail = (region, failed) => {
+    const message = region.querySelector(":scope > [data-gosh-error]");
+    if (message) message.textContent = failed ? message.dataset.goshError : "";
+    region.toggleAttribute("data-gosh-failed", failed);
+  };
   // Asks HTMX to load a region that is still pending.
   const load = (region) => {
-    if (region?.hasAttribute("data-gosh-pending")) region.dispatchEvent(new CustomEvent("gosh:show"));
+    if (!region?.hasAttribute("data-gosh-pending")) return;
+    fail(region, false);
+    region.dispatchEvent(new CustomEvent("gosh:show"));
   };
   // A region that loaded is not asked again; a failed one is.
   const loaded = (event, region) => {
-    if (event.detail.elt === region && event.detail.successful) region.removeAttribute("data-gosh-pending");
+    if (event.detail.elt !== region) return;
+    if (event.detail.successful) region.removeAttribute("data-gosh-pending");
+    else fail(region, true);
   };
 
   // Tabs. The selected tab is the state; panels and tabs follow it.
@@ -57,6 +67,12 @@
     show(tab) {
       this.selected = tab.id;
       load(document.getElementById(tab.getAttribute("aria-controls")));
+    },
+    // The tabs are rendered hidden, and shown once they work.
+    list: {
+      ":hidden"() {
+        return false;
+      },
     },
     tab: {
       ":aria-selected"() {
@@ -90,7 +106,15 @@
   // Menu. The browser opens and closes it as a popover.
   const menu = () => ({
     atEnd: false,
+    init() {
+      // The arrow keys move between the items, so Tab does not.
+      for (const item of this.$el.querySelectorAll("[role=menuitem]")) item.tabIndex = -1;
+    },
     trigger: {
+      // Rendered hidden, and shown once the menu works.
+      ":hidden"() {
+        return false;
+      },
       "@keydown"(event) {
         if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         event.preventDefault();
@@ -134,6 +158,7 @@
   // Options are read from the DOM, since HTMX may replace them.
   const combobox = () => ({
     open: false,
+    empty: false,
     active: null,
     remote: false,
     init() {
@@ -153,11 +178,30 @@
     close() {
       this.open = false;
       this.activate(null);
+      this.announce(false);
+    },
+    announce(none) {
+      const status = this.$refs.status;
+      status.textContent = none ? status.dataset.text : "";
+    },
+    // Text that chose no option keeps the form from being sent.
+    block(blocked) {
+      const input = this.$refs.input;
+      input.setCustomValidity(blocked ? input.dataset.choiceError : "");
+    },
+    // After the server answers, says if it found nothing.
+    refresh() {
+      this.activate(null);
+      this.filter();
+      if (document.activeElement !== this.$refs.input) return;
+      this.open = true;
+      this.announce(this.empty && this.$refs.input.value !== "");
     },
     // Options filtered by the server are all shown.
     filter(text = this.$refs.input.value) {
       const wanted = this.remote ? "" : plain(text);
       for (const o of this.options()) o.hidden = !plain(o.textContent).includes(wanted);
+      this.empty = this.options().every((o) => o.hidden);
     },
     // After a choice the input holds its label, so every option is shown.
     reveal() {
@@ -172,12 +216,13 @@
     },
     choose(option) {
       this.$refs.input.value = option.textContent.trim();
+      this.block(false);
       this.set(option.dataset.value);
       this.close();
     },
     input: {
       ":aria-expanded"() {
-        return String(this.open);
+        return String(this.open && !this.empty);
       },
       ":aria-activedescendant"() {
         return this.active;
@@ -187,6 +232,13 @@
         this.activate(null);
         this.filter();
         this.open = true;
+        const typed = this.$refs.input.value !== "";
+        this.block(typed);
+        // The server has not answered yet.
+        this.announce(!this.remote && typed && this.empty);
+      },
+      "@htmx:after-request"(event) {
+        if (event.detail.successful) this.refresh();
       },
       "@click"() {
         if (!this.$refs.input.disabled) this.reveal();
@@ -199,7 +251,7 @@
           return;
         }
         if (event.key === "Enter") {
-          if (!this.open) return;
+          if (!this.open || this.empty) return;
           event.preventDefault();
           const active = this.options().find((o) => o.id === this.active);
           if (active) this.choose(active);
@@ -220,13 +272,14 @@
           const match = this.enabled().find((o) => plain(o.textContent) === typed);
           if (match) this.choose(match);
           else this.$refs.input.value = "";
+          this.block(false);
         }
         this.close();
       },
     },
     list: {
       ":hidden"() {
-        return !this.open;
+        return !this.open || this.empty;
       },
       // Keeps the focus in the input while an option is clicked.
       "@mousedown.prevent"() {},
@@ -235,8 +288,7 @@
         if (option && option.getAttribute("aria-disabled") !== "true") this.choose(option);
       },
       "@htmx:after-swap"() {
-        this.activate(null);
-        if (document.activeElement === this.$refs.input) this.open = true;
+        this.refresh();
       },
     },
     root: {
@@ -244,6 +296,7 @@
       "@reset.window"(event) {
         if (event.target.contains(this.$refs.value)) {
           this.$refs.value.value = this.$refs.value.dataset.default;
+          this.block(false);
         }
       },
     },
@@ -291,6 +344,22 @@
     },
   });
 
+  const focusable = 'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), ' +
+    'textarea:not(:disabled), summary, [tabindex]:not([tabindex="-1"])';
+  // Removes an element, moving the focus on if it was inside, so that it is not
+  // lost to the body.
+  const remove = (root) => {
+    if (root.contains(document.activeElement)) {
+      // A modal dialog keeps the focus inside it.
+      const scope = root.closest("dialog, [popover]") ?? document;
+      const others = [...scope.querySelectorAll(focusable)]
+        .filter((el) => !root.contains(el) && el.getClientRects().length > 0);
+      const next = others.find((el) => root.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+      (next ?? others.at(-1))?.focus();
+    }
+    root.remove();
+  };
+
   // Alert and Toast. Removes itself on request, or after data-duration.
   const dismiss = () => ({
     timer: 0,
@@ -314,7 +383,7 @@
         return false;
       },
       "@click"() {
-        this.$root.remove();
+        remove(this.$root);
       },
     },
   });

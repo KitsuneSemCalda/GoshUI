@@ -30,6 +30,8 @@ type DialogProps struct {
 	// Source is a URL that HTMX loads below the children when the dialog is
 	// first opened.
 	Source string
+	// LoadError is shown when Source fails. It defaults to "Could not load.".
+	LoadError string
 	// CloseLabel names the close button. It defaults to "Close".
 	CloseLabel string
 	// Class adds classes. They replace conflicting ones set by the component.
@@ -109,6 +111,8 @@ type PopoverProps struct {
 	// Source is a URL that HTMX loads below the children when the popover is
 	// first opened.
 	Source string
+	// LoadError is shown when Source fails. It defaults to "Could not load.".
+	LoadError string
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	Attrs templ.Attributes
@@ -123,7 +127,7 @@ func Popover(props PopoverProps) templ.Component {
 	attrs["id"] = props.ID
 	attrs["popover"] = "auto"
 	err = errors.Join(err, lazyContainer(props.Source, props.Attrs, attrs))
-	return validated("Popover", err, popover(props.Source, attrs))
+	return validated("Popover", err, popover(props.Source, props.LoadError, attrs))
 }
 
 // PopoverTrigger is a Button that toggles the Popover with the given ID.

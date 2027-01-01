@@ -52,6 +52,8 @@ type AvatarProps struct {
 	Size AvatarSize
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
+	// Attrs adds attributes to the avatar. With Src they go on the element
+	// that holds the picture and the initials.
 	Attrs templ.Attributes
 }
 
@@ -77,5 +79,18 @@ func Avatar(props AvatarProps) templ.Component {
 	if strings.TrimSpace(props.Name) == "" {
 		errs = append(errs, errors.New("Name is required to name the avatar"))
 	}
-	return validated("Avatar", errors.Join(errs...), avatar(props, styled(props.Attrs, props.Class, "gosh-avatar", avatarSizes[props.Size])))
+	if props.Src != "" {
+		errs = append(errs, checkReserved(props.Attrs, "x-data"))
+	}
+	attrs := styled(props.Attrs, props.Class, "gosh-avatar", avatarSizes[props.Size])
+	return validated("Avatar", errors.Join(errs...), avatar(props, attrs, pictureWrapper(props.Attrs)))
+}
+
+// pictureWrapper holds the picture and its fallback. The attributes of the
+// caller go on it, so that they appear once.
+func pictureWrapper(caller templ.Attributes) templ.Attributes {
+	attrs := BoxProps{Attrs: caller}.attributes()
+	attrs["class"] = "contents"
+	attrs["x-data"] = "goshAvatar"
+	return attrs
 }

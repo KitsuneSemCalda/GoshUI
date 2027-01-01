@@ -8,7 +8,7 @@ import (
 
 // otherSite matches an address that leaves the site: with a scheme of the web,
 // or starting with two slashes.
-var otherSite = regexp.MustCompile(`(?i)^(https?:|ftp:|//)`)
+var otherSite = regexp.MustCompile(`(?i)^(https?:|ftps?:|//)`)
 
 // isExternal reports whether a browser would take href to another site. Like
 // browsers, it ignores surrounding spaces and controls and any tab or line

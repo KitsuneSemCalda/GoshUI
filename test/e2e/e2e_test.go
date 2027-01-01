@@ -109,7 +109,9 @@ func open(t *testing.T) (playwright.Page, *recorder) {
 	page.OnPageError(func(err error) { t.Errorf("page error: %v", err) })
 	page.OnConsole(func(message playwright.ConsoleMessage) {
 		// One test asks for a picture that does not exist.
-		if message.Type() == "error" && !(t.Name() == "TestStrictPolicy" && strings.Contains(message.Text(), "script-src")) && !strings.HasSuffix(message.Location().URL, "/missing.png") {
+		if message.Type() == "error" && !(t.Name() == "TestStrictPolicy" && strings.Contains(message.Text(), "script-src")) && !strings.HasSuffix(message.Location().URL, "/missing.png") &&
+			// These tests make requests fail on purpose.
+			!strings.HasPrefix(t.Name(), "TestLazyFailure") {
 			t.Errorf("console error: %s", message.Text())
 		}
 	})

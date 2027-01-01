@@ -29,6 +29,18 @@ func lazyAttributes(source string, visible bool) templ.Attributes {
 	}
 }
 
+// replacingAttributes are what addReplacement sets.
+var replacingAttributes = []string{"hx-get", "hx-trigger", "hx-target", "hx-swap", "hx-push-url"}
+
+// addReplacement makes HTMX replace the element with the answer of source.
+func addReplacement(attrs templ.Attributes, source, trigger string) {
+	attrs["hx-get"] = source
+	attrs["hx-trigger"] = trigger
+	attrs["hx-target"] = "this"
+	attrs["hx-swap"] = "outerHTML"
+	attrs["hx-push-url"] = "false"
+}
+
 // checkValidation reports attributes that ValidateURL would overwrite.
 func checkValidation(url string, attrs templ.Attributes) error {
 	if url == "" {

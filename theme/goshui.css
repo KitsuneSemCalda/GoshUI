@@ -328,6 +328,11 @@
     }
   }
 
+  /* A failed request leaves nothing to wait for. */
+  [data-gosh-failed] > .gosh-loading {
+    display: none;
+  }
+
   .gosh-progress {
     appearance: none;
     width: 100%;

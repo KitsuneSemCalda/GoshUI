@@ -100,6 +100,13 @@ func TestSignup(t *testing.T) {
 	send(t, "POST", app+"/signup/name", url.Values{"name": {" "}}, nil, `id="name-field"`, "Enter your name")
 	send(t, "POST", app+"/signup",
 		url.Values{"name": {"Ana"}, "password": {"long enough"}, "terms": {"on"}}, nil, "Welcome, Ana")
+	// 160 characters for maxlength, 240 bytes as the browser sends them.
+	send(t, "POST", app+"/signup",
+		url.Values{"name": {"Bia"}, "password": {"long enough"}, "terms": {"on"}, "about": {strings.Repeat("a\r\n", 80)}},
+		nil, "Welcome, Bia")
+	// A text that is too long is not lost.
+	long := strings.Repeat("a", 201)
+	send(t, "POST", app+"/signup", url.Values{"about": {long}}, nil, long, "up to 200")
 }
 
 func TestSettings(t *testing.T) {

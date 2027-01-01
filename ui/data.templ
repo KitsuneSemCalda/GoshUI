@@ -9,11 +9,11 @@ templ table(caption string, attrs templ.Attributes) {
 	</div>
 }
 
-templ avatar(props AvatarProps, attrs templ.Attributes) {
+templ avatar(props AvatarProps, attrs, wrapper templ.Attributes) {
 	if props.Src != "" {
-		<span class="contents" x-data="goshAvatar">
-			<img src={ templ.URL(props.Src) } alt={ props.Name } x-bind="image" { attrs... }/>
-			<span role="img" aria-label={ props.Name } x-bind="fallback" hidden { attrs... }>{ initials(props.Name) }</span>
+		<span { wrapper... }>
+			<img src={ templ.URL(props.Src) } alt={ props.Name } x-bind="image" class={ attrs["class"].(string) }/>
+			<span role="img" aria-label={ props.Name } x-bind="fallback" hidden class={ attrs["class"].(string) }>{ initials(props.Name) }</span>
 		</span>
 	} else {
 		<span role="img" aria-label={ props.Name } { attrs... }>{ initials(props.Name) }</span>

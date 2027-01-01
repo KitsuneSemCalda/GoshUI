@@ -111,6 +111,8 @@ Load it before Alpine.js, both deferred. HTMX is needed for the server options b
 <script src="/alpine.min.js" defer></script>
 ```
 
+Until Alpine starts, the controls that only work with it stay hidden: the button of a `Menu` and the tabs of `Tabs`, whose panels without a `Source` are then all shown.
+
 Alpine sets up content swapped in by HTMX on its own. Your own `x-*` attributes go in `Attrs`.
 
 ## Optional behavior
@@ -135,6 +137,8 @@ The zero value of each option keeps the component plain.
 | `Skeleton` | `Source` | Loads content when it comes into view | HTMX |
 | `Stat` | `Source` | Refreshes every five seconds | HTMX |
 | `NumberField`, `SliderField`, `TagsField` | `ValidateURL` | Posts a changed value | HTMX |
+
+When a `Source` fails, `Dialog`, `Popover`, `Disclosure`, `Accordion` and `Tabs` announce it with the text of `LoadError`. A `Combobox` announces `EmptyLabel` when nothing matches, and keeps a form from sending text that chose no option, with `ChoiceError`.
 
 `Tabs`, `Menu`, `Combobox`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton` and an `Avatar` with a picture always use Alpine. Layout and typography are only HTML and Tailwind.
 

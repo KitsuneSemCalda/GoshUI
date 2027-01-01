@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"slices"
 	"strconv"
+	"strings"
 	"unicode/utf8"
 
 	"github.com/KitsuneSemCalda/GoshUI/etag"
@@ -128,7 +129,10 @@ func newServer(api client) http.Handler {
 	})
 	mux.HandleFunc("POST /signup", func(w http.ResponseWriter, r *http.Request) {
 		form := signup{
-			Name: r.FormValue("name"), About: r.FormValue("about"), Plan: r.FormValue("plan"),
+			Name: r.FormValue("name"), Plan: r.FormValue("plan"),
+			// A browser sends each line break as two characters, and maxlength
+			// counts it as one.
+			About: strings.ReplaceAll(r.FormValue("about"), "\r\n", "\n"),
 			Terms: r.FormValue("terms") != "",
 		}
 		if !slices.ContainsFunc(plans, hasValue(form.Plan)) {
@@ -143,7 +147,6 @@ func newServer(api client) http.Handler {
 		}
 		// The maxlength of the textarea is only a hint to the browser.
 		if utf8.RuneCountInString(form.About) > 200 {
-			form.About = ""
 			form.Errors["about"] = "Use up to 200 characters."
 		}
 		if !form.Terms {

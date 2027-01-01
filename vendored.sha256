@@ -1,0 +1,5 @@
+# HTMX 2.0.11 and the CSP build of Alpine.js 3.17.6. Update with the files.
+d6fdc75f204e6bdefa99b69bf1e6d4ac69b8a364f77929f45c13476b4000f717  examples/static/htmx.min.js
+4f1fac7f289fcd8ef4d00f8d0d99a002afe0bcc98c8807bc585b0992bf7fc892  examples/static/alpine.min.js
+d6fdc75f204e6bdefa99b69bf1e6d4ac69b8a364f77929f45c13476b4000f717  test/testapp/htmx.min.js
+4f1fac7f289fcd8ef4d00f8d0d99a002afe0bcc98c8807bc585b0992bf7fc892  test/testapp/alpine.min.js

@@ -26,6 +26,9 @@ type AccordionProps struct {
 	Items []AccordionItem
 	// Multiple lets more than one section stay open.
 	Multiple bool
+	// LoadError is shown when the Source of an item fails. It defaults to
+	// "Could not load.".
+	LoadError string
 	// Class adds classes.
 	Class string
 	Attrs templ.Attributes
@@ -319,11 +322,8 @@ func Skeleton(props SkeletonProps) templ.Component {
 	attrs := styled(props.Attrs, props.Class, "flex flex-col gap-stack-sm")
 	attrs["role"] = "status"
 	if props.Source != "" {
-		errs = append(errs, checkReserved(props.Attrs, "hx-get", "hx-trigger", "hx-target", "hx-swap"))
-		attrs["hx-get"] = props.Source
-		attrs["hx-trigger"] = "intersect once"
-		attrs["hx-target"] = "this"
-		attrs["hx-swap"] = "outerHTML"
+		errs = append(errs, checkReserved(props.Attrs, replacingAttributes...))
+		addReplacement(attrs, props.Source, "intersect once")
 	}
 	lines := props.Lines
 	if lines == 0 {
@@ -376,11 +376,8 @@ func Stat(props StatProps) templ.Component {
 	}
 	attrs := styled(props.Attrs, props.Class, "gosh-stat")
 	if props.Source != "" {
-		errs = append(errs, checkReserved(props.Attrs, "hx-get", "hx-trigger", "hx-target", "hx-swap"))
-		attrs["hx-get"] = props.Source
-		attrs["hx-trigger"] = "every 5s"
-		attrs["hx-target"] = "this"
-		attrs["hx-swap"] = "outerHTML"
+		errs = append(errs, checkReserved(props.Attrs, replacingAttributes...))
+		addReplacement(attrs, props.Source, "every 5s")
 	}
 	return validated("Stat", errors.Join(errs...), stat(props, attrs))
 }

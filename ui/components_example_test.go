@@ -58,13 +58,13 @@ func ExampleCard() {
 func ExampleCardHeader() {
 	render(ui.CardHeader(ui.SlotProps{}), templ.Raw("Title"))
 	// Output:
-	// <header class="gosh-card-header">Title</header>
+	// <header>Title</header>
 }
 
 func ExampleCardBody() {
 	render(ui.CardBody(ui.SlotProps{}), templ.Raw("Content"))
 	// Output:
-	// <div class="gosh-card-body">Content</div>
+	// <div>Content</div>
 }
 
 func ExampleCardFooter() {
@@ -148,7 +148,7 @@ func ExampleToast() {
 func ExampleDialog() {
 	render(ui.Dialog(ui.DialogProps{ID: "edit", Title: "Edit user"}), templ.Raw("..."))
 	// Output:
-	// <dialog aria-labelledby="edit-title" class="gosh-dialog" id="edit"><div class="flex items-start justify-between gap-4 pb-4"><h2 class="gosh-heading text-lg" id="edit-title">Edit user</h2><button type="button" class="gosh-link" command="close" commandfor="edit" aria-label="Close">&times;</button></div>...</dialog>
+	// <dialog aria-labelledby="edit-title" class="gosh-dialog" id="edit"><div class="flex items-start justify-between gap-4 pb-4"><h2 class="gosh-heading text-lg" id="edit-title">Edit user</h2><button type="button" class="gosh-link gosh-close" command="close" commandfor="edit" aria-label="Close">&times;</button></div>...</dialog>
 }
 
 func ExampleDialogTrigger() {
@@ -193,7 +193,7 @@ func ExamplePagination() {
 		URL: func(n int) string { return "?page=" + strconv.Itoa(n) },
 	}))
 	// Output:
-	// <nav aria-label="Pagination"><ul class="gosh-list-nav"><li><a href="?page=1" aria-current="page" class="gosh-page">1</a></li><li><a href="?page=2" class="gosh-page">2</a></li><li><a class="gosh-page" rel="next" href="?page=2">Next</a></li></ul></nav>
+	// <nav aria-label="Pagination"><ul class="gosh-list-nav"><li><a href="?page=1" aria-current="page" class="gosh-page">1</a></li><li><a href="?page=2" class="gosh-page">2</a></li><li><a rel="next" href="?page=2" class="gosh-page">Next</a></li></ul></nav>
 }
 
 func ExampleTable() {
@@ -253,7 +253,7 @@ func ExampleConfirmDialog() {
 func ExampleSkeleton() {
 	render(ui.Skeleton(ui.SkeletonProps{Source: "/report", Lines: 2}))
 	// Output:
-	// <div class="flex flex-col gap-stack-sm" hx-get="/report" hx-swap="outerHTML" hx-target="this" hx-trigger="intersect once" role="status"><span class="sr-only">Loading</span> <span class="gosh-skeleton w-full animate-pulse motion-reduce:animate-none" aria-hidden="true"></span><span class="gosh-skeleton w-2/3 animate-pulse motion-reduce:animate-none" aria-hidden="true"></span></div>
+	// <div class="flex flex-col gap-stack-sm" hx-get="/report" hx-push-url="false" hx-swap="outerHTML" hx-target="this" hx-trigger="intersect once" role="status"><span class="sr-only">Loading</span> <span class="gosh-skeleton w-full animate-pulse motion-reduce:animate-none" aria-hidden="true"></span><span class="gosh-skeleton w-2/3 animate-pulse motion-reduce:animate-none" aria-hidden="true"></span></div>
 }
 
 func ExampleSteps() {
@@ -280,7 +280,7 @@ func ExampleTabs() {
 		Items: []ui.Tab{{Label: "Profile", Content: templ.Raw("<p>Ana</p>")}},
 	}))
 	// Output:
-	// <div class="flex flex-col gap-stack-md" id="account" x-data="goshTabs"><div role="tablist" aria-label="Account" class="gosh-list-nav"><button type="button" role="tab" class="gosh-tab" x-bind="tab" id="account-tab-0" aria-controls="account-panel-0" aria-selected="true" tabindex="0">Profile</button></div><div role="tabpanel" class="gosh-tabpanel" x-bind="panel" id="account-panel-0" aria-labelledby="account-tab-0" tabindex="0"><p>Ana</p></div></div>
+	// <div class="flex flex-col gap-stack-md" id="account" x-data="goshTabs"><div role="tablist" aria-label="Account" class="gosh-list-nav" x-bind="list" hidden><button type="button" role="tab" class="gosh-tab" x-bind="tab" id="account-tab-0" aria-controls="account-panel-0" aria-selected="true" tabindex="0">Profile</button></div><div role="tabpanel" class="gosh-tabpanel" x-bind="panel" id="account-panel-0" aria-labelledby="account-tab-0" tabindex="0"><p>Ana</p></div></div>
 }
 
 func ExampleTooltip() {
@@ -295,7 +295,7 @@ func ExampleMenu() {
 		Items: []ui.MenuItem{{Label: "Open", Href: "/open"}},
 	}))
 	// Output:
-	// <div class="contents" x-data="goshMenu"><button aria-haspopup="menu" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-10 px-4 text-sm" id="file-trigger" popovertarget="file" type="button" x-bind="trigger">File</button><div id="file" class="gosh-popover gosh-menu" popover="auto" role="menu" aria-labelledby="file-trigger" x-bind="list"><a href="/open" class="gosh-menuitem" role="menuitem" tabindex="-1">Open</a></div></div>
+	// <div class="contents" x-data="goshMenu"><button aria-haspopup="menu" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-10 px-4 text-sm" hidden id="file-trigger" popovertarget="file" type="button" x-bind="trigger">File</button><div id="file" class="gosh-popover gosh-menu" popover="auto" role="menu" aria-labelledby="file-trigger" x-bind="list"><a href="/open" class="gosh-menuitem" role="menuitem">Open</a></div></div>
 }
 
 func ExampleCombobox() {
@@ -304,7 +304,7 @@ func ExampleCombobox() {
 		Options: []ui.Option{{Value: "br", Label: "Brasil"}},
 	}))
 	// Output:
-	// <div class="flex flex-col gap-stack-xs" id="country-field" x-bind="root" x-data="goshCombobox"><label class="gosh-label" for="country">Country</label><div class="gosh-combobox"><input aria-autocomplete="list" aria-controls="country-list" aria-expanded="false" autocomplete="off" class="gosh-input" id="country" name="country-query" role="combobox" type="text" value="" x-bind="input" x-ref="input"><ul x-ref="list" x-bind="list" role="listbox" class="gosh-listbox" id="country-list" aria-label="Country" hidden><li role="option" class="gosh-option" id="country-list-0" data-value="br" aria-selected="false">Brasil</li></ul></div><input data-default="" id="country-value" name="country" type="hidden" value="" x-ref="value"></div>
+	// <div class="flex flex-col gap-stack-xs" id="country-field" x-bind="root" x-data="goshCombobox"><label class="gosh-label" for="country">Country</label><div class="gosh-combobox"><input aria-autocomplete="list" aria-controls="country-list" aria-expanded="false" autocomplete="off" class="gosh-input" data-choice-error="Choose an option from the list." id="country" name="country-query" role="combobox" type="text" value="" x-bind="input" x-ref="input"><ul x-ref="list" x-bind="list" role="listbox" class="gosh-listbox" id="country-list" aria-label="Country" hidden><li role="option" class="gosh-option" id="country-list-0" data-value="br" aria-selected="false">Brasil</li></ul><p class="gosh-help text-muted" role="status" x-ref="status" data-text="No results"></p></div><input data-default="" id="country-value" name="country" type="hidden" value="" x-ref="value"></div>
 }
 
 func ExampleComboboxOptions() {

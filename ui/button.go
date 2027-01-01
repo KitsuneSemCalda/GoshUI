@@ -77,6 +77,11 @@ type ButtonProps struct {
 	Attrs templ.Attributes
 }
 
+// buttonClass is the class of a button that a component renders by itself.
+func buttonClass(variant ButtonVariant, size ButtonSize, extra string) string {
+	return class.Merge("gosh-button", buttonVariants[variant], buttonSizes[size], extra)
+}
+
 func (p ButtonProps) validate() error {
 	errs := []error{
 		checkKnown("variant", p.Variant, buttonVariants),

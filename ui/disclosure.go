@@ -14,6 +14,8 @@ type DisclosureProps struct {
 	// Source is a URL that HTMX loads below the children when the content is
 	// first shown.
 	Source string
+	// LoadError is shown when Source fails. It defaults to "Could not load.".
+	LoadError string
 	// Class adds classes.
 	Class string
 	// Attrs adds HTML attributes. Disclosures sharing a "name" open one at a time.

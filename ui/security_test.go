@@ -21,7 +21,7 @@ func TestUserTextIsEscaped(t *testing.T) {
 		"select":     SelectField(SelectFieldProps{ID: "a", Name: "a", Label: "a", Options: options, Value: attack, Placeholder: attack}),
 		"checkbox":   Checkbox(CheckboxProps{ID: "a", Name: "a", Label: attack, Value: attack}),
 		"radio":      RadioGroup(RadioGroupProps{ID: "a", Name: attack, Label: attack, Options: options, Value: attack}),
-		"combobox":   Combobox(ComboboxProps{ID: "a", Name: attack, Label: attack, Options: options, Value: attack}),
+		"combobox":   Combobox(ComboboxProps{ID: "a", Name: attack, Label: attack, Options: options, Value: attack, EmptyLabel: attack, ChoiceError: attack}),
 		"options":    ComboboxOptions("a", options),
 		"tags":       TagsField(TagsFieldProps{ID: "a", Name: attack, Label: attack, Values: []string{attack}, RemoveLabel: attack}),
 		"number":     NumberField(NumberFieldProps{ID: "a", Name: attack, Label: attack, Error: attack}),
@@ -31,7 +31,9 @@ func TestUserTextIsEscaped(t *testing.T) {
 		"menu":       Menu(MenuProps{ID: "a", Label: attack, Items: []MenuItem{{Label: attack}}}),
 		"copy":       CopyButton(CopyButtonProps{Text: attack, Label: attack}),
 		"confirm":    ConfirmDialog(ConfirmDialogProps{ID: "a", Title: attack, Message: attack, Action: templ.Attributes{"hx-post": "/"}}),
-		"dialog":     Dialog(DialogProps{ID: "a", Title: attack, CloseLabel: attack, Source: attack}),
+		"dialog":     Dialog(DialogProps{ID: "a", Title: attack, CloseLabel: attack, Source: attack, LoadError: attack}),
+		"popover":    Popover(PopoverProps{ID: "a", Source: attack, LoadError: attack}),
+		"disclosure": Disclosure(DisclosureProps{Source: attack, LoadError: attack}),
 		"breadcrumb": Breadcrumb(NavProps{Label: attack, Items: items}),
 		"tabnav":     TabNav(NavProps{Items: items}),
 		"table":      Table(TableProps{Caption: attack}),
@@ -42,8 +44,8 @@ func TestUserTextIsEscaped(t *testing.T) {
 		"steps":      Steps(StepsProps{Items: []string{attack}, Label: attack}),
 		"stat":       Stat(StatProps{Label: attack, Value: attack, Help: attack}),
 		"empty":      EmptyState(EmptyStateProps{Title: attack, Description: attack}),
-		"accordion":  Accordion(AccordionProps{ID: "a", Items: []AccordionItem{{Title: attack, Source: attack}}}),
-		"tabs":       Tabs(TabsProps{ID: "a", Label: attack, Items: []Tab{{Label: attack, Source: attack}}}),
+		"accordion":  Accordion(AccordionProps{ID: "a", LoadError: attack, Items: []AccordionItem{{Title: attack, Source: attack}}}),
+		"tabs":       Tabs(TabsProps{ID: "a", Label: attack, LoadError: attack, Items: []Tab{{Label: attack, Source: attack}}}),
 	}
 	for name, component := range components {
 		got := render(t, component)
@@ -109,6 +111,7 @@ func TestExternalLinksAreDeclared(t *testing.T) {
 	external := []string{
 		"https://evil.example", "HTTP://evil.example", "http:evil.example", "//evil.example",
 		`\\evil.example`, `/\evil.example`, "  //evil.example", "/\t/evil.example", "ht\ntps://evil.example",
+		"ftp://evil.example", "ftps://evil.example", "FTPS:evil.example",
 	}
 	for _, href := range external {
 		items := []NavItem{{Label: "a", Href: href}}

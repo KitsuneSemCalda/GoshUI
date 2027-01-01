@@ -44,7 +44,11 @@ jobs:
       - name: Known vulnerabilities
         run: |
           go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
-          cd examples && go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+          (cd examples && go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...)
+          cd test && go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 -tags=e2e ./...
+
+      - name: Vendored scripts are unchanged
+        run: sha256sum -c vendored.sha256
 
       - name: Install browsers
         working-directory: test

@@ -117,12 +117,12 @@ func Card(props CardProps) templ.Component {
 
 // CardHeader holds the title of a Card.
 func CardHeader(props SlotProps) templ.Component {
-	return slot("CardHeader", "gosh-card-header", AsHeader, props)
+	return slot("CardHeader", "", AsHeader, props)
 }
 
 // CardBody holds the content of a Card.
 func CardBody(props SlotProps) templ.Component {
-	return slot("CardBody", "gosh-card-body", AsDiv, props)
+	return slot("CardBody", "", AsDiv, props)
 }
 
 // CardFooter holds the actions of a Card.

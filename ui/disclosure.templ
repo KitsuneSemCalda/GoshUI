@@ -4,7 +4,7 @@ templ disclosure(props DisclosureProps) {
 	<details { props.attributes()... }>
 		{ children... }
 		if props.Source != "" {
-			@lazyRegion(props.Source, props.Open)
+			@lazyRegion(props.Source, props.Open, props.LoadError)
 		}
 	</details>
 }

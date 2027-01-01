@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
 	"time"
 
@@ -56,6 +57,11 @@ func New(apiURL string, css []byte) http.Handler {
 	})
 	// Every component has to work under the strict policy.
 	mux.Handle("GET /components", secure.Headers(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("HX-Target") == "pages" {
+			page, _ := strconv.Atoi(r.URL.Query().Get("page"))
+			render(w, r, pager(min(max(page, 1), 9)))
+			return
+		}
 		render(w, r, components(r.URL.Query().Get("theme")))
 	})))
 	mux.HandleFunc("POST /validate", func(w http.ResponseWriter, r *http.Request) {

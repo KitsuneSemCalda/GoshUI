@@ -58,7 +58,7 @@ func disclosure(props DisclosureProps) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		if props.Source != "" {
-			templ_7745c5c3_Err = lazyRegion(props.Source, props.Open).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = lazyRegion(props.Source, props.Open, props.LoadError).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

@@ -95,7 +95,7 @@ templ components(theme string) {
 						<thead><tr><th scope="col">Name</th><th scope="col">E-mail</th><th scope="col">Role</th></tr></thead>
 						<tbody><tr><td>Ana Souza</td><td>ana.souza@a-rather-long-domain.example.com</td><td>Administrator</td></tr></tbody>
 					}
-					@ui.Pagination(ui.PaginationProps{Page: 5, Pages: 9, URL: pageURL})
+					@pager(5)
 					@widgets()
 				}
 			}
@@ -113,6 +113,13 @@ templ components(theme string) {
 			@ui.ToastRegion(ui.ToastRegionProps{ID: "toasts"})
 		</body>
 	</html>
+}
+
+// pager swaps itself when a page is chosen.
+templ pager(page int) {
+	<div id="pages">
+		@ui.Pagination(ui.PaginationProps{Page: page, Pages: 9, URL: pageURL, Target: "pages"})
+	</div>
 }
 
 // widgets are the components that theme.Script drives.

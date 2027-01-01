@@ -114,6 +114,16 @@ func orDefault(value, fallback string) string {
 	return value
 }
 
+// linkAttributes gives a page link a stable id when it swaps Target, so that
+// HTMX puts the focus back on it.
+func (p PaginationProps) linkAttributes(name string, current bool) templ.Attributes {
+	attrs := LinkProps{Current: current}.attributes("gosh-page")
+	if p.Target != "" {
+		attrs["id"] = p.Target + "-" + name
+	}
+	return attrs
+}
+
 // Pagination renders links between the pages of a list.
 func Pagination(props PaginationProps) templ.Component {
 	errs := []error{checkClass(props.Attrs), checkReserved(props.Attrs, "aria-label")}

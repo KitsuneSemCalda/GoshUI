@@ -254,5 +254,8 @@ func RadioGroup(props RadioGroupProps) templ.Component {
 		checkOptions(props.Options, props.Value),
 		checkValidation(props.ValidateURL, props.Attrs),
 	)
+	if props.ValidateURL != "" {
+		err = errors.Join(err, checkReserved(props.Attrs, "hx-include"))
+	}
 	return validated("RadioGroup", err, radioGroup(props))
 }

@@ -23,7 +23,12 @@ templ toastRegion(id string) {
 
 templ toast(props ToastProps) {
 	<div hx-swap-oob={ "beforeend:#" + props.Region }>
-		<div { props.attributes()... }>
+		<div
+			{ props.attributes()... }
+			if props.Status == StatusDanger {
+				role="alert"
+			}
+		>
 			<div>
 				{ children... }
 			</div>

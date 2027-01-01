@@ -54,8 +54,8 @@ func TestLayout(t *testing.T) {
 	assertContains(t, Grid(GridProps{Columns: TwoColumns, Gap: GapSm}), `class="grid grid-cols-1 sm:grid-cols-2 gap-stack-sm"`)
 	assertContains(t, Separator(SlotProps{}), `<hr class="gosh-separator">`)
 	assertContains(t, Card(CardProps{As: AsArticle}), `<article class="gosh-card">`)
-	assertContains(t, CardHeader(SlotProps{}), `<header class="gosh-card-header">`)
-	assertContains(t, CardBody(SlotProps{}), `<div class="gosh-card-body">`)
+	assertContains(t, CardHeader(SlotProps{}), `<header>`)
+	assertContains(t, CardBody(SlotProps{}), `<div>`)
 	assertContains(t, CardFooter(SlotProps{}), `<footer class="gosh-card-footer">`)
 }
 
@@ -171,7 +171,7 @@ func TestWidgets(t *testing.T) {
 	assertContains(t, Tabs(props), `role="tablist" aria-label="Account"`,
 		`x-data="goshTabs"`, `id="t-tab-0" aria-controls="t-panel-0" aria-selected="false" tabindex="-1">One`,
 		`id="t-tab-1" aria-controls="t-panel-1" aria-selected="true" tabindex="0">Two`,
-		`id="t-panel-0" aria-labelledby="t-tab-0" tabindex="0" hidden>1`)
+		`id="t-panel-0" aria-labelledby="t-tab-0" tabindex="0">1`)
 
 	lazy := widgetTabs()
 	lazy.Items = []Tab{{Label: "Now", Source: "/now"}, {Label: "Later", Source: "/later"}}
@@ -181,7 +181,7 @@ func TestWidgets(t *testing.T) {
 		`aria-describedby="tip"`, `<span role="tooltip" id="tip">Hint</span>`)
 	assertContains(t, Menu(MenuProps{ID: "m", Label: "Actions", Items: []MenuItem{{Label: "Go", Href: "javascript:x"}, {Label: "Do"}}}),
 		`popovertarget="m"`, `aria-haspopup="menu"`, `role="menu" aria-labelledby="m-trigger"`,
-		`class="gosh-menuitem" role="menuitem" tabindex="-1">Do</button>`, `href="about:invalid`)
+		`class="gosh-menuitem" role="menuitem">Do</button>`, `href="about:invalid`)
 	assertContains(t, Combobox(ComboboxProps{ID: "c", Name: "country", Label: "Country", Options: options, Value: "br"}),
 		`name="country-query"`, `role="combobox"`, `value="Brazil"`, `aria-controls="c-list"`,
 		`<input data-default="br" id="c-value" name="country" type="hidden" value="br" x-ref="value">`, `id="c-list-1" data-value="pt" aria-selected="false" aria-disabled="true">Portugal`)

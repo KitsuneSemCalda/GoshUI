@@ -132,11 +132,8 @@ func Progress(props ProgressProps) templ.Component {
 	attrs["value"] = fmt.Sprint(props.Value)
 	attrs["max"] = fmt.Sprint(maximum)
 	if props.Source != "" {
-		errs = append(errs, checkReserved(props.Attrs, "hx-get", "hx-trigger", "hx-target", "hx-swap"))
-		attrs["hx-get"] = props.Source
-		attrs["hx-trigger"] = "every 2s"
-		attrs["hx-target"] = "this"
-		attrs["hx-swap"] = "outerHTML"
+		errs = append(errs, checkReserved(props.Attrs, replacingAttributes...))
+		addReplacement(attrs, props.Source, "every 2s")
 	}
 	return validated("Progress", errors.Join(errs...), progress(attrs))
 }
@@ -183,5 +180,9 @@ func (p ToastProps) closeLabel() string {
 // it to any response.
 func Toast(props ToastProps) templ.Component {
 	err := errors.Join(checkID(props.Region), checkKnown("status", props.Status, statusClasses))
+	// The browser counts in milliseconds, so less would never dismiss.
+	if props.Duration != 0 && props.Duration < time.Millisecond {
+		err = errors.Join(err, fmt.Errorf("Duration must be zero or at least 1ms, got %s", props.Duration))
+	}
 	return validated("Toast", err, toast(props))
 }

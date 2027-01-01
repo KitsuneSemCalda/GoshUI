@@ -13,7 +13,7 @@ templ accordion(props AccordionProps, attrs templ.Attributes) {
 					</div>
 				}
 				if item.Source != "" {
-					@lazyRegion(item.Source, item.Open)
+					@lazyRegion(item.Source, item.Open, props.LoadError)
 				}
 			</details>
 		}
@@ -33,7 +33,7 @@ templ numberField(props NumberFieldProps) {
 }
 
 templ stepButton(label, binding, sign, controls string, disabled bool) {
-	<button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-10 px-4 text-base" aria-label={ label } aria-controls={ controls } disabled?={ disabled } x-bind={ binding } hidden>{ sign }</button>
+	<button type="button" class={ buttonClass(Outline, ButtonMd, "text-base") } aria-label={ label } aria-controls={ controls } disabled?={ disabled } x-bind={ binding } hidden>{ sign }</button>
 }
 
 templ sliderField(props SliderFieldProps) {
@@ -84,7 +84,7 @@ templ confirmDialog(props ConfirmDialogProps) {
 		<h2 class="gosh-heading text-lg" id={ props.ID + "-title" }>{ props.Title }</h2>
 		<p class="pt-2" id={ props.ID + "-message" }>{ props.Message }</p>
 		<div class="flex flex-wrap justify-end gap-2 pt-4">
-			<button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-10 px-4 text-sm" command="close" commandfor={ props.ID } autofocus>{ orDefault(props.CancelLabel, "Cancel") }</button>
+			<button type="button" class={ buttonClass(Outline, ButtonMd, "") } command="close" commandfor={ props.ID } autofocus>{ orDefault(props.CancelLabel, "Cancel") }</button>
 			@button(props.confirm()) {
 				{ orDefault(props.ConfirmLabel, "Confirm") }
 			}
