@@ -36,7 +36,7 @@ func run(m *testing.M) int {
 	}
 	pw, err := playwright.Run()
 	if err != nil {
-		log.Printf("start Playwright (run \"mise run e2e:install\" first): %v", err)
+		log.Printf("start Playwright (run \"make e2e-install\" first): %v", err)
 		return 1
 	}
 	defer pw.Stop()

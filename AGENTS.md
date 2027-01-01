@@ -64,7 +64,7 @@ Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the componen
 | `secure/` | Protections of the server (`secure.Handler`) and HTMX configuration |
 | `theme/` | Design tokens and structural styles (`goshui.css`) and component behavior (`goshui.js`) |
 
-Tools are managed with mise (`mise.toml`); run `mise install` to set them up.
+Tools are managed with mise (`mise.toml`); run `mise install` to set them up. Tasks are in the `Makefile`; `make` lists them.
 
 ```sh
 mise exec -- templ generate      # after editing a .templ file
@@ -149,11 +149,11 @@ Accessibility is a requirement for a component to be complete:
 
 | Level | Command | Covers |
 | --- | --- | --- |
-| Unit | `mise run test` | Rendered HTML, class merging, contrast, ETag |
-| Integration | `mise run test:integration` | Presentation server and fake logic API over HTTP; CSS build |
-| End-to-end | `mise run test:e2e` | Chromium with HTMX: swaps, keyboard, focus, 320px, retheming |
+| Unit | `make test` | Rendered HTML, class merging, contrast, ETag |
+| Integration | `make test-integration` | Presentation server and fake logic API over HTTP; CSS build |
+| End-to-end | `make test-e2e` | Chromium with HTMX: swaps, keyboard, focus, 320px, retheming |
 
-`mise run test:all` runs the three and the tests of `examples/`. `GOSHUI_BROWSER` runs the end-to-end tests in `firefox` or `webkit`. Run `mise run e2e:install` once before the end-to-end tests.
+`make test-all` runs the three and the tests of `examples/`. `GOSHUI_BROWSER` runs the end-to-end tests in `firefox` or `webkit`. Run `make e2e-install` once before the end-to-end tests.
 
 - Test the rendered HTML of each component, including variants and accessibility attributes.
 - Add each new component to `test/testapp/components.templ` and cover its behavior in `test/e2e`.
@@ -175,7 +175,7 @@ A component is done only when it meets all of these:
 | Responsive behavior | Check at 320px wide |
 | Survives HTMX DOM replacement | No client-side setup; stable ids; state comes from props |
 | Usage example | `Example` function with `Output` in `ui/*example_test.go` |
-| Automated tests | `mise run test:all` |
+| Automated tests | `make test-all` |
 | No unnecessary dependencies | Review of `go.mod` |
 
 Report any criterion that was not checked.

@@ -55,10 +55,10 @@ jobs:
         run: go run github.com/mxschmitt/playwright-go/cmd/playwright install --with-deps chromium firefox webkit
 
       - name: Unit, integration and end-to-end tests
-        run: mise run test:all
+        run: make test-all
 
       - name: End-to-end tests in Firefox
-        run: GOSHUI_BROWSER=firefox mise run test:e2e
+        run: GOSHUI_BROWSER=firefox make test-e2e
 
       - name: End-to-end tests in WebKit
-        run: GOSHUI_BROWSER=webkit mise run test:e2e
+        run: GOSHUI_BROWSER=webkit make test-e2e

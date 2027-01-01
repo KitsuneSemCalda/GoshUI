@@ -33,5 +33,5 @@ go.work.sum
 # .idea/
 # .vscode/
 
-# Built by "mise run example:css"
+# Built by "make example-css"
 examples/static/app.css

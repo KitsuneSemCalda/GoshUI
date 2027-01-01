@@ -1,5 +1,5 @@
 // Command examples is a small Gosh application built with GoshUI. Run it with
-// "mise run example".
+// "make example".
 package main
 
 import (

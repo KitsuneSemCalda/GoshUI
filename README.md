@@ -47,7 +47,7 @@ Import the theme in your stylesheet, after Tailwind:
 
 ```sh
 mise install
-mise run example   # http://127.0.0.1:8080
+make example   # http://127.0.0.1:8080
 ```
 
 | Screen | Shows |
