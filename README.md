@@ -63,7 +63,7 @@ make example   # http://127.0.0.1:8080
 | --- | --- |
 | Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter` |
 | Typography | `Heading`, `Text`, `Link`, `ButtonLink` |
-| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup` |
+| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm` |
 | Feedback | `Alert`, `Badge`, `Spinner`, `Progress`, `ToastRegion`, `Toast` |
 | App shell | `SkipNav`, `IconButton`, `CloseButton`, `ButtonGroup` |
 | Overlays | `Dialog`, `DialogTrigger`, `DialogClose`, `Popover`, `PopoverTrigger`, `Disclosure`, `DisclosureSummary` |
@@ -147,6 +147,9 @@ The zero value of each option keeps the component plain.
 | `FileField` | `MaxSize` | Rejects large files before sending | Alpine |
 | `Alert` | `Dismissible` | Can be closed | Alpine |
 | `Toast` | `Duration` | Closes by itself | Alpine |
+| `SegmentedControl`, `Rating` | `ValidateURL` | Posts a changed choice | HTMX |
+| `PinInput` | `AutoSubmit` | Sends the form once complete | Alpine |
+| `Editable` | `EditURL` | Edits a value in place | HTMX, Alpine |
 | `Tag` | `Dismissible` | Can be removed from the page | Alpine |
 | `Tag` | `Remove` | Removes it on the server | HTMX, Alpine |
 | `CodeBlock` | `Copy` | Copies the code | Alpine |

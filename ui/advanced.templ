@@ -1,0 +1,76 @@
+package ui
+
+templ segmentedControl(props RadioGroupProps) {
+	<fieldset { props.fieldsetAttributes()... }>
+		<legend class="gosh-label">{ props.Label }</legend>
+		<div class="gosh-segments">
+			for i, option := range props.Options {
+				<label class="gosh-segment">
+					<input { props.segmentAttributes(i, option)... }/>
+					<span>{ option.Label }</span>
+				</label>
+			}
+		</div>
+		@fieldMessages(props.field())
+	</fieldset>
+}
+
+templ rating(props RatingProps) {
+	<fieldset { props.group().fieldsetAttributes()... }>
+		<legend class="gosh-label">{ props.Label }</legend>
+		<div class="gosh-rating">
+			for value := 1; value <= stars(props.Max); value++ {
+				<label class="gosh-star">
+					<input { props.starAttributes(value)... }/>
+					<span class="gosh-star-glyph" aria-hidden="true"></span>
+					<span class="sr-only">{ starLabel(props.ValueLabel, value, stars(props.Max)) }</span>
+				</label>
+			}
+		</div>
+		@fieldMessages(props.group().field())
+	</fieldset>
+}
+
+templ ratingDisplay(value, max int, attrs templ.Attributes) {
+	<span { attrs... }>
+		for star := 1; star <= max; star++ {
+			<span class="gosh-star-glyph" data-filled?={ star <= value } aria-hidden="true"></span>
+		}
+	</span>
+}
+
+templ pinInput(props PinInputProps) {
+	<div { props.field().wrapper(props.Class)... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		if props.AutoSubmit {
+			<input x-data="goshPin" { props.inputAttributes()... }/>
+		} else {
+			<input { props.inputAttributes()... }/>
+		}
+		@fieldMessages(props.field())
+	</div>
+}
+
+templ editable(props EditableProps, attrs templ.Attributes) {
+	<div { attrs... }>
+		<span class="text-sm text-muted">{ props.Label }</span>
+		<div class="flex flex-wrap items-center gap-2">
+			if props.Value != "" {
+				<span>{ props.Value }</span>
+			} else {
+				<span class="text-muted">{ orDefault(props.Empty, "Not set") }</span>
+			}
+			<button { props.buttonAttributes()... }>{ orDefault(props.EditLabel, "Edit") }</button>
+		</div>
+	</div>
+}
+
+templ editableForm(props EditableFormProps, input InputFieldProps) {
+	<form { props.formAttributes()... }>
+		@inputField(input)
+		<div class="flex flex-wrap gap-2">
+			<button type="submit" class={ buttonClass(Solid, ButtonSm, "") }>{ orDefault(props.SaveLabel, "Save") }</button>
+			<button type="button" class={ buttonClass(Outline, ButtonSm, "") } hx-get={ props.CancelURL } hx-target={ "#" + props.ID } hx-swap="outerHTML" x-ref="cancel">{ orDefault(props.CancelLabel, "Cancel") }</button>
+		</div>
+	</form>
+}

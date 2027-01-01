@@ -384,3 +384,44 @@ func ExampleCodeBlock() {
 	// Output:
 	// <div class="flex flex-col gap-stack-xs"><pre aria-label="Install" class="gosh-code-block" role="region" tabindex="0"><code>go get example.com/pkg</code></pre></div>
 }
+
+func ExampleSegmentedControl() {
+	render(ui.SegmentedControl(ui.RadioGroupProps{
+		ID: "view", Name: "view", Label: "View", Value: "list",
+		Options: []ui.Option{{Value: "list", Label: "List"}, {Value: "board", Label: "Board"}},
+	}))
+	// Output:
+	// <fieldset class="flex flex-col gap-stack-xs" id="view-field"><legend class="gosh-label">View</legend><div class="gosh-segments"><label class="gosh-segment"><input checked class="gosh-overlaid" id="view-0" name="view" type="radio" value="list"> <span>List</span></label><label class="gosh-segment"><input class="gosh-overlaid" id="view-1" name="view" type="radio" value="board"> <span>Board</span></label></div></fieldset>
+}
+
+func ExampleRating() {
+	render(ui.Rating(ui.RatingProps{ID: "score", Name: "score", Label: "Score", Max: 2}))
+	// Output:
+	// <fieldset class="flex flex-col gap-stack-xs" id="score-field"><legend class="gosh-label">Score</legend><div class="gosh-rating"><label class="gosh-star"><input class="gosh-overlaid" id="score-0" name="score" type="radio" value="1"> <span class="gosh-star-glyph" aria-hidden="true"></span> <span class="sr-only">1 of 2</span></label><label class="gosh-star"><input class="gosh-overlaid" id="score-1" name="score" type="radio" value="2"> <span class="gosh-star-glyph" aria-hidden="true"></span> <span class="sr-only">2 of 2</span></label></div></fieldset>
+}
+
+func ExampleRatingDisplay() {
+	render(ui.RatingDisplay(ui.RatingDisplayProps{Label: "Score", Value: 1, Max: 2}))
+	// Output:
+	// <span aria-label="Score: 1 of 2" class="gosh-rating" role="img"><span class="gosh-star-glyph" data-filled aria-hidden="true"></span><span class="gosh-star-glyph" aria-hidden="true"></span></span>
+}
+
+func ExamplePinInput() {
+	render(ui.PinInput(ui.PinInputProps{ID: "code", Name: "code", Label: "Code"}))
+	// Output:
+	// <div class="flex flex-col gap-stack-xs" id="code-field"><label class="gosh-label" for="code">Code</label> <input autocapitalize="off" autocomplete="one-time-code" class="gosh-input gosh-pin" id="code" inputmode="numeric" maxlength="6" minlength="6" name="code" pattern="[0-9]{6}" spellcheck="false" type="text"></div>
+}
+
+func ExampleEditable() {
+	render(ui.Editable(ui.EditableProps{ID: "name", Label: "Name", Value: "Ana", EditURL: "/name/edit"}))
+	// Output:
+	// <div class="gosh-editable" id="name"><span class="text-sm text-muted">Name</span><div class="flex flex-wrap items-center gap-2"><span>Ana</span> <button aria-label="Edit Name" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-8 px-3 text-sm" hx-get="/name/edit" hx-push-url="false" hx-swap="outerHTML" hx-target="#name" id="name-edit" type="button">Edit</button></div></div>
+}
+
+func ExampleEditableForm() {
+	render(ui.EditableForm(ui.EditableFormProps{
+		ID: "name", Name: "name", Label: "Name", Value: "Ana", SaveURL: "/name", CancelURL: "/name",
+	}))
+	// Output:
+	// <form class="gosh-editable" hx-post="/name" hx-push-url="false" hx-swap="outerHTML" hx-target="this" id="name" method="post" x-bind="form" x-data="goshEditable"><div class="flex flex-col gap-stack-xs" id="name-input-field"><label class="gosh-label" for="name-input">Name</label> <input autofocus class="gosh-input" id="name-input" name="name" type="text" value="Ana"></div><div class="flex flex-wrap gap-2"><button type="submit" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-8 px-3 text-sm">Save</button> <button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-8 px-3 text-sm" hx-get="/name" hx-target="#name" hx-swap="outerHTML" x-ref="cancel">Cancel</button></div></form>
+}

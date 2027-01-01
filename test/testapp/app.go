@@ -103,6 +103,26 @@ func New(apiURL string, css []byte) http.Handler {
 	})
 	// An empty answer removes the tag.
 	mux.HandleFunc("DELETE /tag", func(http.ResponseWriter, *http.Request) {})
+	mux.HandleFunc("GET /choices", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, sent(r.FormValue("view")+"+"+r.FormValue("score")))
+	})
+	mux.HandleFunc("POST /pin", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, sent(r.PostFormValue("otp")))
+	})
+	// The application keeps no state: a cancel answers with the first value.
+	mux.HandleFunc("GET /town", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, town("Recife"))
+	})
+	mux.HandleFunc("GET /town/edit", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, townForm("Recife", ""))
+	})
+	mux.HandleFunc("POST /town", func(w http.ResponseWriter, r *http.Request) {
+		if value := r.PostFormValue("town"); len(value) >= 3 {
+			render(w, r, town(value))
+		} else {
+			render(w, r, townForm(value, "Too short."))
+		}
+	})
 	mux.HandleFunc("GET /fragment", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, fragment())
 	})

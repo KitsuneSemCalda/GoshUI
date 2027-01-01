@@ -152,6 +152,33 @@ templ widgets() {
 	@extras()
 	@shell()
 	@display()
+	@advanced()
+}
+
+// advanced are the form controls beyond the native ones.
+templ advanced() {
+	<form hx-get="/choices" hx-target="#chosen">
+		@ui.SegmentedControl(ui.RadioGroupProps{ID: "view", Name: "view", Label: "View", Value: "list", Options: []ui.Option{{Value: "list", Label: "List"}, {Value: "board", Label: "Board"}, {Value: "calendar", Label: "Calendar"}}})
+		@ui.Rating(ui.RatingProps{ID: "score", Name: "score", Label: "Score"})
+		@ui.Button(ui.ButtonProps{Type: ui.TypeSubmit}) {
+			Submit choices
+		}
+	</form>
+	<div id="chosen"></div>
+	@ui.RatingDisplay(ui.RatingDisplayProps{Label: "Average", Value: 4})
+	<form hx-post="/pin" hx-target="#verified">
+		@ui.PinInput(ui.PinInputProps{ID: "otp", Name: "otp", Label: "One-time code", AutoSubmit: true})
+	</form>
+	<div id="verified"></div>
+	@ui.Editable(ui.EditableProps{ID: "city-name", Label: "Home town", Value: "Recife", EditURL: "/town/edit"})
+}
+
+templ townForm(value, message string) {
+	@ui.EditableForm(ui.EditableFormProps{ID: "city-name", Name: "town", Label: "Home town", Value: value, Error: message, SaveURL: "/town", CancelURL: "/town"})
+}
+
+templ town(value string) {
+	@ui.Editable(ui.EditableProps{ID: "city-name", Label: "Home town", Value: value, EditURL: "/town/edit", Focus: true})
 }
 
 // display are the components that show data.
@@ -175,11 +202,11 @@ templ display() {
 		}
 	</div>
 	<p>
-		Press
+		{ "Press " }
 		@ui.Kbd(ui.SlotProps{}) {
 			Esc
 		}
-		or run
+		{ " or run " }
 		@ui.Code(ui.CodeProps{}) {
 			make test
 		}

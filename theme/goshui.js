@@ -588,7 +588,29 @@
     },
   });
 
+  // PinInput with AutoSubmit: sends the form once the code is complete.
+  const pin = () => ({
+    input: {
+      "@input"(event) {
+        const input = event.target;
+        if (input.value.length === input.maxLength && input.validity.valid) input.form?.requestSubmit();
+      },
+    },
+  });
+
+  // EditableForm: Escape cancels, as the Cancel button does.
+  const editable = () => ({
+    form: {
+      // Prevented, so that a surrounding dialog stays open.
+      "@keydown.escape.prevent"() {
+        this.$refs.cancel.click();
+      },
+    },
+  });
+
   document.addEventListener("alpine:init", () => {
+    window.Alpine.data("goshPin", pin);
+    window.Alpine.data("goshEditable", editable);
     window.Alpine.data("goshStepper", stepper);
     window.Alpine.data("goshSlider", slider);
     window.Alpine.data("goshTags", tags);

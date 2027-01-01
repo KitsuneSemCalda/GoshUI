@@ -379,6 +379,107 @@
     overflow-x: auto;
   }
 
+  /* A radio button that covers its segment or star, which is what shows. */
+  .gosh-overlaid {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .gosh-segments {
+    display: flex;
+    flex-wrap: wrap;
+    align-self: flex-start;
+    gap: var(--gosh-space-1);
+    padding: var(--gosh-space-1);
+    border: 1px solid var(--gosh-color-border);
+    border-radius: var(--gosh-radius-md);
+  }
+
+  .gosh-segment {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding-inline: var(--gosh-space-3);
+    border: 2px solid transparent;
+    border-radius: var(--gosh-radius-sm);
+    font-size: var(--gosh-text-sm);
+
+    &:has(input:checked) {
+      border-color: var(--gosh-color-primary);
+      background-color: var(--gosh-color-primary);
+      color: var(--gosh-color-on-primary);
+      font-weight: var(--gosh-font-weight-bold);
+    }
+
+    /* Forced colors drop backgrounds, so the border has to tell. */
+    @media (forced-colors: active) {
+      &:has(input:checked) {
+        border-color: Highlight;
+      }
+    }
+  }
+
+  .gosh-rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-self: flex-start;
+    font-size: var(--gosh-text-2xl);
+  }
+
+  /* Filled and empty differ by shape, not only by color. */
+  .gosh-star-glyph::before {
+    content: "\2606";
+  }
+
+  .gosh-star-glyph[data-filled]::before,
+  .gosh-star:has(input:checked) > .gosh-star-glyph::before,
+  .gosh-star:has(~ .gosh-star input:checked) > .gosh-star-glyph::before {
+    content: "\2605";
+  }
+
+  .gosh-star {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    min-height: 2rem;
+    border-radius: var(--gosh-radius-sm);
+  }
+
+  fieldset:disabled :is(.gosh-segments, .gosh-rating) {
+    opacity: 0.5;
+  }
+
+  .gosh-segment:has(input:focus-visible),
+  .gosh-star:has(input:focus-visible) {
+    outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
+    outline-offset: var(--gosh-focus-offset);
+  }
+
+  .gosh-pin {
+    max-width: 20rem;
+    font-family: var(--gosh-font-mono);
+    font-size: var(--gosh-text-xl);
+    letter-spacing: 0.4em;
+  }
+
+  .gosh-editable {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gosh-space-2);
+    overflow-wrap: anywhere;
+  }
+
   /* Out of sight until it has the focus. */
   .gosh-skip-nav {
     position: fixed;
