@@ -2096,6 +2096,18 @@ func visits(values []string) ui.MultiComboboxProps {
 	return props
 }
 
+func loadProps(updated bool) ui.HeatmapProps {
+	props := ui.HeatmapProps{ID: "load", Label: "Server load", Source: "/load",
+		Columns: []string{"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"},
+		Rows:    []string{"Morning", "Night"},
+		Values:  [][]float64{{10, 20, 30, 40, 50, 60, 70}, {1, 2, 3, 4, 5, 6, 7}}}
+	if updated {
+		props.Source = ""
+		props.Values[0][0] = 99
+	}
+	return props
+}
+
 func trafficProps(updated bool) ui.LineChartProps {
 	props := ui.LineChartProps{ID: "traffic", Label: "Traffic", Toggle: true, Source: "/traffic",
 		Categories: []string{"Monday", "Tuesday", "Wednesday"},
@@ -2138,6 +2150,18 @@ func wider(sort string) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		templ_7745c5c3_Err = traffic(false).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = ui.ScatterChart(ui.ScatterChartProps{ID: "sizes", Label: "Sizes", XLabel: "Height", YLabel: "Weight", Toggle: true, Series: []ui.ScatterSeries{{Name: "Cats", Points: []ui.XY{{X: 24, Y: 4}, {X: 28, Y: 6}}}, {Name: "Dogs", Points: []ui.XY{{X: 40, Y: 12}, {X: 60, Y: 30}}}}}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = ui.RadarChart(ui.RadarChartProps{ID: "review", Label: "Review", Toggle: true, Categories: []string{"Performance", "Accessibility", "Security", "Documentation", "Tests"}, Series: []ui.ChartSeries{{Name: "Before", Values: []float64{3, 4, 5, 2, 6}}, {Name: "After", Values: []float64{8, 9, 9, 7, 8}}}}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = ui.Heatmap(loadProps(false)).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -2525,7 +2549,7 @@ func sortable(sort string) templ.Component {
 				var templ_7745c5c3_Var95 string
 				templ_7745c5c3_Var95, templ_7745c5c3_Err = templ.JoinStringErrs(name)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `test/testapp/components.templ`, Line: 520, Col: 16}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `test/testapp/components.templ`, Line: 535, Col: 16}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var95))
 				if templ_7745c5c3_Err != nil {
@@ -3050,7 +3074,7 @@ func sent(values string) templ.Component {
 		var templ_7745c5c3_Var113 string
 		templ_7745c5c3_Var113, templ_7745c5c3_Err = templ.JoinStringErrs(values)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `test/testapp/components.templ`, Line: 614, Col: 18}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `test/testapp/components.templ`, Line: 629, Col: 18}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var113))
 		if templ_7745c5c3_Err != nil {

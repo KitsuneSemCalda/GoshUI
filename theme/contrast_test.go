@@ -87,6 +87,19 @@ func TestContrast(t *testing.T) {
 			colors[name+"-subtle"] = mix(t, colors[name], colors["background"], 0.12)
 		}
 
+		// The shades of a Heatmap, under the color of the text on each.
+		for shade, share := range []float64{0.15, 0.3, 0.75} {
+			back := mix(t, colors["primary"], colors["background"], share)
+			front := "foreground"
+			if shade == 2 {
+				front = "on-primary"
+			}
+			a, b := luminance(t, colors[front]), luminance(t, back)
+			if ratio := (max(a, b) + 0.05) / (min(a, b) + 0.05); ratio < 4.5 {
+				t.Errorf("theme %d: %s on a shade of %.0f%%: contrast %.2f", i, front, share*100, ratio)
+			}
+		}
+
 		for _, pair := range pairs {
 			if colors[pair.front] == "" || colors[pair.back] == "" {
 				t.Fatalf("theme %d: missing color in %v", i, pair)

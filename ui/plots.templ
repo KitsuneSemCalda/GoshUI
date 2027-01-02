@@ -54,31 +54,69 @@ templ partLegend(s slice) {
 }
 
 templ seriesKey(line plotLine) {
-	<svg class={ "gosh-series-key " + line.class } viewBox="0 0 24 4" aria-hidden="true" focusable="false"><line x1="0" y1="2" x2="24" y2="2"></line></svg>
+	if line.marker != "" {
+		<svg class={ "gosh-marker-key " + line.class } viewBox="-2 -2 4 4" aria-hidden="true" focusable="false"><path class="gosh-marker" d={ line.marker }></path></svg>
+	} else {
+		<svg class={ "gosh-series-key " + line.class } viewBox="0 0 24 4" aria-hidden="true" focusable="false"><line x1="0" y1="2" x2="24" y2="2"></line></svg>
+	}
 	<span>{ line.name }</span>
+}
+
+// plotLegend names the series, as buttons that hide them with Toggle.
+templ plotLegend(view plot) {
+	<ul class="gosh-plot-legend">
+		for _, line := range view.lines {
+			<li>
+				if view.toggle {
+					<span class="gosh-plot-name" x-bind="name">
+						@seriesKey(line)
+					</span>
+					<button type="button" class="gosh-plot-toggle" id={ view.id + "-key-" + line.number } data-gosh-series={ line.number } data-gosh-name={ line.name } aria-pressed="true" x-bind="key" hidden>
+						@seriesKey(line)
+					</button>
+				} else {
+					<span class="gosh-plot-name">
+						@seriesKey(line)
+					</span>
+				}
+			</li>
+		}
+	</ul>
+}
+
+// plotData is the table of every value, closed at first.
+templ plotData(view plot, head []string) {
+	<details class="gosh-plot-data">
+		<summary id={ view.id + "-data" }>{ view.dataLabel }</summary>
+		<div class="gosh-plot-table" role="group" aria-label={ view.label } tabindex="0">
+			<table>
+				<caption class="sr-only">{ view.label }</caption>
+				<thead>
+					<tr>
+						for _, column := range head {
+							<th scope="col">{ column }</th>
+						}
+					</tr>
+				</thead>
+				<tbody>
+					for _, row := range view.rows {
+						<tr>
+							<th scope="row">{ row.category }</th>
+							for _, value := range row.values {
+								<td>{ value }</td>
+							}
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</details>
 }
 
 templ seriesPlot(attrs templ.Attributes, view plot) {
 	<figure { attrs... }>
 		<figcaption class="gosh-label">{ view.label }</figcaption>
-		<ul class="gosh-plot-legend">
-			for _, line := range view.lines {
-				<li>
-					if view.toggle {
-						<span class="gosh-plot-name" x-bind="name">
-							@seriesKey(line)
-						</span>
-						<button type="button" class="gosh-plot-toggle" id={ view.id + "-key-" + line.number } data-gosh-series={ line.number } data-gosh-name={ line.name } aria-pressed="true" x-bind="key" hidden>
-							@seriesKey(line)
-						</button>
-					} else {
-						<span class="gosh-plot-name">
-							@seriesKey(line)
-						</span>
-					}
-				</li>
-			}
-		</ul>
+		@plotLegend(view)
 		<div class="gosh-plot-area" aria-hidden="true">
 			<div class="gosh-plot-axis">
 				<span>{ view.top }</span>
@@ -101,31 +139,6 @@ templ seriesPlot(attrs templ.Attributes, view plot) {
 				<span>{ view.last }</span>
 			</div>
 		</div>
-		<details class="gosh-plot-data">
-			<summary id={ view.id + "-data" }>{ view.dataLabel }</summary>
-			<div class="gosh-plot-table" role="group" aria-label={ view.label } tabindex="0">
-				<table>
-					<caption class="sr-only">{ view.label }</caption>
-					<thead>
-						<tr>
-							<th scope="col">{ view.categoryLabel }</th>
-							for _, line := range view.lines {
-								<th scope="col">{ line.name }</th>
-							}
-						</tr>
-					</thead>
-					<tbody>
-						for _, row := range view.rows {
-							<tr>
-								<th scope="row">{ row.category }</th>
-								for _, value := range row.values {
-									<td>{ value }</td>
-								}
-							</tr>
-						}
-					</tbody>
-				</table>
-			</div>
-		</details>
+		@plotData(view, view.head())
 	</figure>
 }

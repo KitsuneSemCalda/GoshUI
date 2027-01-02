@@ -255,6 +255,36 @@ Up to six series over categories, in SVG drawn on the server. The lines differ b
 @ui.AreaChart(ui.LineChartProps{ID: "signups", Label: "Signups", Categories: []string{"Jan", "Feb"}, Series: []ui.ChartSeries{{Name: "Free", Values: []float64{12, 19}}}})
 ```
 
+## ScatterChart
+
+<img src="images/scatter-chart.png" alt="ScatterChart" width="480">
+
+Points by two measures, up to six groups, each with its own shape as well as color. `XLabel` and `YLabel` name the axes, which go from the lowest value to the highest. `Toggle` and `Source` work as in `LineChart`.
+
+```templ
+@ui.ScatterChart(ui.ScatterChartProps{ID: "sizes", Label: "Sizes", XLabel: "Height", YLabel: "Weight", Series: []ui.ScatterSeries{{Name: "Cats", Points: []ui.XY{{X: 25, Y: 5}}}}})
+```
+
+## RadarChart
+
+<img src="images/radar-chart.png" alt="RadarChart" width="480">
+
+Series compared over three to twelve categories. Names longer than twelve characters are shortened in the drawing, not in the table. `Max` sets the value at the edge; `Toggle` and `Source` work as in `LineChart`.
+
+```templ
+@ui.RadarChart(ui.RadarChartProps{ID: "skills", Label: "Skills", Max: 10, Categories: []string{"Go", "HTML", "CSS"}, Series: []ui.ChartSeries{{Name: "Ana", Values: []float64{9, 7, 5}}}})
+```
+
+## Heatmap
+
+<img src="images/heatmap.png" alt="Heatmap" width="480">
+
+A native table whose cells are shaded from the lowest value to the highest, and show it. Wide tables scroll. With `Source`, which needs an `ID`, HTMX replaces its body every five seconds and the scroll position stays.
+
+```templ
+@ui.Heatmap(ui.HeatmapProps{Label: "Visits", Columns: []string{"Mon", "Tue"}, Rows: []string{"09h"}, Values: [][]float64{{12, 18}}})
+```
+
 ## BarList
 
 <img src="images/bar-list.png" alt="BarList" width="480">

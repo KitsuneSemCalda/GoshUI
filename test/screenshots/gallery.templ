@@ -761,6 +761,18 @@ templ shotPasswordStrength() {
 	@ui.InputField(ui.InputFieldProps{ID: "new-password", Name: "new-password", Label: "New password", Type: ui.InputPassword, Strength: true, Reveal: true})
 }
 
+templ shotScatterChart() {
+	@ui.ScatterChart(ui.ScatterChartProps{ID: "sizes", Label: "Sizes", XLabel: "Height (cm)", YLabel: "Weight (kg)", Series: []ui.ScatterSeries{{Name: "Cats", Points: []ui.XY{{X: 23, Y: 4}, {X: 25, Y: 5}, {X: 28, Y: 6}, {X: 30, Y: 5}}}, {Name: "Dogs", Points: []ui.XY{{X: 38, Y: 12}, {X: 45, Y: 18}, {X: 55, Y: 26}, {X: 62, Y: 32}}}}})
+}
+
+templ shotRadarChart() {
+	@ui.RadarChart(ui.RadarChartProps{ID: "skills", Label: "Skills", Categories: []string{"Speed", "Access", "Security", "Docs", "Tests"}, Series: []ui.ChartSeries{{Name: "Before", Values: []float64{3, 4, 5, 2, 6}}, {Name: "After", Values: []float64{8, 9, 9, 7, 8}}}})
+}
+
+templ shotHeatmap() {
+	@ui.Heatmap(ui.HeatmapProps{Label: "Visits by hour", Columns: []string{"Mon", "Tue", "Wed", "Thu", "Fri"}, Rows: []string{"09h", "12h", "18h"}, Values: [][]float64{{12, 18, 22, 30, 16}, {40, 52, 61, 48, 33}, {28, 35, 44, 70, 64}}})
+}
+
 templ shotLineChart() {
 	@ui.LineChart(ui.LineChartProps{ID: "traffic", Label: "Traffic", Toggle: true, Categories: []string{"Jan", "Feb", "Mar", "Apr"}, Series: []ui.ChartSeries{{Name: "Visits", Values: []float64{20, 45, 35, 60}}, {Name: "Orders", Values: []float64{5, 12, 18, 22}}}})
 }

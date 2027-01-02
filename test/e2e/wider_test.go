@@ -147,3 +147,35 @@ func TestSeriesCharts(t *testing.T) {
 		}
 	})
 }
+
+func TestGraphs(t *testing.T) {
+	swapped(t, func(t *testing.T, page playwright.Page) {
+		check(t, page.SetViewportSize(320, 640))
+		for chart, series := range map[string]string{"#sizes": "Dogs", "#review": "After"} {
+			figure := page.Locator(chart)
+			group := figure.Locator(`g[data-gosh-name="` + series + `"]`)
+			key := figure.GetByRole("button", playwright.LocatorGetByRoleOptions{Name: series})
+			check(t, expect.Locator(group).ToBeVisible())
+			check(t, key.Press("Enter"))
+			check(t, expect.Locator(group).ToBeHidden())
+			check(t, figure.Locator("summary").Press("Enter"))
+			check(t, expect.Locator(figure.GetByRole("table")).ToBeVisible())
+		}
+
+		load := page.Locator("#load")
+		scroll := page.Locator("#load-scroll")
+		check(t, scroll.Focus())
+		_, err := scroll.Evaluate("element => element.scrollLeft = 120", nil)
+		check(t, err)
+		// The body is replaced; the scroll position and the focus stay.
+		check(t, expect.Locator(load.GetByRole("cell", playwright.LocatorGetByRoleOptions{Name: "99"})).ToBeAttached(playwright.LocatorAssertionsToBeAttachedOptions{Timeout: playwright.Float(10000)}))
+		check(t, expect.Locator(load.Locator("tbody")).Not().ToHaveAttribute("hx-get", "/load"))
+		check(t, expect.Locator(scroll).ToBeFocused())
+		left, err := scroll.Evaluate("element => element.scrollLeft", nil)
+		check(t, err)
+		if left != 120 {
+			t.Errorf("scrolled to %v", left)
+		}
+		narrow(t, page)
+	})
+}

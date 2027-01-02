@@ -38,7 +38,12 @@ func checkPoints(points []ChartPoint) error {
 
 // coordinate writes a number of an SVG drawing.
 func coordinate(value float64) string {
-	return strconv.FormatFloat(math.Round(value*100)/100, 'f', -1, 64)
+	rounded := math.Round(value*100) / 100
+	// What rounds to zero has no sign.
+	if rounded == 0 {
+		rounded = 0
+	}
+	return strconv.FormatFloat(rounded, 'f', -1, 64)
 }
 
 // SparklineProps configures a Sparkline. Label and two Values are required.

@@ -2325,24 +2325,131 @@
   }
 
   /* The dashes tell the lines apart without color. */
-  .gosh-series-2 :is(polyline, line) {
+  .gosh-series-2 :is(polyline, line, polygon:not(.gosh-plot-area polygon)) {
     stroke-dasharray: 8 4;
   }
 
-  .gosh-series-3 :is(polyline, line) {
+  .gosh-series-3 :is(polyline, line, polygon:not(.gosh-plot-area polygon)) {
     stroke-dasharray: 2 3;
   }
 
-  .gosh-series-4 :is(polyline, line) {
+  .gosh-series-4 :is(polyline, line, polygon:not(.gosh-plot-area polygon)) {
     stroke-dasharray: 10 3 2 3;
   }
 
-  .gosh-series-5 :is(polyline, line) {
+  .gosh-series-5 :is(polyline, line, polygon:not(.gosh-plot-area polygon)) {
     stroke-dasharray: 14 4;
   }
 
-  .gosh-series-6 :is(polyline, line) {
+  .gosh-series-6 :is(polyline, line, polygon:not(.gosh-plot-area polygon)) {
     stroke-dasharray: 6 3 2 3 2 3;
+  }
+
+  .gosh-marker,
+  .gosh-marker-key {
+    fill: currentcolor;
+    stroke: currentcolor;
+    stroke-width: 0.6;
+  }
+
+  .gosh-marker-key {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  /* Points keep their shape, so the drawing keeps its proportions. */
+  .gosh-scatter {
+    max-width: 40rem;
+
+    & > svg {
+      height: auto;
+      aspect-ratio: 100 / 60;
+    }
+
+    & > svg .gosh-marker {
+      fill: currentcolor;
+    }
+  }
+
+  .gosh-radar {
+    display: block;
+    width: 100%;
+    max-width: 28rem;
+    overflow: visible;
+    fill: none;
+    stroke: currentcolor;
+
+    & text {
+      fill: var(--gosh-color-muted);
+      stroke: none;
+      font-size: 6px;
+    }
+
+    & g polygon {
+      fill: currentcolor;
+      fill-opacity: 0.1;
+      stroke-width: 2;
+      vector-effect: non-scaling-stroke;
+    }
+
+    & .gosh-radar-grid {
+      stroke: var(--gosh-color-border);
+      stroke-opacity: 0.4;
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  .gosh-heatmap {
+    max-width: 100%;
+
+    & table {
+      border-collapse: separate;
+      border-spacing: 2px;
+      font-size: var(--gosh-text-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    & caption {
+      text-align: start;
+      margin-bottom: var(--gosh-space-2);
+    }
+
+    & th {
+      padding: var(--gosh-space-1) var(--gosh-space-2);
+      font-weight: var(--gosh-font-weight-normal);
+      text-align: start;
+      white-space: nowrap;
+    }
+
+    & td {
+      min-width: 2.5rem;
+      padding: var(--gosh-space-2);
+      border-radius: var(--gosh-radius-sm);
+      text-align: center;
+    }
+  }
+
+  .gosh-heat-0 {
+    background-color: var(--gosh-color-surface);
+  }
+
+  .gosh-heat-1 {
+    background-color: color-mix(in srgb, var(--gosh-color-primary) 15%, var(--gosh-color-background));
+  }
+
+  .gosh-heat-2 {
+    background-color: color-mix(in srgb, var(--gosh-color-primary) 30%, var(--gosh-color-background));
+  }
+
+  .gosh-heat-3 {
+    background-color: color-mix(in srgb, var(--gosh-color-primary) 75%, var(--gosh-color-background));
+    color: var(--gosh-color-on-primary);
+  }
+
+  .gosh-heat-4 {
+    background-color: var(--gosh-color-primary);
+    color: var(--gosh-color-on-primary);
   }
 
   .gosh-plot-data {

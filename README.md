@@ -69,7 +69,7 @@ make example   # http://127.0.0.1:8080
 | App shell | `SkipNav`, `IconButton`, `CloseButton`, `ButtonGroup`, `Navbar`, `Sidebar`, `ColorModeButton`, `DownloadButton` |
 | Overlays | `Dialog`, `DialogTrigger`, `DialogClose`, `Popover`, `PopoverTrigger`, `Disclosure`, `DisclosureSummary`, `Tour`, `FloatingPanel` |
 | Navigation | `Breadcrumb`, `TabNav`, `Pagination` |
-| Data | `Table`, `Avatar`, `List`, `DataList`, `Timeline`, `Tag`, `Code`, `Kbd`, `CodeBlock`, `AvatarGroup`, `Time`, `QRCode`, `Sparkline`, `BarChart`, `DonutChart`, `LineChart`, `AreaChart`, `BarList`, `BarSegment`, `SortHeader`, `SelectCell`, `SelectAllHeader` |
+| Data | `Table`, `Avatar`, `List`, `DataList`, `Timeline`, `Tag`, `Code`, `Kbd`, `CodeBlock`, `AvatarGroup`, `Time`, `QRCode`, `Sparkline`, `BarChart`, `DonutChart`, `LineChart`, `AreaChart`, `ScatterChart`, `RadarChart`, `Heatmap`, `BarList`, `BarSegment`, `SortHeader`, `SelectCell`, `SelectAllHeader` |
 | Widgets | `Tabs`, `Menu`, `Combobox`, `ComboboxOptions`, `Tooltip`, `FileField` |
 | More | `Accordion`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `ConfirmDialog`, `Skeleton`, `Steps`, `Stat`, `EmptyState`, `Marquee`, `Timer` |
 
@@ -186,9 +186,9 @@ The zero value of each option keeps the component plain.
 | `Accordion` | `AccordionItem.Source` | Loads a section when first opened | HTMX, Alpine |
 | `Skeleton` | `Source` | Loads content when it comes into view | HTMX |
 | `Stat` | `Source` | Refreshes every five seconds | HTMX |
-| `LineChart`, `AreaChart` | `Toggle` | Hides and shows lines | Alpine |
-| `LineChart`, `AreaChart` | `Source` | Refreshes every five seconds | HTMX, Alpine |
-| `BarList`, `BarSegment` | `Source` | Refreshes every five seconds | HTMX |
+| `LineChart`, `AreaChart`, `ScatterChart`, `RadarChart` | `Toggle` | Hides and shows series | Alpine |
+| `LineChart`, `AreaChart`, `ScatterChart`, `RadarChart` | `Source` | Refreshes every five seconds | HTMX, Alpine |
+| `BarList`, `BarSegment`, `Heatmap` | `Source` | Refreshes every five seconds | HTMX |
 | `NumberField`, `SliderField`, `TagsField` | `ValidateURL` | Posts a changed value | HTMX |
 
 When a `Source` fails, `Dialog`, `Popover`, `Disclosure`, `Accordion` and `Tabs` announce it with the text of `LoadError`. A `Combobox` announces `EmptyLabel` when nothing matches, and keeps a form from sending text that chose no option, with `ChoiceError`.

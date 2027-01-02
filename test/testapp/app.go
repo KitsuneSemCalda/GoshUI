@@ -160,6 +160,9 @@ func New(apiURL string, css []byte) http.Handler {
 		r.ParseForm()
 		render(w, r, ui.MultiCombobox(visits(r.PostForm["visit"])))
 	})
+	mux.HandleFunc("GET /load", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, ui.Heatmap(loadProps(true)))
+	})
 	mux.HandleFunc("GET /traffic", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, traffic(true))
 	})

@@ -1,0 +1,89 @@
+package ui
+
+templ scatterChart(attrs templ.Attributes, view scatter) {
+	<figure { attrs... }>
+		<figcaption class="gosh-label">{ view.label }</figcaption>
+		@plotLegend(view.plot)
+		<p class="gosh-help text-muted" aria-hidden="true">{ view.yLabel }</p>
+		<div class="gosh-plot-area gosh-scatter" aria-hidden="true">
+			<div class="gosh-plot-axis">
+				<span>{ view.top }</span>
+				<span>{ view.bottom }</span>
+			</div>
+			<svg viewBox="0 0 100 60" focusable="false">
+				<path class="gosh-plot-grid" d="M0 3H100M0 57H100"></path>
+				for _, group := range view.groups {
+					<g class={ group.class } data-gosh-series={ group.number } data-gosh-name={ group.name }>
+						<title>{ group.name }</title>
+						<path class="gosh-marker" d={ group.path }></path>
+					</g>
+				}
+			</svg>
+			<div class="gosh-plot-ends">
+				<span>{ view.left }</span>
+				<span>{ view.xLabel }</span>
+				<span>{ view.right }</span>
+			</div>
+		</div>
+		@plotData(view.plot, []string{view.categoryLabel, view.xLabel, view.yLabel})
+	</figure>
+}
+
+templ radarChart(attrs templ.Attributes, view radar) {
+	<figure { attrs... }>
+		<figcaption class="gosh-label">{ view.label }</figcaption>
+		@plotLegend(view.plot)
+		<svg class="gosh-radar" viewBox="-75 -52 150 104" aria-hidden="true" focusable="false">
+			for _, ring := range view.rings {
+				<polygon class="gosh-radar-grid" points={ ring }></polygon>
+			}
+			for _, axis := range view.axes {
+				<path class="gosh-radar-grid" d={ "M0 0L" + axis.x + " " + axis.y }></path>
+				<text x={ axis.textX } y={ axis.textY } text-anchor={ axis.anchor } dominant-baseline="middle">{ axis.name }</text>
+			}
+			for _, line := range view.lines {
+				<g class={ line.class } data-gosh-series={ line.number } data-gosh-name={ line.name }>
+					<title>{ line.name }</title>
+					<polygon points={ line.points }></polygon>
+				</g>
+			}
+		</svg>
+		@plotData(view.plot, view.head())
+	</figure>
+}
+
+templ heatmap(attrs, body templ.Attributes, scrollID, label string, columns []string, rows []heatRow) {
+	<div { attrs... }>
+		<div
+			class="gosh-table-scroll"
+			role="group"
+			aria-label={ label }
+			tabindex="0"
+			if scrollID != "" {
+				id={ scrollID }
+			}
+		>
+			<table>
+				<caption class="gosh-label">{ label }</caption>
+				<thead>
+					<tr>
+						<td></td>
+						for _, column := range columns {
+							<th scope="col">{ column }</th>
+						}
+					</tr>
+				</thead>
+				<tbody { body... }>
+					for _, row := range rows {
+						<tr>
+							<th scope="row">{ row.name }</th>
+							for _, cell := range row.cells {
+								<td class={ cell.class }>{ cell.text }</td>
+							}
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
+}

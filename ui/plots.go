@@ -180,6 +180,17 @@ const maxSeries = 6
 
 type plotLine struct {
 	number, name, class, points, area string
+	// marker is the path of the shape of a group of points, instead of a line.
+	marker string
+}
+
+// head names the columns of the table of values.
+func (p plot) head() []string {
+	head := []string{p.categoryLabel}
+	for _, line := range p.lines {
+		head = append(head, line.name)
+	}
+	return head
 }
 
 type plotRow struct {
