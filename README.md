@@ -143,6 +143,7 @@ The zero value of each option keeps the component plain.
 | `InputField` | `Prefix`, `Suffix`, `Action` | Joins texts or a button to the input | HTML |
 | `FileField` | `Dropzone` | A large area to drop files on | Alpine |
 | `Toggle`, `ToggleGroup`, `ColorPicker` | `ValidateURL` | Posts a changed value | HTMX |
+| `SignaturePad` | `Typed` | Types a name instead of drawing | HTML |
 | `Timer` | `Source` | Loads content when a countdown ends | HTMX, Alpine |
 | Form fields and `Combobox` | `ValidateURL` | Posts a changed value and replaces the field | HTMX |
 | `Button` | `Indicator` | Spinner during a request | HTMX |

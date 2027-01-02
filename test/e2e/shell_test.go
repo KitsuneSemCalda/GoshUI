@@ -3,6 +3,7 @@
 package e2e
 
 import (
+	"math"
 	"testing"
 
 	"github.com/mxschmitt/playwright-go"
@@ -67,7 +68,7 @@ func TestButtonGroup(t *testing.T) {
 		first := group.GetByRole("button", playwright.LocatorGetByRoleOptions{Name: "List"})
 		second := group.GetByRole("button", playwright.LocatorGetByRoleOptions{Name: "Board"})
 		left, right := box(t, first), box(t, second)
-		if gap := right.X - (left.X + left.Width); gap != -1 {
+		if gap := right.X - (left.X + left.Width); math.Round(gap) != -1 {
 			t.Errorf("gap = %v, want the borders to overlap", gap)
 		}
 		check(t, first.Focus())

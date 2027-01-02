@@ -4272,7 +4272,7 @@ func shotSignaturePad() templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", Value: "M40 140L80 60L110 150L150 90L200 130L260 80L300 120L380 100", Help: "Draw with a mouse or finger, or ask for a paper form."}).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", Value: "M40 140L80 60L110 150L150 90L200 130L260 80L300 120L380 100", Typed: true}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

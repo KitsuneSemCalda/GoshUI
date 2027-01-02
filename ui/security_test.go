@@ -27,7 +27,7 @@ func TestUserTextIsEscaped(t *testing.T) {
 		"colormode":  ColorModeButton(ColorModeButtonProps{LightLabel: attack, DarkLabel: attack, SystemLabel: attack}),
 		"color":      ColorPicker(ColorPickerProps{ID: "a", Name: attack, Label: attack, Help: attack, Error: attack, SwatchesLabel: attack, Swatches: []string{"#ffffff"}}),
 		"dropzone":   FileField(FileFieldProps{ID: "a", Name: attack, Label: attack, Dropzone: true, DropLabel: attack}),
-		"signature":  SignaturePad(SignaturePadProps{ID: "a", Name: attack, Label: attack, Help: attack, Error: attack, ClearLabel: attack}),
+		"signature":  SignaturePad(SignaturePadProps{ID: "a", Name: attack, Label: attack, Help: attack, Error: attack, ClearLabel: attack, Typed: true, TypedValue: attack, TypedLabel: attack}),
 		"avatars":    AvatarGroup(AvatarGroupProps{Label: attack, Max: 1, MoreLabel: func(int) string { return attack }, Avatars: []AvatarProps{{Name: attack}, {Name: attack}}}),
 		"time":       Time(TimeProps{At: on(1, 1), Layout: attack}),
 		"qr":         QRCode(QRCodeProps{Value: attack, Label: attack}),

@@ -33,6 +33,9 @@ func TestInputComposition(t *testing.T) {
 
 func TestColorPickerAndSignature(t *testing.T) {
 	swapped(t, func(t *testing.T, page playwright.Page) {
+		// Room to leave the pad without leaving the window, where Firefox under
+		// Playwright delivers no pointerup.
+		check(t, page.SetViewportSize(1280, 1200))
 		input := page.GetByLabel("Brand color")
 		swatch := button(page, "#b91c1c")
 		check(t, swatch.Press("Enter"))
@@ -142,5 +145,18 @@ func TestMarqueeAndDropzone(t *testing.T) {
 		check(t, expect.Locator(input).ToHaveCSS("border-top-style", "solid"))
 		check(t, input.DispatchEvent("dragleave", nil))
 		check(t, expect.Locator(input).ToHaveCSS("border-top-style", "dashed"))
+	})
+}
+
+// A signature can be given without a pointer.
+func TestTypedSignature(t *testing.T) {
+	swapped(t, func(t *testing.T, page playwright.Page) {
+		name := page.GetByLabel("Typed signature")
+		check(t, name.Focus())
+		check(t, page.Keyboard().Type("Ana Souza"))
+		keys(t, page, "Tab")
+		check(t, expect.Locator(button(page, "Submit extras")).ToBeFocused())
+		keys(t, page, "Enter")
+		check(t, expect.Locator(page.Locator("#new-sent")).ToHaveText("Sent: |||#005fcc|false|Ana Souza"))
 	})
 }

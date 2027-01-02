@@ -44,6 +44,10 @@ templ signaturePad(props SignaturePadProps) {
 				<button type="button" class={ buttonClass(Outline, ButtonSm, "self-start") } x-bind="clear" hidden>{ orDefault(props.ClearLabel, "Clear") }</button>
 			}
 		</div>
+		if props.Typed {
+			<label for={ props.ID + "-typed" }>{ orDefault(props.TypedLabel, "Or type your full name") }</label>
+			<input { props.typedAttributes()... }/>
+		}
 		@fieldMessages(props.field())
 	</div>
 }

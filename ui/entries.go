@@ -93,8 +93,15 @@ type SignaturePadProps struct {
 	ID, Name, Label string
 	// Value draws a signature kept before. It must pass ValidateSignature.
 	Value string
-	// Help is a hint below the pad. Say there how to sign without a pointer,
-	// since drawing needs one.
+	// Typed adds a text input to type a name instead of drawing, for those who
+	// cannot use a pointer. It is sent under Name + "-typed"; on the server,
+	// accept either one.
+	Typed bool
+	// TypedValue fills that input.
+	TypedValue string
+	// TypedLabel names it. It defaults to "Or type your full name".
+	TypedLabel string
+	// Help is a hint below the field.
 	Help, Error string
 	Disabled    bool
 	// ClearLabel is the text of the button that erases. It defaults to "Clear".
@@ -125,16 +132,41 @@ func (p SignaturePadProps) padAttributes() templ.Attributes {
 	return attrs
 }
 
+func (p SignaturePadProps) typedAttributes() templ.Attributes {
+	attrs := templ.Attributes{
+		"class":        "gosh-input",
+		"type":         "text",
+		"id":           p.ID + "-typed",
+		"name":         p.Name + "-typed",
+		"value":        p.TypedValue,
+		"maxlength":    "200",
+		"autocomplete": "name",
+	}
+	if ids := p.field().describedBy(); ids != "" {
+		attrs["aria-describedby"] = ids
+	}
+	if p.Error != "" {
+		attrs["aria-invalid"] = "true"
+	}
+	if p.Disabled {
+		attrs["disabled"] = true
+	}
+	return attrs
+}
+
 // SignaturePad takes a signature drawn with a pointer. The form sends it under
 // Name as the strokes of an SVG path, which ValidateSignature checks. Drawing
-// needs Alpine and depends on the path of the movement, so offer another way to
-// agree where that is a barrier.
+// needs Alpine and depends on the path of the movement, so set Typed unless
+// there is another way to agree.
 func SignaturePad(props SignaturePadProps) templ.Component {
 	errs := []error{
 		props.field().validate(props.Attrs, "id", "role", "aria-labelledby", "aria-describedby", "x-bind", "viewbox"),
 	}
 	if ValidateSignature(props.Value) != nil {
 		errs = append(errs, errors.New("Value is not a signature"))
+	}
+	if !props.Typed && props.TypedValue != "" {
+		errs = append(errs, errors.New("TypedValue needs Typed"))
 	}
 	return validated("SignaturePad", errors.Join(errs...), signaturePad(props))
 }

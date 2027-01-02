@@ -148,7 +148,11 @@ func New(apiURL string, css []byte) http.Handler {
 	})
 	mux.HandleFunc("GET /new-sent", func(w http.ResponseWriter, r *http.Request) {
 		r.ParseForm()
-		render(w, r, sent(strings.Join([]string{r.Form.Get("price"), r.Form.Get("bold"), strings.Join(r.Form["mark"], ","), r.Form.Get("brand"), strconv.FormatBool(r.Form.Get("sign") != "" && ui.ValidateSignature(r.Form.Get("sign")) == nil)}, "|")))
+		typed := r.Form.Get("sign-typed")
+		if typed != "" {
+			typed = "|" + typed
+		}
+		render(w, r, sent(strings.Join([]string{r.Form.Get("price"), r.Form.Get("bold"), strings.Join(r.Form["mark"], ","), r.Form.Get("brand"), strconv.FormatBool(r.Form.Get("sign") != "" && ui.ValidateSignature(r.Form.Get("sign")) == nil)}, "|")+typed))
 	})
 	mux.HandleFunc("POST /pin", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, sent(r.PostFormValue("otp")))

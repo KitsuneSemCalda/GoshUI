@@ -324,8 +324,8 @@ A native color input. With Alpine it also shows the hexadecimal value and the `S
 
 <img src="images/signature-pad.png" alt="SignaturePad" width="480">
 
-A signature drawn with a pointer (Alpine.js). The form sends the strokes of an SVG path. Check them on the server with `ui.ValidateSignature` before keeping or showing them. Drawing needs a pointer: offer another way to agree.
+A signature drawn with a pointer (Alpine.js). The form sends the strokes of an SVG path. Check them on the server with `ui.ValidateSignature` before keeping or showing them. Drawing needs a pointer: `Typed` adds an input to type a name instead, sent under `Name + "-typed"`. Accept either one on the server.
 
 ```templ
-@ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", Value: "M40 140L80 60L110 150L150 90L200 130L260 80L300 120L380 100", Help: "Draw with a mouse or finger, or ask for a paper form."})
+@ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", Value: "M40 140L80 60L110 150L150 90L200 130L260 80L300 120L380 100", Typed: true})
 ```

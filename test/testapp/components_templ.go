@@ -1909,7 +1909,7 @@ func newer() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = ui.InputField(ui.InputFieldProps{ID: "price", Name: "price", Label: "Price", Prefix: "R$", Suffix: ".00", Action: ui.Button(ui.ButtonProps{Variant: ui.Outline})}).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = ui.InputField(ui.InputFieldProps{ID: "price", Name: "price", Label: "Price", Prefix: "R$", Suffix: ".00", Action: ui.CloseButton(ui.CloseButtonProps{Label: "Reset amount"})}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1925,7 +1925,7 @@ func newer() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", ClearLabel: "Erase signature"}).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", ClearLabel: "Erase signature", Typed: true, TypedLabel: "Typed signature"}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

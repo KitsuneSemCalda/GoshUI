@@ -61,6 +61,10 @@ func TestEntries(t *testing.T) {
 		`viewBox="0 0 600 200"`, `d="M1 2L3 4"`, `type="hidden" name="sign" value="M1 2L3 4"`, `aria-labelledby="s-label"`, `aria-describedby="s-error"`, "data-invalid")
 	assertContainsNone(t, SignaturePad(SignaturePadProps{ID: "s", Name: "s", Label: "S", Disabled: true}), ">Clear<")
 
+	assertContains(t, SignaturePad(SignaturePadProps{ID: "s", Name: "sign", Label: "Sign", Typed: true, TypedValue: "Ana", Error: "Again"}),
+		`<label for="s-typed">Or type your full name</label>`, `name="sign-typed"`, `value="Ana"`, `id="s-typed"`, `aria-invalid="true"`)
+	assertContainsNone(t, SignaturePad(SignaturePadProps{ID: "s", Name: "sign", Label: "Sign"}), "sign-typed")
+
 	people := []AvatarProps{{Name: "Ana Souza"}, {Name: "Bo Lima"}, {Name: "Cy Reis"}}
 	assertContains(t, AvatarGroup(AvatarGroupProps{Label: "Team", Avatars: people, Max: 1}),
 		`aria-label="Team"`, `aria-label="Ana Souza"`, `aria-label="2 more">+2</span>`, "gosh-avatar gosh-avatar-more size-10")
@@ -126,6 +130,7 @@ func TestInvalidNewProps(t *testing.T) {
 		"color":            ColorPicker(ColorPickerProps{ID: "a", Name: "a", Label: "a", Value: "red"}),
 		"swatch":           ColorPicker(ColorPickerProps{ID: "a", Name: "a", Label: "a", Swatches: []string{"#fff"}}),
 		"signature":        SignaturePad(SignaturePadProps{ID: "a", Name: "a", Label: "a", Value: "M0 0Z"}),
+		"typed value":      SignaturePad(SignaturePadProps{ID: "a", Name: "a", Label: "a", TypedValue: "a"}),
 		"avatars":          AvatarGroup(AvatarGroupProps{Label: "a"}),
 		"avatar max":       AvatarGroup(AvatarGroupProps{Label: "a", Max: -1, Avatars: []AvatarProps{{Name: "a"}}}),
 		"time":             Time(TimeProps{}),

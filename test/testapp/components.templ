@@ -375,11 +375,11 @@ templ newer() {
 	}
 	@ui.Sidebar(ui.SidebarProps{ID: "sections-nav", Label: "Workspace", MenuLabel: "Open workspace", Sections: []ui.NavSection{{Title: "Team", Items: navItems}}})
 	<form hx-get="/new-sent" hx-target="#new-sent">
-		@ui.InputField(ui.InputFieldProps{ID: "price", Name: "price", Label: "Price", Prefix: "R$", Suffix: ".00", Action: ui.Button(ui.ButtonProps{Variant: ui.Outline})})
+		@ui.InputField(ui.InputFieldProps{ID: "price", Name: "price", Label: "Price", Prefix: "R$", Suffix: ".00", Action: ui.CloseButton(ui.CloseButtonProps{Label: "Reset amount"})})
 		@ui.Toggle(ui.ToggleProps{ID: "bold", Name: "bold", Label: "Bold"})
 		@ui.ToggleGroup(ui.CheckboxGroupProps{ID: "marks", Name: "mark", Label: "Marks", Max: 2, Options: []ui.Option{{Value: "i", Label: "Italic"}, {Value: "u", Label: "Underline"}, {Value: "s", Label: "Strike"}}})
 		@ui.ColorPicker(ui.ColorPickerProps{ID: "brand", Name: "brand", Label: "Brand color", Value: "#005fcc", Swatches: []string{"#b91c1c", "#166534"}})
-		@ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", ClearLabel: "Erase signature"})
+		@ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", ClearLabel: "Erase signature", Typed: true, TypedLabel: "Typed signature"})
 		@ui.Button(ui.ButtonProps{Type: ui.TypeSubmit}) {
 			Submit extras
 		}
