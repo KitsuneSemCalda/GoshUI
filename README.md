@@ -61,15 +61,15 @@ make example   # http://127.0.0.1:8080
 
 | Area | Components |
 | --- | --- |
-| Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Center`, `Wrap`, `AspectRatio`, `Image`, `VisuallyHidden` |
-| Typography | `Heading`, `Text`, `Link`, `ButtonLink`, `Blockquote`, `Highlight`, `LinkBox`, `LinkOverlay` |
+| Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Center`, `Wrap`, `AspectRatio`, `Image`, `VisuallyHidden`, `SimpleGrid`, `Float`, `Sticky`, `Bleed` |
+| Typography | `Heading`, `Text`, `Link`, `ButtonLink`, `Blockquote`, `Highlight`, `LinkBox`, `LinkOverlay`, `Prose` |
 | Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup`, `RadioCards`, `CheckboxGroup`, `CheckboxCards`, `Fieldset`, `Listbox`, `Calendar`, `DatePicker`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm`, `Toggle`, `ToggleGroup`, `ColorPicker`, `SignaturePad` |
 | Panels | `Carousel`, `ScrollArea`, `ScrollMore`, `Splitter`, `ColorSwatch`, `HoverCard`, `ToggleTip`, `ActionBar`, `TreeView`, `TreeNodes` |
 | Feedback | `Alert`, `Badge`, `StatusDot`, `Spinner`, `Progress`, `ProgressCircle`, `ToastRegion`, `Toast` |
-| App shell | `SkipNav`, `IconButton`, `CloseButton`, `ButtonGroup`, `Navbar`, `Sidebar`, `ColorModeButton` |
-| Overlays | `Dialog`, `DialogTrigger`, `DialogClose`, `Popover`, `PopoverTrigger`, `Disclosure`, `DisclosureSummary` |
+| App shell | `SkipNav`, `IconButton`, `CloseButton`, `ButtonGroup`, `Navbar`, `Sidebar`, `ColorModeButton`, `DownloadButton` |
+| Overlays | `Dialog`, `DialogTrigger`, `DialogClose`, `Popover`, `PopoverTrigger`, `Disclosure`, `DisclosureSummary`, `Tour`, `FloatingPanel` |
 | Navigation | `Breadcrumb`, `TabNav`, `Pagination` |
-| Data | `Table`, `Avatar`, `List`, `DataList`, `Timeline`, `Tag`, `Code`, `Kbd`, `CodeBlock`, `AvatarGroup`, `Time`, `QRCode` |
+| Data | `Table`, `Avatar`, `List`, `DataList`, `Timeline`, `Tag`, `Code`, `Kbd`, `CodeBlock`, `AvatarGroup`, `Time`, `QRCode`, `Sparkline`, `BarChart`, `DonutChart`, `SortHeader`, `SelectCell`, `SelectAllHeader` |
 | Widgets | `Tabs`, `Menu`, `Combobox`, `ComboboxOptions`, `Tooltip`, `FileField` |
 | More | `Accordion`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `ConfirmDialog`, `Skeleton`, `Steps`, `Stat`, `EmptyState`, `Marquee`, `Timer` |
 
@@ -144,6 +144,8 @@ The zero value of each option keeps the component plain.
 | `FileField` | `Dropzone` | A large area to drop files on | Alpine |
 | `Toggle`, `ToggleGroup`, `ColorPicker` | `ValidateURL` | Posts a changed value | HTMX |
 | `SignaturePad` | `Typed` | Types a name instead of drawing | HTML |
+| `SortHeader` | `Target` | Replaces the table instead of the page | HTMX |
+| `Table` | `Selectable` | Checks all the rows | Alpine |
 | `Timer` | `Source` | Loads content when a countdown ends | HTMX, Alpine |
 | Form fields and `Combobox` | `ValidateURL` | Posts a changed value and replaces the field | HTMX |
 | `Button` | `Indicator` | Spinner during a request | HTMX |
@@ -183,7 +185,7 @@ The zero value of each option keeps the component plain.
 
 When a `Source` fails, `Dialog`, `Popover`, `Disclosure`, `Accordion` and `Tabs` announce it with the text of `LoadError`. A `Combobox` announces `EmptyLabel` when nothing matches, and keeps a form from sending text that chose no option, with `ChoiceError`.
 
-`SignaturePad`, `ColorModeButton`, `Timer`, `Tabs`, `Menu`, `Combobox`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `EditableForm` and an `Avatar` with a picture always use Alpine. `Calendar`, `TreeView`, `ActionBar`, `Carousel`, `Splitter` and `HoverCard` use Alpine too, and stay usable without it, except for resizing a `Splitter`. `Editable` needs HTMX. Layout and typography are only HTML and Tailwind.
+`Tour`, `FloatingPanel`, `SignaturePad`, `ColorModeButton`, `Timer`, `Tabs`, `Menu`, `Combobox`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `EditableForm` and an `Avatar` with a picture always use Alpine. `Calendar`, `TreeView`, `ActionBar`, `Carousel`, `Splitter` and `HoverCard` use Alpine too, and stay usable without it, except for resizing a `Splitter`. `Editable` needs HTMX. Layout and typography are only HTML and Tailwind.
 
 ## Uploads
 

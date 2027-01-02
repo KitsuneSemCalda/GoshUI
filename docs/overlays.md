@@ -158,3 +158,34 @@ A button that shows a short explanation on click. Unlike a `Tooltip`, touch scre
 ```templ
 @ui.ToggleTip(ui.ToggleTipProps{ID: "billing", Label: "About billing", Text: "Billed every month."})
 ```
+
+## Tour
+
+<img src="images/tour.png" alt="Tour" width="480">
+
+Steps through parts of the page (Alpine.js), outlining the element with each `Target` id. Without Alpine all the steps are shown.
+
+```templ
+@ui.PopoverTrigger("tour", ui.ButtonProps{}) {
+	Start tour
+}
+@ui.Tour(ui.TourProps{ID: "tour", Label: "Welcome", Steps: []ui.TourStep{
+	{Title: "Navigation", Text: "Your pages are in the menu.", Target: "menu"},
+	{Title: "Team", Text: "Invite people here.", Target: "team"},
+}})
+```
+
+## FloatingPanel
+
+<img src="images/floating-panel.png" alt="FloatingPanel" width="480">
+
+A window over the page that stays open. With Alpine it moves by dragging its button, or with the arrow keys. The position is not kept after it is rendered again.
+
+```templ
+@ui.PopoverTrigger("notes", ui.ButtonProps{}) {
+	Open notes
+}
+@ui.FloatingPanel(ui.FloatingPanelProps{ID: "notes", Title: "Notes"}) {
+	<p>It stays open while you use the page.</p>
+}
+```

@@ -8,7 +8,8 @@ GoshUI runs on the presentation server of a Gosh application, between the browse
 - Rejects `Attrs` that would replace what a component sets, whatever their case.
 - Accepts only IDs that cannot change a CSS selector.
 - Never writes a password back into the page.
-- Refuses links to other sites unless `External` is set, and adds `rel="noopener noreferrer"` to them. `Pagination` only links to this site.
+- Refuses links to other sites unless `External` is set, and adds `rel="noopener noreferrer"` to them. `Pagination`, `SortHeader` and `DownloadButton` only link to this site.
+- Reads the `gosh-theme` cookie against a fixed list, in `ColorModeFrom`.
 - Keeps user values out of its error messages.
 - Works under a strict Content Security Policy (`secure.ContentSecurityPolicy`) with the CSP build of Alpine.js.
 - Limits uploads with `upload.Files`, which refuses to run if the form was already read.
@@ -26,6 +27,10 @@ GoshUI runs on the presentation server of a Gosh application, between the browse
 | Server timeouts | Set them on `http.Server` |
 | Validation | Repeat on the server every limit of a field: `Required`, `MaxLength`, `MaxSize`, `Min`, `Max` and the list of options |
 | One-time codes | `PinInput` only shapes the input. Check the code on the server, expire it and limit the attempts |
+| Signatures | Check what a `SignaturePad` sends with `ui.ValidateSignature`. Limit the length of a typed name |
+| Bulk actions | The values of `SelectCell` come from the browser. Check that the user may act on each one |
+| Downloads | `DownloadButton` only links. Check that the user may have the file |
+| Timers | A `Timer` only displays. Enforce deadlines on the server |
 | Uploads | `upload.Files` checks size and number. The logic API checks the content and chooses the file name |
 
 ## Rules for application code
@@ -35,6 +40,7 @@ GoshUI runs on the presentation server of a Gosh application, between the browse
 - `Source`, `ValidateURL`, `Action`, `Remove`, `EditURL`, `SaveURL` and `CancelURL` are addresses your code writes. Escape user data placed in them with `url.PathEscape` or `url.Values`.
 - Set `External` only for addresses your code chose. Do not derive it from the address of a user. Check a redirect address yourself.
 - `Src` of an `Avatar` or `Image`, and its `Fallback`, may point anywhere; the default policy only loads pictures of this site.
-- `Text` of a `CopyButton` or `CodeBlock` and `Value` of any field are visible in the page source.
+- `Text` of a `CopyButton` or `CodeBlock` and `Value` of any field are visible in the page source. A `QRCode` can be read by anyone who sees it.
+- `Prose` does not sanitize its content.
 - HTML from users, rendered with `templ.Raw`, must be sanitized first. Wrap it in an element with `hx-disable` and `x-ignore`.
 - Props that reject bad values, such as an unknown `Value` of a `SelectField`, fail the render. Check what a request sends before echoing it.

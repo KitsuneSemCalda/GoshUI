@@ -98,3 +98,20 @@ The link covers the whole `LinkBox`. Other links and buttons inside stay above i
 	<p>The whole card is clickable.</p>
 }
 ```
+
+## Prose
+
+<img src="images/prose.png" alt="Prose" width="480">
+
+Styles long text written in plain HTML. It does not sanitize: never put HTML from users in it with `templ.Raw`.
+
+```templ
+@ui.Prose(ui.SlotProps{}) {
+	<h2>Release notes</h2>
+	<p>Long text in plain HTML, with <a href="/more">links</a>.</p>
+	<ul>
+		<li>Lists</li>
+		<li>Headings</li>
+	</ul>
+}
+```

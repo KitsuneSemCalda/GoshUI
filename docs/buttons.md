@@ -109,3 +109,15 @@ Cycles between the light, dark and system themes (Alpine.js) and keeps the choic
 ```templ
 @ui.ColorModeButton(ui.ColorModeButtonProps{Variant: ui.Outline})
 ```
+
+## DownloadButton
+
+<img src="images/download-button.png" alt="DownloadButton" width="480">
+
+A native download link drawn as a button, for files of this site. The server checks that the user may have the file.
+
+```templ
+@ui.DownloadButton(ui.DownloadButtonProps{Href: "/report.csv", Filename: "report.csv", Variant: ui.Outline}) {
+	Download report
+}
+```

@@ -57,6 +57,7 @@ Early stage. The module is `github.com/KitsuneSemCalda/GoshUI`, and the componen
 | --- | --- |
 | `ui/` | Components |
 | `internal/class/` | Tailwind class merging |
+| `internal/qr/` | QR code encoder of `QRCode` |
 | `examples/` | Example application, a separate Go module |
 | `docs/` | A page per group of components, with screenshots |
 | `test/` | Integration and end-to-end tests, with their test application |

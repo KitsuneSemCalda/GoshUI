@@ -732,3 +732,104 @@ templ searchAction() {
 		Go
 	}
 }
+
+templ shotSparkline() {
+	@ui.Sparkline(ui.SparklineProps{Label: "Visits", Values: []float64{3, 7, 5, 9, 8, 12}})
+}
+
+templ shotBarChart() {
+	@ui.BarChart(ui.BarChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 25}, {Label: "East", Value: 10}}})
+}
+
+templ shotDonutChart() {
+	@ui.DonutChart(ui.DonutChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 25}, {Label: "East", Value: 10}}})
+}
+
+templ shotTableSorting() {
+	@ui.Table(ui.TableProps{Caption: "Team", Selectable: true}) {
+		<thead>
+			<tr>
+				@ui.SelectAllHeader("Select all")
+				@ui.SortHeader(ui.SortHeaderProps{ID: "sort-name", Label: "Name", Sort: ui.SortAscending, URL: "/team?sort=desc"})
+			</tr>
+		</thead>
+		<tbody>
+			for _, name := range []string{"Ada", "Bo"} {
+				<tr>
+					@ui.SelectCell(ui.SelectCellProps{Name: "user", Value: name, Label: "Select " + name, Checked: name == "Ada"})
+					<td>{ name }</td>
+				</tr>
+			}
+		</tbody>
+	}
+}
+
+templ shotSimpleGrid() {
+	@ui.SimpleGrid(ui.SimpleGridProps{MinWidth: ui.WidthSm}) {
+		@tile("One")
+		@tile("Two")
+		@tile("Three")
+	}
+}
+
+templ shotFloat() {
+	@ui.Box(ui.BoxProps{Class: "relative inline-flex"}) {
+		@ui.Avatar(ui.AvatarProps{Name: "Fay Cruz"})
+		@ui.Float(ui.FloatProps{}) {
+			@ui.Badge(ui.BadgeProps{}) {
+				3
+			}
+		}
+	}
+}
+
+templ shotSticky() {
+	@ui.Sticky(ui.StickyProps{}) {
+		@tile("Stays at the top while the page scrolls")
+	}
+}
+
+templ shotBleed() {
+	@ui.Card(ui.CardProps{}) {
+		@ui.Bleed(ui.BleedProps{}) {
+			@tile("From edge to edge")
+		}
+		<p>Text keeps the padding of the card.</p>
+	}
+}
+
+templ shotProse() {
+	@ui.Prose(ui.SlotProps{}) {
+		<h2>Release notes</h2>
+		<p>Long text in plain HTML, with <a href="/more">links</a>.</p>
+		<ul>
+			<li>Lists</li>
+			<li>Headings</li>
+		</ul>
+	}
+}
+
+templ shotTour() {
+	@ui.PopoverTrigger("tour", ui.ButtonProps{}) {
+		Start tour
+	}
+	@ui.Tour(ui.TourProps{ID: "tour", Label: "Welcome", Steps: []ui.TourStep{
+		{Title: "Navigation", Text: "Your pages are in the menu.", Target: "menu"},
+		{Title: "Team", Text: "Invite people here.", Target: "team"},
+	}})
+}
+
+templ shotFloatingPanel() {
+	@ui.PopoverTrigger("notes", ui.ButtonProps{}) {
+		Open notes
+	}
+	@ui.FloatingPanel(ui.FloatingPanelProps{ID: "notes", Title: "Notes"}) {
+		<p>It stays open while you use the page.</p>
+	}
+}
+
+templ shotDownloadButton() {
+	@ui.DownloadButton(ui.DownloadButtonProps{Href: "/report.csv", Filename: "report.csv", Variant: ui.Outline}) {
+		Download report
+	}
+}

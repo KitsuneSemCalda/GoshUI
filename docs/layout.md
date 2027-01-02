@@ -174,3 +174,61 @@ Two panes with a handle, dragged or moved by the arrow keys with Alpine. On scre
 	Start: list(), End: message(),
 })
 ```
+
+## SimpleGrid
+
+<img src="images/simple-grid.png" alt="SimpleGrid" width="480">
+
+As many equal columns as fit, without breakpoints.
+
+```templ
+@ui.SimpleGrid(ui.SimpleGridProps{MinWidth: ui.WidthSm}) {
+	<div>One</div>
+	<div>Two</div>
+	<div>Three</div>
+}
+```
+
+## Float
+
+<img src="images/float.png" alt="Float" width="480">
+
+Centers its children on a corner of a positioned ancestor. Give the badge a name that says what it counts.
+
+```templ
+@ui.Box(ui.BoxProps{Class: "relative inline-flex"}) {
+	@ui.Avatar(ui.AvatarProps{Name: "Fay Cruz"})
+	@ui.Float(ui.FloatProps{}) {
+		@ui.Badge(ui.BadgeProps{}) {
+			3
+		}
+	}
+}
+```
+
+## Sticky
+
+<img src="images/sticky.png" alt="Sticky" width="480">
+
+Keeps its children in view, at the top or with `Bottom`. Keep it short, so that it does not cover the focused element.
+
+```templ
+@ui.Sticky(ui.StickyProps{}) {
+	<div>Stays at the top while the page scrolls</div>
+}
+```
+
+## Bleed
+
+<img src="images/bleed.png" alt="Bleed" width="480">
+
+Reaches past the side padding of its parent. `Size` is that padding.
+
+```templ
+@ui.Card(ui.CardProps{}) {
+	@ui.Bleed(ui.BleedProps{}) {
+		<div>From edge to edge</div>
+	}
+	<p>Text keeps the padding of the card.</p>
+}
+```

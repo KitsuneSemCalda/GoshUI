@@ -211,3 +211,58 @@ A QR code drawn in SVG on the server. It is always black on white, so that reade
 ```templ
 @ui.QRCode(ui.QRCodeProps{Value: "https://example.com/invite/4815", Label: "Invitation link"})
 ```
+
+## Sparkline
+
+<img src="images/sparkline.png" alt="Sparkline" width="480">
+
+A small line of a series, in SVG drawn on the server. Screen readers hear the label and every value.
+
+```templ
+@ui.Sparkline(ui.SparklineProps{Label: "Visits", Values: []float64{3, 7, 5, 9, 8, 12}})
+```
+
+## BarChart
+
+<img src="images/bar-chart.png" alt="BarChart" width="480">
+
+A table of names and values with horizontal bars. `Max` sets the value of a full bar.
+
+```templ
+@ui.BarChart(ui.BarChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 25}, {Label: "East", Value: 10}}})
+```
+
+## DonutChart
+
+<img src="images/donut-chart.png" alt="DonutChart" width="480">
+
+Parts of a whole, up to six, with a legend of values and shares.
+
+```templ
+@ui.DonutChart(ui.DonutChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 25}, {Label: "East", Value: 10}}})
+```
+
+## Sorting and selection
+
+<img src="images/table-sorting.png" alt="Sorting and selection" width="480">
+
+`SortHeader` is a link to the table sorted by the server; with `Target`, HTMX replaces that element. `SelectCell` boxes send their values with a form, and `SelectAllHeader` needs a `Table` with `Selectable` (Alpine.js). Use an `ActionBar` with the same name for bulk actions. The server checks that the user may act on every value it receives.
+
+```templ
+@ui.Table(ui.TableProps{Caption: "Team", Selectable: true}) {
+	<thead>
+		<tr>
+			@ui.SelectAllHeader("Select all")
+			@ui.SortHeader(ui.SortHeaderProps{ID: "sort-name", Label: "Name", Sort: ui.SortAscending, URL: "/team?sort=desc"})
+		</tr>
+	</thead>
+	<tbody>
+		for _, name := range []string{"Ada", "Bo"} {
+			<tr>
+				@ui.SelectCell(ui.SelectCellProps{Name: "user", Value: name, Label: "Select " + name, Checked: name == "Ada"})
+				<td>{ name }</td>
+			</tr>
+		}
+	</tbody>
+}
+```
