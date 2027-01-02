@@ -134,6 +134,8 @@ type ProgressProps struct {
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	Attrs templ.Attributes
+	// Palette colors it instead of the primary color.
+	Palette Palette
 }
 
 // Progress renders a native progress bar. With Source, HTMX replaces it with
@@ -143,14 +145,14 @@ func Progress(props ProgressProps) templ.Component {
 	if maximum == 0 {
 		maximum = 100
 	}
-	errs := []error{checkClass(props.Attrs), checkReserved(props.Attrs, "value", "max", "aria-label")}
+	errs := []error{checkKnown("palette", props.Palette, palettes), checkClass(props.Attrs), checkReserved(props.Attrs, "value", "max", "aria-label")}
 	if strings.TrimSpace(props.Label) == "" {
 		errs = append(errs, errors.New("Label is required to name the progress bar"))
 	}
 	if maximum < 0 || props.Value < 0 || props.Value > maximum {
 		errs = append(errs, fmt.Errorf("Value must be between 0 and Max, got %d of %d", props.Value, maximum))
 	}
-	attrs := styled(props.Attrs, props.Class, "gosh-progress")
+	attrs := styled(props.Attrs, props.Class, "gosh-progress", accentClasses[props.Palette])
 	attrs["aria-label"] = props.Label
 	attrs["value"] = fmt.Sprint(props.Value)
 	attrs["max"] = fmt.Sprint(maximum)
@@ -177,6 +179,9 @@ type ToastProps struct {
 	// Region is the ID of the ToastRegion.
 	Region string
 	Status Status
+	// Palette colors it instead of the color of the Status, which still says how
+	// it is announced.
+	Palette Palette
 	// CloseLabel names the close button. It defaults to "Dismiss".
 	CloseLabel string
 	// Duration dismisses the toast by itself. The time restarts while it has the
@@ -185,7 +190,7 @@ type ToastProps struct {
 }
 
 func (p ToastProps) attributes() templ.Attributes {
-	attrs := templ.Attributes{"class": "gosh-toast " + statusClasses[p.Status], "x-data": "goshDismiss"}
+	attrs := templ.Attributes{"class": "gosh-toast " + colorClasses(AppearanceOutline, p.Palette, statusPalettes[p.Status]), "x-data": "goshDismiss"}
 	if p.Duration > 0 {
 		attrs["data-duration"] = strconv.FormatInt(p.Duration.Milliseconds(), 10)
 	}
@@ -202,7 +207,7 @@ func (p ToastProps) closeLabel() string {
 // Toast renders a message that HTMX appends to a ToastRegion, out of band. Add
 // it to any response.
 func Toast(props ToastProps) templ.Component {
-	err := errors.Join(checkID(props.Region), checkKnown("status", props.Status, statusClasses))
+	err := errors.Join(checkID(props.Region), checkKnown("status", props.Status, statusClasses), checkKnown("palette", props.Palette, palettes))
 	// The browser counts in milliseconds, so less would never dismiss.
 	if props.Duration != 0 && props.Duration < time.Millisecond {
 		err = errors.Join(err, fmt.Errorf("Duration must be zero or at least 1ms, got %s", props.Duration))

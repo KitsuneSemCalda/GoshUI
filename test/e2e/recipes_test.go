@@ -3,6 +3,7 @@
 package e2e
 
 import (
+	"regexp"
 	"testing"
 
 	"github.com/mxschmitt/playwright-go"
@@ -30,6 +31,12 @@ func TestRecipes(t *testing.T) {
 		// A brand changes the scale and the colors through tokens alone.
 		if got := box(t, page.Locator("#recipes .gosh-spinner")).Height; got < 31 {
 			t.Errorf("large spinner of %v", got)
+		}
+		live := page.GetByLabel("Live mode")
+		check(t, expect.Locator(live).ToHaveCSS("background-color", "rgb(185, 28, 28)"))
+		check(t, expect.Locator(page.GetByLabel("Quota")).ToHaveClass(regexp.MustCompile("gosh-accent-warning")))
+		if got := box(t, page.GetByLabel("Big code")).Height; got != 48 {
+			t.Errorf("large code of %v", got)
 		}
 		// Through CSSOM, since the strict policy refuses a style element.
 		_, err := page.Evaluate(`() => {

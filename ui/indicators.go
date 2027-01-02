@@ -52,6 +52,8 @@ type ProgressCircleProps struct {
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	Attrs templ.Attributes
+	// Palette colors it instead of the primary color.
+	Palette Palette
 }
 
 // ProgressCircle draws a native progress bar as a ring. With Source, HTMX
@@ -61,7 +63,7 @@ func ProgressCircle(props ProgressCircleProps) templ.Component {
 	if maximum == 0 {
 		maximum = 100
 	}
-	errs := []error{checkClass(props.Attrs)}
+	errs := []error{checkKnown("palette", props.Palette, palettes), checkClass(props.Attrs)}
 	if strings.TrimSpace(props.Label) == "" {
 		errs = append(errs, errors.New("Label is required to name the progress bar"))
 	}
@@ -71,7 +73,7 @@ func ProgressCircle(props ProgressCircleProps) templ.Component {
 	} else {
 		percent = int(float64(props.Value) / float64(maximum) * 100)
 	}
-	attrs := styled(props.Attrs, props.Class, "gosh-progress-circle")
+	attrs := styled(props.Attrs, props.Class, "gosh-progress-circle", accentClasses[props.Palette])
 	if props.Source != "" {
 		errs = append(errs, checkReserved(props.Attrs, replacingAttributes...))
 		addReplacement(attrs, props.Source, "every 2s")

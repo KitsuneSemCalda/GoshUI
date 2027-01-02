@@ -174,6 +174,8 @@ type PinInputProps struct {
 	Class string
 	// Attrs adds attributes to the input.
 	Attrs templ.Attributes
+	// Size is that of the control.
+	Size Size
 }
 
 func (p PinInputProps) field() formField { return formField{p.ID, p.Name, p.Label, p.Help, p.Error} }
@@ -188,7 +190,7 @@ func (p PinInputProps) length() int {
 func (p PinInputProps) inputAttributes() templ.Attributes {
 	attrs := templ.Attributes{"autocomplete": "one-time-code"}
 	maps.Copy(attrs, p.Attrs)
-	attrs = p.field().control("gosh-input gosh-pin", attrs, p.Required, p.Disabled)
+	attrs = p.field().control("gosh-input gosh-pin "+pinSizes[p.Size], attrs, p.Required, p.Disabled)
 
 	kind, mode, allowed := "text", "numeric", "[0-9]"
 	if p.Mask {
@@ -215,6 +217,9 @@ func (p PinInputProps) inputAttributes() templ.Attributes {
 // a single native input, so that pasting and filling by the browser work. The
 // server must check the code and limit the attempts.
 func PinInput(props PinInputProps) templ.Component {
+	if err := checkKnown("size", props.Size, pinSizes); err != nil {
+		return validated("PinInput", err, nil)
+	}
 	err := props.field().validate(props.Attrs, "id", "name", "type", "value", "inputmode",
 		"pattern", "minlength", "maxlength", "required", "disabled", "aria-describedby", "aria-invalid", "x-bind")
 	if length := props.length(); length < 3 || length > maxPinLength {

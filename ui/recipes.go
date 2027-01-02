@@ -110,6 +110,18 @@ func colorClasses(appearance Appearance, palette, fallback Palette) string {
 	return appearances[appearance][palette]
 }
 
+// accentClasses set the color of what is drawn by the styles, such as the fill
+// of a progress bar or a checked switch.
+var accentClasses = map[Palette]string{
+	PaletteAuto:    "",
+	PalettePrimary: "gosh-accent-primary",
+	PaletteNeutral: "gosh-accent-neutral",
+	PaletteDanger:  "gosh-accent-danger",
+	PaletteSuccess: "gosh-accent-success",
+	PaletteWarning: "gosh-accent-warning",
+	PaletteInfo:    "gosh-accent-info",
+}
+
 var linkPalettes = map[Palette]string{
 	PalettePrimary: "text-foreground",
 	PaletteNeutral: "text-foreground",
@@ -204,6 +216,12 @@ var (
 		SizeMd: "",
 		SizeSm: "px-1 text-xs",
 		SizeLg: "px-3 py-1 text-base",
+	}
+	// A code is written larger than other text.
+	pinSizes = map[Size]string{
+		SizeMd: "",
+		SizeSm: "min-h-control-sm px-2 py-1 text-base",
+		SizeLg: "min-h-control-lg px-4 text-xl",
 	}
 	spinnerSizes = map[Size]string{SizeMd: "gosh-spinner", SizeSm: "gosh-spinner size-4", SizeLg: "gosh-spinner size-8"}
 )

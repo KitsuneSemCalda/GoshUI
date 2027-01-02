@@ -161,7 +161,7 @@ func TestSurvivesSwap(t *testing.T) {
 	check(t, expect.Locator(link).ToBeVisible())
 	check(t, page.Keyboard().Press("Escape"))
 
-	check(t, page.GetByRole("switch").Check())
+	check(t, page.GetByLabel("E-mail alerts").Check())
 	check(t, button(page, "Save").Click())
 	check(t, button(page, "Dismiss").Click())
 	check(t, expect.Locator(page.GetByText("Saved.")).ToBeHidden())

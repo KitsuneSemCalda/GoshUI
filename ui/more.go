@@ -201,6 +201,8 @@ type TagsFieldProps struct {
 	Class string
 	// Attrs adds attributes to the text input.
 	Attrs templ.Attributes
+	// Size is that of the control.
+	Size Size
 }
 
 func (p TagsFieldProps) field() formField { return formField{p.ID, p.Name, p.Label, p.Help, p.Error} }
@@ -224,7 +226,7 @@ func (p TagsFieldProps) wrapperAttributes() templ.Attributes {
 }
 
 func (p TagsFieldProps) inputAttributes() templ.Attributes {
-	attrs := p.field().control("gosh-input", p.Attrs, false, p.Disabled)
+	attrs := p.field().control("gosh-input "+controlSizes[p.Size], p.Attrs, false, p.Disabled)
 	// Only the tags are sent.
 	delete(attrs, "name")
 	attrs["type"] = "text"
@@ -235,6 +237,9 @@ func (p TagsFieldProps) inputAttributes() templ.Attributes {
 // TagsField renders a list of short values, added with Enter or a comma and
 // removed with their buttons or Backspace.
 func TagsField(props TagsFieldProps) templ.Component {
+	if err := checkKnown("size", props.Size, controlSizes); err != nil {
+		return validated("TagsField", err, nil)
+	}
 	errs := []error{props.field().validate(props.Attrs,
 		"id", "name", "type", "value", "disabled", "aria-invalid", "aria-describedby", "x-bind")}
 	if props.Max < 0 || props.Max > 0 && len(props.Values) > props.Max {

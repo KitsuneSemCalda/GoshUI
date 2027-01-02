@@ -34,7 +34,7 @@ Check the contrast of your own colors: GoshUI only tests its defaults. Text need
 
 ## Palettes
 
-`Palette` picks the semantic color of a `Button`, `ButtonLink`, `Link`, `Badge`, `Alert`, `Tag` or `Avatar`: `PalettePrimary`, `PaletteNeutral`, `PaletteDanger`, `PaletteSuccess`, `PaletteWarning` or `PaletteInfo`. The zero value, `PaletteAuto`, keeps the color of the `Status` or `Variant`.
+`Palette` picks the semantic color of a `Button`, `ButtonLink`, `Link`, `Badge`, `Alert`, `Tag`, `Avatar`, `Toast`, `Checkbox`, `Switch`, `Progress` or `ProgressCircle`: `PalettePrimary`, `PaletteNeutral`, `PaletteDanger`, `PaletteSuccess`, `PaletteWarning` or `PaletteInfo`. The zero value, `PaletteAuto`, keeps the color of the `Status` or `Variant`.
 
 ```templ
 @ui.Button(ui.ButtonProps{Palette: ui.PaletteSuccess}) {
@@ -50,11 +50,13 @@ Buttons have a `Variant`: `Solid`, `Outline`, `Ghost`, `Subtle`, `Plain` and `Da
 
 <img src="images/appearances.png" alt="Variants and appearances" width="480">
 
+<img src="images/accents.png" alt="Palettes of switches, checkboxes and progress bars" width="480">
+
 Color is never the only sign: keep the text saying what the state is.
 
 ## Sizes
 
-`SizeSm`, `SizeMd` (the zero value) and `SizeLg` mean the same everywhere. `ButtonSize` and `AvatarSize` are the same type. Buttons, avatars and the fields `InputField`, `TextareaField`, `SelectField`, `NumberField` and `Combobox` take their height from three tokens; `Badge`, `Tag` and `Spinner` scale too.
+`SizeSm`, `SizeMd` (the zero value) and `SizeLg` mean the same everywhere. `ButtonSize` and `AvatarSize` are the same type. Buttons, avatars and the fields `InputField`, `TextareaField`, `SelectField`, `NumberField`, `Combobox`, `DatePicker`, `PinInput` and `TagsField` take their height from three tokens, and `Listbox` sizes its text with `ControlSize`; `Badge`, `Tag` and `Spinner` scale too.
 
 <img src="images/sizes.png" alt="Sizes" width="480">
 

@@ -117,5 +117,6 @@ var shots = []shot{
 	{Name: "download-button", Body: shotDownloadButton()},
 	{Name: "palettes", Body: shotPalettes(), Width: 720},
 	{Name: "appearances", Body: shotAppearances()},
+	{Name: "accents", Body: shotAccents()},
 	{Name: "sizes", Body: shotSizes()},
 }

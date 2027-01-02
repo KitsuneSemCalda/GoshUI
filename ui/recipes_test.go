@@ -79,8 +79,30 @@ func TestPalettesAndSizes(t *testing.T) {
 	}
 }
 
+func TestRemainingSizesAndPalettes(t *testing.T) {
+	assertContains(t, DatePicker(DatePickerProps{ID: "a", Name: "a", Label: "a", Size: SizeSm, CalendarURL: "/c"}), "min-h-control-sm px-2", "min-w-control-sm")
+	assertContains(t, Listbox(ListboxProps{ID: "a", Name: "a", Label: "a", ControlSize: SizeLg, Options: []Option{{Value: "a"}}}), "text-lg", `size="5"`)
+	assertContains(t, PinInput(PinInputProps{ID: "a", Name: "a", Label: "a", Size: SizeLg}), "text-xl")
+	assertContains(t, TagsField(TagsFieldProps{ID: "a", Name: "a", Label: "a", Size: SizeSm}), "min-h-control-sm")
+
+	assertContains(t, Progress(ProgressProps{Label: "a", Palette: PaletteSuccess}), `class="gosh-progress gosh-accent-success"`)
+	assertContains(t, ProgressCircle(ProgressCircleProps{Label: "a", Palette: PaletteDanger}), "gosh-accent-danger")
+	assertContains(t, Switch(CheckboxProps{ID: "a", Name: "a", Label: "a", Palette: PaletteInfo}), "gosh-switch gosh-accent-info")
+	assertContains(t, Checkbox(CheckboxProps{ID: "a", Name: "a", Label: "a", Palette: PaletteWarning}), "gosh-check gosh-accent-warning")
+	assertContains(t, Toast(ToastProps{Region: "t"}), `class="gosh-toast border-info text-info"`)
+	assertContains(t, Toast(ToastProps{Region: "t", Status: StatusDanger, Palette: PaletteNeutral}), "border-border text-foreground", `role="alert"`)
+}
+
 func TestInvalidRecipes(t *testing.T) {
 	for name, component := range map[string]templ.Component{
+		"date size":      DatePicker(DatePickerProps{ID: "a", Name: "a", Label: "a", Size: 9}),
+		"listbox size":   Listbox(ListboxProps{ID: "a", Name: "a", Label: "a", ControlSize: 9, Options: []Option{{Value: "a"}}}),
+		"pin size":       PinInput(PinInputProps{ID: "a", Name: "a", Label: "a", Size: 9}),
+		"tags size":      TagsField(TagsFieldProps{ID: "a", Name: "a", Label: "a", Size: 9}),
+		"progress":       Progress(ProgressProps{Label: "a", Palette: 99}),
+		"ring":           ProgressCircle(ProgressCircleProps{Label: "a", Palette: 99}),
+		"switch":         Switch(CheckboxProps{ID: "a", Name: "a", Label: "a", Palette: 99}),
+		"toast":          Toast(ToastProps{Region: "t", Palette: 99}),
 		"palette":        Button(ButtonProps{Palette: 99}),
 		"danger palette": Button(ButtonProps{Variant: Danger, Palette: PaletteSuccess}),
 		"badge look":     Badge(BadgeProps{Appearance: 9}),

@@ -31,6 +31,8 @@ type ListboxProps struct {
 	Class string
 	// Attrs adds attributes to the select.
 	Attrs templ.Attributes
+	// ControlSize is the size of the text and of each option; Size counts them.
+	ControlSize Size
 }
 
 func (p ListboxProps) field() formField { return formField{p.ID, p.Name, p.Label, p.Help, p.Error} }
@@ -38,7 +40,7 @@ func (p ListboxProps) field() formField { return formField{p.ID, p.Name, p.Label
 func (p ListboxProps) selected(value string) bool { return slices.Contains(p.Values, value) }
 
 func (p ListboxProps) selectAttributes() templ.Attributes {
-	attrs := p.field().control("gosh-input gosh-list-select", p.Attrs, p.Required, p.Disabled)
+	attrs := p.field().control("gosh-input gosh-list-select "+controlSizes[p.ControlSize], p.Attrs, p.Required, p.Disabled)
 	size := p.Size
 	if size == 0 {
 		size = 5
@@ -57,6 +59,9 @@ func (p ListboxProps) selectAttributes() templ.Attributes {
 // Listbox renders a native select that shows several options at once. To choose
 // one from a closed list use SelectField.
 func Listbox(props ListboxProps) templ.Component {
+	if err := checkKnown("size", props.ControlSize, controlSizes); err != nil {
+		return validated("Listbox", err, nil)
+	}
 	errs := []error{
 		props.field().validate(props.Attrs, "id", "name", "size", "multiple", "required", "disabled", "aria-invalid", "aria-describedby", "x-bind"),
 		checkOptions(props.Options, ""),

@@ -167,12 +167,15 @@ type CheckboxProps struct {
 	Class string
 	// Attrs adds attributes to the input.
 	Attrs templ.Attributes
+	// Palette colors it instead of the primary color.
+	Palette Palette
 }
 
 func (p CheckboxProps) field() formField { return formField{p.ID, p.Name, p.Label, p.Help, p.Error} }
 
 func (p CheckboxProps) validate() error {
 	return errors.Join(
+		checkKnown("palette", p.Palette, palettes),
 		checkValidation(p.ValidateURL, p.Attrs),
 		p.field().validate(p.Attrs,
 			"id", "name", "type", "role", "value", "checked", "required", "disabled", "aria-invalid", "aria-describedby"),
@@ -180,7 +183,7 @@ func (p CheckboxProps) validate() error {
 }
 
 func (p CheckboxProps) inputAttributes(base, role string) templ.Attributes {
-	attrs := p.field().control(base, p.Attrs, p.Required, p.Disabled)
+	attrs := p.field().control(base+" "+accentClasses[p.Palette], p.Attrs, p.Required, p.Disabled)
 	attrs["type"] = "checkbox"
 	if role != "" {
 		attrs["role"] = role

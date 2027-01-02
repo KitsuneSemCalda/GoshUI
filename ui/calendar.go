@@ -222,6 +222,8 @@ type DatePickerProps struct {
 	Class string
 	// Attrs adds attributes to the input.
 	Attrs templ.Attributes
+	// Size is that of the control.
+	Size Size
 }
 
 func (p DatePickerProps) field() formField {
@@ -240,7 +242,7 @@ func (p DatePickerProps) wrapperAttributes() templ.Attributes {
 }
 
 func (p DatePickerProps) inputAttributes() templ.Attributes {
-	attrs := p.field().control("gosh-input", p.Attrs, p.Required, p.Disabled)
+	attrs := p.field().control("gosh-input "+controlSizes[p.Size], p.Attrs, p.Required, p.Disabled)
 	attrs["type"] = "date"
 	for name, value := range map[string]string{"value": formatDay(p.Value), "min": formatDay(p.Min), "max": formatDay(p.Max)} {
 		if value != "" {
@@ -256,7 +258,7 @@ func (p DatePickerProps) inputAttributes() templ.Attributes {
 
 func (p DatePickerProps) trigger() ButtonProps {
 	return ButtonProps{
-		Variant: Outline, Disabled: p.Disabled, IconLabel: orDefault(p.OpenLabel, "Open calendar"),
+		Variant: Outline, Size: p.Size, Disabled: p.Disabled, IconLabel: orDefault(p.OpenLabel, "Open calendar"),
 		Attrs: templ.Attributes{"hidden": true, "x-bind": "trigger"},
 	}
 }
@@ -264,6 +266,9 @@ func (p DatePickerProps) trigger() ButtonProps {
 // DatePicker renders a native date input and, with CalendarURL, a calendar of
 // the server to choose from.
 func DatePicker(props DatePickerProps) templ.Component {
+	if err := checkKnown("size", props.Size, controlSizes); err != nil {
+		return validated("DatePicker", err, nil)
+	}
 	err := errors.Join(
 		props.field().validate(props.Attrs, "id", "name", "type", "value", "min", "max",
 			"required", "disabled", "aria-invalid", "aria-describedby", "x-ref"),

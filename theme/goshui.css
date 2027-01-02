@@ -663,6 +663,37 @@
     display: none;
   }
 
+  /* The color of a Palette for what the styles draw. */
+  .gosh-accent-primary {
+    --gosh-accent: var(--gosh-color-primary);
+    --gosh-on-accent: var(--gosh-color-on-primary);
+  }
+
+  .gosh-accent-neutral {
+    --gosh-accent: var(--gosh-color-foreground);
+    --gosh-on-accent: var(--gosh-color-background);
+  }
+
+  .gosh-accent-danger {
+    --gosh-accent: var(--gosh-color-danger);
+    --gosh-on-accent: var(--gosh-color-on-danger);
+  }
+
+  .gosh-accent-success {
+    --gosh-accent: var(--gosh-color-success);
+    --gosh-on-accent: var(--gosh-color-on-success);
+  }
+
+  .gosh-accent-warning {
+    --gosh-accent: var(--gosh-color-warning);
+    --gosh-on-accent: var(--gosh-color-on-warning);
+  }
+
+  .gosh-accent-info {
+    --gosh-accent: var(--gosh-color-info);
+    --gosh-on-accent: var(--gosh-color-on-info);
+  }
+
   .gosh-progress {
     appearance: none;
     width: 100%;
@@ -677,11 +708,11 @@
     }
 
     &::-webkit-progress-value {
-      background-color: var(--gosh-color-primary);
+      background-color: var(--gosh-accent, var(--gosh-color-primary));
     }
 
     &::-moz-progress-bar {
-      background-color: var(--gosh-color-primary);
+      background-color: var(--gosh-accent, var(--gosh-color-primary));
     }
   }
 
@@ -787,7 +818,7 @@
   }
 
   .gosh-ring-value {
-    stroke: var(--gosh-color-primary);
+    stroke: var(--gosh-accent, var(--gosh-color-primary));
 
     @media (forced-colors: active) {
       stroke: Highlight;
@@ -832,7 +863,7 @@
     width: 1.125rem;
     height: 1.125rem;
     flex-shrink: 0;
-    accent-color: var(--gosh-color-primary);
+    accent-color: var(--gosh-accent, var(--gosh-color-primary));
 
     &:disabled {
       cursor: not-allowed;
@@ -863,13 +894,13 @@
     }
 
     &:checked {
-      border-color: var(--gosh-color-primary);
-      background-color: var(--gosh-color-primary);
+      border-color: var(--gosh-accent, var(--gosh-color-primary));
+      background-color: var(--gosh-accent, var(--gosh-color-primary));
     }
 
     &:checked::before {
       translate: 1rem;
-      background-color: var(--gosh-color-on-primary);
+      background-color: var(--gosh-on-accent, var(--gosh-color-on-primary));
     }
 
     &:disabled {

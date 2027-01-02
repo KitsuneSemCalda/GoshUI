@@ -506,6 +506,9 @@ templ recipes() {
 			}
 		}
 		@ui.Spinner(ui.SpinnerProps{Size: ui.SizeLg, Label: "Working"})
+		@ui.Switch(ui.CheckboxProps{ID: "live", Name: "live", Label: "Live mode", Checked: true, Palette: ui.PaletteDanger})
+		@ui.Progress(ui.ProgressProps{Label: "Quota", Value: 80, Palette: ui.PaletteWarning})
+		@ui.PinInput(ui.PinInputProps{ID: "big-code", Name: "big-code", Label: "Big code", Size: ui.SizeLg})
 		@ui.InputField(ui.InputFieldProps{ID: "compact", Name: "compact", Label: "Compact", Size: ui.SizeSm})
 		@ui.InputField(ui.InputFieldProps{ID: "roomy", Name: "roomy", Label: "Roomy", Size: ui.SizeLg})
 	</div>
