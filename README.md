@@ -61,9 +61,9 @@ make example   # http://127.0.0.1:8080
 
 | Area | Components |
 | --- | --- |
-| Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Center`, `Wrap`, `AspectRatio`, `Image`, `VisuallyHidden`, `SimpleGrid`, `Float`, `Sticky`, `Bleed` |
-| Typography | `Heading`, `Text`, `Link`, `ButtonLink`, `Blockquote`, `Highlight`, `Icon`, `LinkBox`, `LinkOverlay`, `Prose` |
-| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Field`, `Checkbox`, `Switch`, `RadioGroup`, `RadioCards`, `CheckboxGroup`, `CheckboxCards`, `Fieldset`, `Listbox`, `RangeSliderField`, `AngleSliderField`, `MultiCombobox`, `Calendar`, `DatePicker`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm`, `Toggle`, `ToggleGroup`, `ColorPicker`, `SignaturePad` |
+| Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Center`, `Wrap`, `AspectRatio`, `Image`, `VisuallyHidden`, `SimpleGrid`, `Float`, `Sticky`, `Bleed`, `Flex`, `Theme` |
+| Typography | `Heading`, `Text`, `Link`, `ButtonLink`, `Blockquote`, `Highlight`, `Icon`, `LinkBox`, `LinkOverlay`, `Prose`, `Mark`, `Em` |
+| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Field`, `Checkbox`, `Switch`, `RadioGroup`, `RadioCards`, `CheckboxGroup`, `CheckboxCards`, `Fieldset`, `Listbox`, `RangeSliderField`, `AngleSliderField`, `MultiCombobox`, `Calendar`, `DatePicker`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm`, `Toggle`, `ToggleGroup`, `ColorPicker`, `SignaturePad`, `CascadeSelect`, `Checkmark`, `Radiomark` |
 | Panels | `Carousel`, `ScrollArea`, `ScrollMore`, `Splitter`, `ColorSwatch`, `HoverCard`, `ToggleTip`, `ActionBar`, `TreeView`, `TreeNodes` |
 | Feedback | `Alert`, `Badge`, `StatusDot`, `Spinner`, `Progress`, `ProgressCircle`, `ToastRegion`, `Toast` |
 | App shell | `SkipNav`, `IconButton`, `CloseButton`, `ButtonGroup`, `Navbar`, `Sidebar`, `ColorModeButton`, `DownloadButton` |
@@ -107,7 +107,7 @@ A drawer is a `Dialog` with a `Placement`: `PlacementStart`, `PlacementEnd` or `
 
 Override the `--gosh-color-*` properties in your own `:root` rule to apply a brand. The light theme is the default. Set `data-theme="dark"` on `<html>` for the dark one, or `data-theme="system"` to follow the operating system. Override dark colors in `:root[data-theme="dark"]`.
 
-`Palette`, `Appearance` and `Size` give components one scale of colors and sizes: see [theming](docs/theming.md).
+`TextStyle` and `Surface` name roles of text and looks of blocks, and `Theme` themes a part of a page. `Palette`, `Appearance` and `Size` give components one scale of colors and sizes: see [theming](docs/theming.md).
 
 ## Toasts
 
@@ -144,6 +144,9 @@ The zero value of each option keeps the component plain.
 | --- | --- | --- | --- |
 | `InputField` | `Prefix`, `Suffix`, `Action` | Joins texts or a button to the input | HTML |
 | `SelectField` | `Styled` | Themes the list of options | CSS |
+| `CascadeSelect` | `Source` | Loads the next level on the server | HTMX |
+| `Text`, `Heading` | `Style` | Sizes text by its role | CSS |
+| `Box`, `LinkBox` | `Surface` | Background, outline or shadow | CSS |
 | `FileField` | `Dropzone` | A large area to drop files on | Alpine |
 | `Toggle`, `ToggleGroup`, `ColorPicker` | `ValidateURL` | Posts a changed value | HTMX |
 | `SignaturePad` | `Typed` | Types a name instead of drawing | HTML |
@@ -194,7 +197,7 @@ The zero value of each option keeps the component plain.
 
 When a `Source` fails, `Dialog`, `Popover`, `Disclosure`, `Accordion` and `Tabs` announce it with the text of `LoadError`. A `Combobox` announces `EmptyLabel` when nothing matches, and keeps a form from sending text that chose no option, with `ChoiceError`.
 
-`Tour`, `FloatingPanel`, `SignaturePad`, `ColorModeButton`, `Timer`, `Tabs`, `Menu`, `Combobox`, `MultiCombobox`, `RangeSliderField`, `AngleSliderField`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `EditableForm` and an `Avatar` with a picture always use Alpine. `Calendar`, `TreeView`, `ActionBar`, `Carousel`, `Splitter` and `HoverCard` use Alpine too, and stay usable without it, except for resizing a `Splitter`. `Editable` needs HTMX. Layout and typography are only HTML and Tailwind.
+`Tour`, `FloatingPanel`, `SignaturePad`, `ColorModeButton`, `Timer`, `Tabs`, `Menu`, `Combobox`, `MultiCombobox`, `RangeSliderField`, `AngleSliderField`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `EditableForm`, a `CascadeSelect` without a `Source` and an `Avatar` with a picture always use Alpine. `Calendar`, `TreeView`, `ActionBar`, `Carousel`, `Splitter` and `HoverCard` use Alpine too, and stay usable without it, except for resizing a `Splitter`. `Editable` needs HTMX. Layout and typography are only HTML and Tailwind.
 
 ## Uploads
 

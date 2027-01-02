@@ -127,3 +127,33 @@ Styles long text written in plain HTML. It does not sanitize: never put HTML fro
 	</ul>
 }
 ```
+
+## Text styles
+
+<img src="images/text-styles.png" alt="Text styles" width="480">
+
+`Style` gives a `Text` or `Heading` the size, weight and line height of a role: `TextStyleDisplay`, `TextStyleTitle`, `TextStyleSubtitle`, `TextStyleBody`, `TextStyleCaption` or `TextStyleOverline`. A `Text` takes either `Size` or `Style`.
+
+```templ
+@ui.Text(ui.TextProps{Style: ui.TextStyleOverline}) {
+	Billing
+}
+@ui.Heading(ui.HeadingProps{Level: ui.H1, Style: ui.TextStyleDisplay}) {
+	Invoices
+}
+```
+
+## Mark and Em
+
+<img src="images/mark.png" alt="Mark and Em" width="480">
+
+`Mark` highlights text that is relevant here and `Em` gives it stress emphasis. To mark the matches of a search, use `Highlight`. In running text, templ drops the spaces around a component: write them as `{ " " }`.
+
+```templ
+@ui.Mark(ui.SlotProps{}) {
+	Due today
+}
+@ui.Em(ui.SlotProps{}) {
+	not
+}
+```

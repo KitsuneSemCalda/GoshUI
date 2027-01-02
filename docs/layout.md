@@ -8,7 +8,7 @@ Plain HTML and Tailwind, except `ScrollArea` with `NextURL`, which uses HTMX, an
 
 <img src="images/box.png" alt="Box" width="480">
 
-A single element with no styling of its own. `As` picks the element.
+A single element, with no styling unless it has a [`Surface`](#surfaces). `As` picks the element.
 
 ```templ
 @ui.Box(ui.BoxProps{As: ui.AsSection, Class: "rounded-md bg-surface p-4"}) {
@@ -230,5 +230,29 @@ Reaches past the side padding of its parent. `Size` is that padding.
 		<div>From edge to edge</div>
 	}
 	<p>Text keeps the padding of the card.</p>
+}
+```
+
+## Flex
+
+<img src="images/flex.png" alt="Flex" width="480">
+
+A flexbox row that can wrap (`Wrap`), turn into a column (`Column`), reverse (`Reverse`) or sit in a line of text (`Inline`). It has the `Gap`, `Align` and `Justify` of `Stack`.
+
+```templ
+@ui.Flex(ui.FlexProps{Wrap: true, Justify: ui.JustifyBetween}) {
+	...
+}
+```
+
+## Surfaces
+
+<img src="images/surfaces.png" alt="Surfaces" width="480">
+
+The `Surface` of a `Box` or `LinkBox` gives it a background, outline or shadow: `SurfaceSubtle`, `SurfaceOutline`, `SurfaceRaised` or `SurfaceSolid`.
+
+```templ
+@ui.Box(ui.BoxProps{Surface: ui.SurfaceRaised}) {
+	Total due
 }
 ```

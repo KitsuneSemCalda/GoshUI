@@ -963,3 +963,89 @@ templ shotSizes() {
 		</div>
 	}
 }
+
+templ shotCascadeSelect() {
+	@ui.CascadeSelect(ui.CascadeSelectProps{ID: "place", Name: "place", Label: "Place", Levels: []string{"Country", "City"}, Values: []string{"br", "recife"}, Options: []ui.CascadeOption{{Value: "br", Label: "Brazil", Children: []ui.CascadeOption{{Value: "recife", Label: "Recife"}}}}})
+}
+
+templ shotCheckmark() {
+	<div class="flex items-center gap-3">
+		@ui.Checkmark(ui.SelectionMarkProps{})
+		@ui.Checkmark(ui.SelectionMarkProps{Checked: true})
+		@ui.Checkmark(ui.SelectionMarkProps{Indeterminate: true})
+		@ui.Radiomark(ui.SelectionMarkProps{})
+		@ui.Radiomark(ui.SelectionMarkProps{Checked: true})
+		@ui.Checkmark(ui.SelectionMarkProps{Checked: true, Palette: ui.PaletteSuccess, Size: ui.SizeLg})
+	</div>
+}
+
+templ shotTextStyles() {
+	@textStyle(ui.TextStyleOverline, "Overline")
+	@textStyle(ui.TextStyleDisplay, "Display")
+	@textStyle(ui.TextStyleTitle, "Title")
+	@textStyle(ui.TextStyleSubtitle, "Subtitle")
+	@textStyle(ui.TextStyleBody, "Body")
+	@textStyle(ui.TextStyleCaption, "Caption")
+}
+
+templ textStyle(style ui.TextStyle, name string) {
+	@ui.Text(ui.TextProps{Style: style}) {
+		{ name }
+	}
+}
+
+templ shotMark() {
+	<p>
+		The invoice is
+		{ " " }
+		@ui.Mark(ui.SlotProps{}) {
+			due today
+		}
+		{ " " }
+		and was
+		{ " " }
+		@ui.Em(ui.SlotProps{}) {
+			not
+		}
+		{ " " }
+		paid.
+	</p>
+}
+
+templ shotFlex() {
+	@ui.Flex(ui.FlexProps{Wrap: true, Justify: ui.JustifyBetween, Align: ui.AlignCenter}) {
+		for _, name := range []string{"One", "Two", "Three"} {
+			@ui.Box(ui.BoxProps{Surface: ui.SurfaceSubtle}) {
+				{ name }
+			}
+		}
+	}
+}
+
+templ shotSurfaces() {
+	@ui.Box(ui.BoxProps{Surface: ui.SurfaceSubtle}) {
+		Subtle
+	}
+	@ui.Box(ui.BoxProps{Surface: ui.SurfaceOutline}) {
+		Outline
+	}
+	@ui.Box(ui.BoxProps{Surface: ui.SurfaceRaised}) {
+		Raised
+	}
+	@ui.Box(ui.BoxProps{Surface: ui.SurfaceSolid}) {
+		Solid
+	}
+}
+
+templ shotTheme() {
+	@ui.Theme(ui.ThemeProps{Mode: ui.ThemeDark, Class: "rounded-md p-4"}) {
+		@ui.Stack(ui.StackProps{}) {
+			@ui.Text(ui.TextProps{Style: ui.TextStyleSubtitle}) {
+				Dark part of a light page
+			}
+			@ui.Button(ui.ButtonProps{Class: "self-start"}) {
+				Continue
+			}
+		}
+	}
+}

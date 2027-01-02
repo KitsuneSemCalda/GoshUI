@@ -91,6 +91,11 @@ func New(apiURL string, css []byte) http.Handler {
 	mux.HandleFunc("GET /activity", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, activity())
 	})
+	mux.HandleFunc("GET /places", func(w http.ResponseWriter, r *http.Request) {
+		r.ParseForm()
+		// Choices that no longer follow from those above are dropped.
+		render(w, r, destination(ui.CascadePath(places(), r.Form["destination"])))
+	})
 	mux.HandleFunc("GET /cities", func(w http.ResponseWriter, r *http.Request) {
 		var found []ui.Option
 		query := strings.ToLower(r.FormValue("city-query"))

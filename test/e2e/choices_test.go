@@ -66,5 +66,5 @@ func TestIndicators(t *testing.T) {
 	check(t, expect.Locator(ring).ToContainText("100%"))
 	check(t, expect.Locator(page.GetByRole("progressbar", playwright.PageGetByRoleOptions{Name: "Sync"})).ToHaveAttribute("value", "100"))
 	check(t, expect.Locator(page.Locator(".gosh-status")).ToHaveText("Online", playwright.LocatorAssertionsToHaveTextOptions{Timeout: playwright.Float(8000)}))
-	check(t, expect.Locator(page.Locator("mark")).ToHaveText("Rio"))
+	check(t, expect.Locator(page.Locator("mark").Filter(playwright.LocatorFilterOptions{HasText: "Rio"})).ToHaveText("Rio"))
 }

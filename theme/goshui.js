@@ -405,6 +405,49 @@
   };
 
   // RangeSliderField. The two inputs are the state; neither passes the other.
+  // CascadeSelect without a Source. Every level is in the page; only those of
+  // the chosen path are shown, and the others are disabled so as not to be sent.
+  const cascade = () => {
+    let form = null;
+    let reset = null;
+    return {
+      init() {
+        form = this.$el.closest("form");
+        // The browser restores the values after the event.
+        reset = () => setTimeout(() => this.sync());
+        form?.addEventListener("reset", reset);
+        this.$nextTick(() => this.sync());
+      },
+      destroy() {
+        form?.removeEventListener("reset", reset);
+      },
+      sync() {
+        const levels = new Map(
+          [...this.$root.querySelectorAll("[data-gosh-level]")].map((level) => [level.dataset.goshLevel, level]),
+        );
+        const path = new Set();
+        let key = "0";
+        while (levels.has(key)) {
+          path.add(key);
+          const select = levels.get(key).querySelector("select");
+          key = select.selectedOptions[0]?.dataset.goshChild;
+        }
+        for (const [name, level] of levels) {
+          const shown = path.has(name);
+          const select = level.querySelector("select");
+          level.hidden = !shown;
+          select.disabled = !shown;
+          if (!shown) select.selectedIndex = 0;
+        }
+      },
+      root: {
+        "@change"() {
+          this.sync();
+        },
+      },
+    };
+  };
+
   const range = () => ({
     low: "",
     high: "",
@@ -1547,6 +1590,7 @@
     window.Alpine.data("goshChart", chart);
     window.Alpine.data("goshMultiCombobox", multiCombobox);
     window.Alpine.data("goshRange", range);
+    window.Alpine.data("goshCascade", cascade);
     window.Alpine.data("goshAngle", angle);
     window.Alpine.data("goshStrength", strength);
     window.Alpine.data("goshImage", image);

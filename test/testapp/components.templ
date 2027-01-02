@@ -468,6 +468,7 @@ templ wider(sort string) {
 	}
 	@ui.SelectField(ui.SelectFieldProps{ID: "plan", Name: "plan", Label: "Plan", Styled: true, Options: []ui.Option{{Value: "free", Label: "Free"}, {Value: "pro", Label: "Pro"}}})
 	@meeting(ui.FieldProps{ID: "meeting", Name: "meeting", Label: "Meeting time", Help: "Local time", ValidateURL: "/meeting"})
+	@styled()
 	@ui.DonutChart(ui.DonutChartProps{Label: "Storage", Points: []ui.ChartPoint{{Label: "Photos", Value: 3}, {Label: "Documents", Value: 1}}})
 	@traffic(false)
 	@ui.ScatterChart(ui.ScatterChartProps{ID: "sizes", Label: "Sizes", XLabel: "Height", YLabel: "Weight", Toggle: true, Series: []ui.ScatterSeries{{Name: "Cats", Points: []ui.XY{{X: 24, Y: 4}, {X: 28, Y: 6}}}, {Name: "Dogs", Points: []ui.XY{{X: 40, Y: 12}, {X: 60, Y: 30}}}}})
@@ -670,4 +671,39 @@ templ saved() {
 // Source.
 templ traffic(updated bool) {
 	@ui.LineChart(trafficProps(updated))
+}
+
+// styled shows the text styles, surfaces, themes, marks and cascading selects.
+templ styled() {
+	@ui.Theme(ui.ThemeProps{Mode: ui.ThemeDark, Attrs: templ.Attributes{"id": "night"}}) {
+		@ui.Text(ui.TextProps{Style: ui.TextStyleOverline}) {
+			Night shift
+		}
+		@ui.Box(ui.BoxProps{Surface: ui.SurfaceSubtle, Attrs: templ.Attributes{"id": "night-panel"}}) {
+			@ui.Flex(ui.FlexProps{Wrap: true, Align: ui.AlignCenter}) {
+				@ui.Button(ui.ButtonProps{}) {
+					Clock in
+				}
+				@ui.Checkmark(ui.SelectionMarkProps{Checked: true, Attrs: templ.Attributes{"id": "ticked"}})
+				@ui.Radiomark(ui.SelectionMarkProps{Attrs: templ.Attributes{"id": "unpicked"}})
+				<span>
+					@ui.Mark(ui.SlotProps{}) {
+						Bring
+					}
+					@ui.Em(ui.SlotProps{}) {
+						your badge
+					}
+				</span>
+			}
+		}
+	}
+	<form id="places-form">
+		@ui.CascadeSelect(originProps())
+		@destination(nil)
+		<button type="reset">Reset places</button>
+	</form>
+}
+
+templ destination(values []string) {
+	@ui.CascadeSelect(destinationProps(values))
 }

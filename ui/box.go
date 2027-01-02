@@ -37,6 +37,8 @@ var elements = map[Element]bool{
 // BoxProps configures a Box.
 type BoxProps struct {
 	As Element
+	// Surface gives the element a background, outline or elevation.
+	Surface Surface
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	// Attrs adds HTML attributes, such as id, hx-*, x-* and aria-*.
@@ -51,17 +53,17 @@ func (p BoxProps) attributes() templ.Attributes {
 	}
 	extra, _ := attrs["class"].(string)
 	delete(attrs, "class")
-	if merged := class.Merge(extra, p.Class); merged != "" {
+	if merged := class.Merge(surfaceClasses[p.Surface], extra, p.Class); merged != "" {
 		attrs["class"] = merged
 	}
 	return attrs
 }
 
 func (p BoxProps) validate() error {
-	return errors.Join(checkKnown("element", p.As, elements), checkClass(p.Attrs))
+	return errors.Join(checkKnown("element", p.As, elements), checkKnown("surface", p.Surface, surfaceClasses), checkClass(p.Attrs))
 }
 
-// Box renders a single element with no styling of its own.
+// Box renders a single element, with no styling unless a Surface is set.
 func Box(props BoxProps) templ.Component {
 	return validated("Box", props.validate(), box(props))
 }

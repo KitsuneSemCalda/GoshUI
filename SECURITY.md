@@ -30,6 +30,7 @@ GoshUI runs on the presentation server of a Gosh application, between the browse
 | Signatures | Check what a `SignaturePad` sends with `ui.ValidateSignature`. Limit the length of a typed name |
 | Bulk actions | The values of `SelectCell` come from the browser. Check that the user may act on each one |
 | Downloads | `DownloadButton` only links. Check that the user may have the file |
+| Cascading choices | Check what a `CascadeSelect` sends with `ui.ValidateCascade` |
 | Timers | A `Timer` only displays. Enforce deadlines on the server |
 | Uploads | `upload.Files` checks size and number. The logic API checks the content and chooses the file name |
 

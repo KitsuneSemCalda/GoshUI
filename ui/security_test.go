@@ -36,6 +36,7 @@ func TestUserTextIsEscaped(t *testing.T) {
 		"sparkline":  Sparkline(SparklineProps{Label: attack, Values: []float64{1, 2}, Format: NumberFormat{Suffix: attack}}),
 		"bars":       BarChart(BarChartProps{Label: attack, Points: []ChartPoint{{Label: attack, Value: 1}}, Format: NumberFormat{Prefix: attack}}),
 		"pie":        PieChart(DonutChartProps{Label: attack, Points: []ChartPoint{{Label: attack, Value: 1}}, Format: NumberFormat{Prefix: attack}}),
+		"cascade":    CascadeSelect(CascadeSelectProps{ID: "a", Name: attack, Label: attack, Levels: []string{attack, attack}, Options: []CascadeOption{{Value: attack, Label: attack, Children: []CascadeOption{{Value: attack, Label: attack}}}}, Values: []string{attack, attack}, Placeholder: attack, Help: attack, Error: attack, Source: attack}),
 		"glyph":      Icon(IconProps{Label: attack, ViewBox: attack}),
 		"field":      Field(FieldProps{ID: "a", Name: attack, Label: attack, Help: attack, Error: attack}),
 		"styled":     SelectField(SelectFieldProps{ID: "a", Name: attack, Label: attack, Options: options, Placeholder: attack, Styled: true}),

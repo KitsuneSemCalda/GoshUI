@@ -73,4 +73,31 @@ Keep controls at least 1.5rem tall, so that they are easy to hit.
 
 ## Other tokens
 
-Spacing (`--gosh-space-*`), type (`--gosh-font-*`, `--gosh-text-*`), radius (`--gosh-radius-*`), shadows (`--gosh-shadow-*`), motion (`--gosh-motion-*`, `--gosh-ease-standard`), focus (`--gosh-focus-*`) and layers (`--gosh-layer-*`). Breakpoints are in `@theme`, since media queries cannot read properties.
+Spacing (`--gosh-space-*`), type (`--gosh-font-*`, `--gosh-text-*`, `--gosh-leading-*`), radius (`--gosh-radius-*`), shadows (`--gosh-shadow-*`), motion (`--gosh-motion-*`, `--gosh-ease-standard`), focus (`--gosh-focus-*`) and layers (`--gosh-layer-*`). Breakpoints are in `@theme`, since media queries cannot read properties.
+
+## Theme of a part of the page
+
+<img src="images/theme.png" alt="A dark part of a light page" width="480">
+
+`Theme` shows its children in `ThemeLight` or `ThemeDark`, whatever the theme of the page.
+
+```templ
+@ui.Theme(ui.ThemeProps{Mode: ui.ThemeDark}) {
+	...
+}
+```
+
+A scope declares its colors again, so a brand set only in `:root` does not reach it. Repeat it for the scope:
+
+```css
+:root,
+.gosh-theme[data-theme="light"] {
+  --gosh-color-primary: #5b21b6;
+}
+
+:root[data-theme="dark"],
+.gosh-theme[data-theme="dark"] {
+  --gosh-color-primary: #c4b5fd;
+  --gosh-color-on-primary: #1e1b4b;
+}
+```

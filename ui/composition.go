@@ -73,7 +73,7 @@ func (p CheckboxGroupProps) toggleAttributes(i int, option Option) templ.Attribu
 // links and buttons inside stay above it.
 func LinkBox(props BoxProps) templ.Component {
 	attrs := styled(props.Attrs, props.Class, "gosh-link-box")
-	return validated("LinkBox", props.validate(), box(BoxProps{As: props.As, Attrs: attrs}))
+	return validated("LinkBox", props.validate(), box(BoxProps{As: props.As, Surface: props.Surface, Attrs: attrs}))
 }
 
 // LinkOverlay renders a link that can be clicked anywhere on the surrounding

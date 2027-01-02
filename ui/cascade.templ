@@ -1,0 +1,26 @@
+package ui
+
+templ cascadeSelect(props CascadeSelectProps) {
+	<fieldset { props.fieldsetAttributes()... }>
+		<legend class="gosh-label">{ props.Label }</legend>
+		for _, level := range props.levels() {
+			<div class="gosh-cascade-level" data-gosh-level={ level.key } hidden?={ !level.shown }>
+				<label class="gosh-label" for={ props.levelID(level) }>{ props.Levels[level.depth] }</label>
+				<select { props.selectAttributes(level)... }>
+					<option value="">{ orDefault(props.Placeholder, "Choose…") }</option>
+					for i, option := range level.options {
+						<option
+							value={ option.Value }
+							if key := props.childKey(level, i); key != "" {
+								data-gosh-child={ key }
+							}
+							selected?={ option.Value == level.selected }
+							disabled?={ option.Disabled }
+						>{ option.Label }</option>
+					}
+				</select>
+			</div>
+		}
+		@fieldMessages(props.field())
+	</fieldset>
+}

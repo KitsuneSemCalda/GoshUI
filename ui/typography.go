@@ -36,19 +36,29 @@ var headingSizes = map[HeadingLevel]string{
 // HeadingProps configures a Heading.
 type HeadingProps struct {
 	Level HeadingLevel
+	// Style replaces the size of the Level with that of a role of text.
+	Style TextStyle
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	Attrs templ.Attributes
 }
 
 func (p HeadingProps) attributes() templ.Attributes {
-	return styled(p.Attrs, p.Class, "gosh-heading", headingSizes[p.Level])
+	size := headingSizes[p.Level]
+	if p.Style != TextStyleNone {
+		size = textStyles[p.Style]
+	}
+	return styled(p.Attrs, p.Class, "gosh-heading", size)
 }
 
 // Heading renders h1 to h4. Choose the level by the page outline and change the
 // size with Class.
 func Heading(props HeadingProps) templ.Component {
-	err := errors.Join(checkKnown("level", props.Level, headingSizes), checkClass(props.Attrs))
+	err := errors.Join(
+		checkKnown("level", props.Level, headingSizes),
+		checkKnown("style", props.Style, textStyles),
+		checkClass(props.Attrs),
+	)
 	return validated("Heading", err, heading(props))
 }
 
@@ -97,13 +107,20 @@ type TextProps struct {
 	As   TextElement
 	Size TextSize
 	Tone Tone
+	// Style sets the size, weight and line height of a role of text. It cannot
+	// be used with Size.
+	Style TextStyle
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	Attrs templ.Attributes
 }
 
 func (p TextProps) attributes() templ.Attributes {
-	return styled(p.Attrs, p.Class, textSizes[p.Size], tones[p.Tone])
+	size := textSizes[p.Size]
+	if p.Style != TextStyleNone {
+		size = textStyles[p.Style]
+	}
+	return styled(p.Attrs, p.Class, size, tones[p.Tone])
 }
 
 // Text renders a paragraph or inline text.
@@ -112,6 +129,8 @@ func Text(props TextProps) templ.Component {
 		checkKnown("element", props.As, textElements),
 		checkKnown("size", props.Size, textSizes),
 		checkKnown("tone", props.Tone, tones),
+		checkKnown("style", props.Style, textStyles),
+		checkTextStyle(props),
 		checkClass(props.Attrs),
 	)
 	return validated("Text", err, text(props))

@@ -393,3 +393,34 @@ A signature drawn with a pointer (Alpine.js). The form sends the strokes of an S
 ```templ
 @ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", Value: "M40 140L80 60L110 150L150 90L200 130L260 80L300 120L380 100", Typed: true})
 ```
+
+## CascadeSelect
+
+<img src="images/cascade-select.png" alt="CascadeSelect" width="480">
+
+One native select per level of a tree, such as a country, its state and its city. `Levels` names each select. The form sends `Name` once per level, in order.
+
+Without a `Source` the whole tree is in the page and Alpine shows the levels, so keep it small. With a `Source`, HTMX asks for the field again when a level changes, and `Branch` marks the options whose children the server still has to load.
+
+```templ
+@ui.CascadeSelect(ui.CascadeSelectProps{ID: "place", Name: "place", Label: "Place", Levels: []string{"Country", "City"}, Options: places})
+```
+
+```go
+// The Source drops the choices that stopped following from those above.
+path := ui.CascadePath(places, r.Form["place"])
+
+// On submit, accept only a complete path of enabled options.
+err := ui.ValidateCascade(places, r.PostForm["place"])
+```
+
+## Checkmark and Radiomark
+
+<img src="images/checkmark.png" alt="Checkmark and Radiomark" width="480">
+
+The look of a checkbox or radio button, for an element of yours that is selectable, such as a row. They are hidden from screen readers: the element around them must say the state.
+
+```templ
+@ui.Checkmark(ui.SelectionMarkProps{Checked: true})
+@ui.Radiomark(ui.SelectionMarkProps{})
+```
