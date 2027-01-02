@@ -28,6 +28,24 @@ func ExampleBarList() {
 	// <figure class="gosh-bar-list"><figcaption class="gosh-label">Pages</figcaption><ul><li><a class="gosh-bar-name gosh-link underline" href="/">Home</a> <span class="gosh-bar-value">2</span> <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="1"></rect></svg></li></ul></figure>
 }
 
+func ExampleRangeSliderField() {
+	render(ui.RangeSliderField(ui.RangeSliderFieldProps{ID: "price", Name: "price", Label: "Price", Low: 20, High: 80}))
+	// Output:
+	// <fieldset class="flex flex-col gap-stack-xs" id="price-field"><legend class="gosh-label">Price</legend><div x-data="goshRange" class="flex flex-col gap-stack-xs"><div class="gosh-range"><svg class="gosh-range-track" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="gosh-range-rail" width="100" height="1"></rect><rect class="gosh-range-fill" x="20" width="60" height="1" x-ref="fill"></rect></svg><input aria-label="Minimum" class="gosh-range-input" id="price-low" max="100" min="0" name="price-low" step="1" type="range" value="20" x-bind="lowInput" x-ref="low"> <input aria-label="Maximum" class="gosh-range-input" id="price-high" max="100" min="0" name="price-high" step="1" type="range" value="80" x-bind="highInput" x-ref="high"></div><p class="flex justify-between gap-2 text-sm"><output for="price-low" x-text="low">20</output> <output for="price-high" x-text="high">80</output></p></div></fieldset>
+}
+
+func ExampleAngleSliderField() {
+	render(ui.AngleSliderField(ui.AngleSliderFieldProps{ID: "turn", Name: "turn", Label: "Rotation", Value: 90}))
+	// Output:
+	// <div class="flex flex-col gap-stack-xs" id="turn-field"><label class="gosh-label" for="turn">Rotation</label><div class="flex items-center gap-3" x-data="goshAngle"><svg class="gosh-dial" viewBox="0 0 36 36" aria-hidden="true" focusable="false" x-bind="dial"><circle cx="18" cy="18" r="16"></circle> <line x1="18" y1="18" x2="18" y2="5" transform="rotate(90 18 18)" x-ref="needle"></line></svg> <input class="gosh-slider" id="turn" max="359" min="0" name="turn" step="1" type="range" value="90" x-bind="input" x-ref="input"> <output class="min-w-10 text-sm" for="turn"><span x-text="value">90</span>&deg;</output></div></div>
+}
+
+func ExampleMultiCombobox() {
+	render(ui.MultiCombobox(ui.MultiComboboxProps{ID: "teams", Name: "teams", Label: "Teams", Options: []ui.Option{{Value: "web", Label: "Web"}}, Values: []string{"web"}}))
+	// Output:
+	// <div class="flex flex-col gap-stack-xs" data-name="teams" data-remove-label="Remove" id="teams-field" x-bind="root" x-data="goshMultiCombobox"><label class="gosh-label" for="teams">Teams</label><ul class="flex flex-wrap gap-2 empty:hidden" x-ref="chosen" aria-live="polite"><li class="gosh-tag"><span>Web</span> <input type="hidden" name="teams" value="web"> <button type="button" class="gosh-link gosh-close" aria-label="Remove Web" x-bind="remove" hidden>&times;</button></li></ul><template x-ref="template"><li class="gosh-tag"><span></span> <input type="hidden" name="teams" value=""> <button type="button" class="gosh-link gosh-close" aria-label="Remove " x-bind="remove" hidden>&times;</button></li></template><div class="gosh-combobox"><input aria-autocomplete="list" aria-controls="teams-list" aria-expanded="false" autocomplete="off" class="gosh-input" data-choice-error="Choose an option from the list." id="teams" name="teams-query" role="combobox" type="text" x-bind="input" x-ref="input"><ul x-ref="list" x-bind="list" role="listbox" class="gosh-listbox" id="teams-list" aria-label="Teams" hidden><li role="option" class="gosh-option" id="teams-list-0" data-value="web" aria-selected="false">Web</li></ul><p class="gosh-help text-muted" role="status" x-ref="status" data-text="No results" data-max-text="No more choices allowed."></p></div></div>
+}
+
 func ExampleBarSegment() {
 	render(ui.BarSegment(ui.BarSegmentProps{Label: "Sales", Points: points}))
 	// Output:

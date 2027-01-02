@@ -302,6 +302,225 @@
     },
   });
 
+  // MultiCombobox: a Combobox whose choices are the tags in the list.
+  const multiCombobox = () => {
+    const base = combobox();
+    // The tags as the server rendered them, for a form reset.
+    let initial = [];
+    return {
+      ...base,
+      init() {
+        base.init.call(this);
+        initial = [...this.$refs.chosen.children].map((item) => item.cloneNode(true));
+        this.$nextTick(() => this.validity());
+      },
+      values() {
+        return [...this.$refs.chosen.querySelectorAll("input")].map((input) => input.value);
+      },
+      // Chosen options leave the list.
+      filter(text) {
+        base.filter.call(this, text);
+        const chosen = this.values();
+        for (const o of this.options()) o.hidden ||= chosen.includes(o.dataset.value);
+        this.empty = this.options().every((o) => o.hidden);
+      },
+      reveal() {
+        this.filter();
+        this.open = true;
+      },
+      // The tags hold the value, not a single hidden input.
+      set() {},
+      block() {
+        this.validity();
+      },
+      validity() {
+        const input = this.$refs.input;
+        let error = input.value !== "" ? input.dataset.choiceError : "";
+        if (!error && !this.values().length) error = input.dataset.requiredError ?? "";
+        input.setCustomValidity(error);
+      },
+      changed() {
+        this.validity();
+        this.$refs.chosen.dispatchEvent(new CustomEvent("gosh:change", { bubbles: true }));
+      },
+      choose(option) {
+        const { max, removeLabel } = this.$refs.chosen.parentElement.dataset;
+        const value = option.dataset.value;
+        const label = option.textContent.trim();
+        if (this.values().includes(value)) return;
+        if (Number(max) && this.values().length >= Number(max)) {
+          const status = this.$refs.status;
+          status.textContent = status.dataset.maxText;
+          return;
+        }
+        const item = this.$refs.template.content.firstElementChild.cloneNode(true);
+        item.querySelector("span").textContent = label;
+        item.querySelector("input").value = value;
+        item.querySelector("button").setAttribute("aria-label", `${removeLabel} ${label}`);
+        this.$refs.chosen.append(item);
+        this.$refs.input.value = "";
+        this.activate(null);
+        this.filter("");
+        this.changed();
+      },
+      input: {
+        ...base.input,
+        "@keydown"(event) {
+          const last = this.$refs.chosen.lastElementChild;
+          if (event.key === "Backspace" && !this.$refs.input.value && last && !this.$refs.input.disabled) {
+            last.remove();
+            this.changed();
+            return;
+          }
+          base.input["@keydown"].call(this, event);
+        },
+        // Text that chose nothing is dropped.
+        "@focusout"() {
+          this.$refs.input.value = "";
+          this.validity();
+          this.close();
+        },
+      },
+      remove: {
+        ":hidden"() {
+          return false;
+        },
+        "@click"(event) {
+          // The input is found before the button leaves the component.
+          const input = this.$refs.input;
+          event.currentTarget.closest("li").remove();
+          input.focus();
+          this.close();
+          this.changed();
+        },
+      },
+      root: {
+        "@reset.window"(event) {
+          if (!event.target.contains(this.$refs.chosen)) return;
+          this.$refs.chosen.replaceChildren(...initial.map((item) => item.cloneNode(true)));
+          setTimeout(() => this.validity());
+        },
+      },
+    };
+  };
+
+  // RangeSliderField. The two inputs are the state; neither passes the other.
+  const range = () => ({
+    low: "",
+    high: "",
+    init() {
+      this.$nextTick(() => this.draw());
+    },
+    draw() {
+      const { low, high, fill } = this.$refs;
+      const min = Number(low.min);
+      const max = Number(low.max);
+      this.low = low.value;
+      this.high = high.value;
+      fill.setAttribute("x", ((low.value - min) / (max - min)) * 100);
+      fill.setAttribute("width", ((high.value - low.value) / (max - min)) * 100);
+      low.toggleAttribute("data-gosh-top", Number(low.value) > (min + max) / 2);
+    },
+    lowInput: {
+      "@input"() {
+        const { low, high } = this.$refs;
+        if (Number(low.value) > Number(high.value)) low.value = high.value;
+        this.draw();
+      },
+    },
+    highInput: {
+      "@input"() {
+        const { low, high } = this.$refs;
+        if (Number(high.value) < Number(low.value)) high.value = low.value;
+        this.draw();
+      },
+    },
+  });
+
+  // AngleSliderField. The dial is a second way to move the range input.
+  const angle = () => ({
+    value: "",
+    dragging: false,
+    init() {
+      this.$nextTick(() => this.turn());
+    },
+    turn() {
+      this.value = this.$refs.input.value;
+      this.$refs.needle.setAttribute("transform", `rotate(${this.value} 18 18)`);
+    },
+    point(event, dial) {
+      const input = this.$refs.input;
+      const box = dial.getBoundingClientRect();
+      const x = event.clientX - (box.x + box.width / 2);
+      const y = event.clientY - (box.y + box.height / 2);
+      const degrees = (Math.atan2(x, -y) * 180) / Math.PI;
+      const step = Number(input.step);
+      let next = Math.round(((degrees + 360) % 360) / step) * step;
+      if (next >= 360) next = 0;
+      input.value = next;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    },
+    input: {
+      "@input"() {
+        this.turn();
+      },
+    },
+    dial: {
+      "@pointerdown"(event) {
+        if (this.$refs.input.disabled || event.button !== 0) return;
+        event.preventDefault();
+        this.dragging = this.$refs.input.value;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        this.$refs.input.focus();
+        this.point(event, event.currentTarget);
+      },
+      "@pointermove"(event) {
+        if (this.dragging !== false) this.point(event, event.currentTarget);
+      },
+      "@lostpointercapture"() {
+        if (this.dragging !== false && this.dragging !== this.$refs.input.value) {
+          this.$refs.input.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        this.dragging = false;
+      },
+    },
+  });
+
+  // InputField with Strength: a hint from the length and the kinds of character.
+  const strength = () => ({
+    used: false,
+    init() {
+      this.$nextTick(() => this.measure());
+    },
+    score(text) {
+      if (!text) return 0;
+      if (text.length < 8 || new Set(text).size < 5) return 1;
+      const kinds = [/\p{Ll}/u, /\p{Lu}/u, /\p{N}/u, /[^\p{L}\p{N}]/u].filter((kind) => kind.test(text)).length;
+      return Math.min(4, 1 + (text.length >= 12) + (text.length >= 16) + (kinds >= 3) + (kinds === 4 && text.length >= 12));
+    },
+    measure() {
+      const score = this.score(this.$root.querySelector("input").value);
+      const { meter, level } = this.$refs;
+      this.used = score > 0;
+      meter.value = score;
+      const text = score ? level.getAttribute(`data-levels-${score}`) : "";
+      if (level.textContent !== text) level.textContent = text;
+    },
+    root: {
+      "@input"() {
+        this.measure();
+      },
+      "@reset.window"(event) {
+        if (event.target.contains(this.$root)) setTimeout(() => this.measure());
+      },
+    },
+    result: {
+      ":hidden"() {
+        return !this.used;
+      },
+    },
+  });
+
   // Tooltip. CSS shows it; Escape hides it until the pointer or focus leaves.
   const tooltip = () => ({
     dismissed: false,
@@ -1326,6 +1545,10 @@
     window.Alpine.data("goshSplitter", splitter);
     window.Alpine.data("goshChecks", checks);
     window.Alpine.data("goshChart", chart);
+    window.Alpine.data("goshMultiCombobox", multiCombobox);
+    window.Alpine.data("goshRange", range);
+    window.Alpine.data("goshAngle", angle);
+    window.Alpine.data("goshStrength", strength);
     window.Alpine.data("goshImage", image);
     window.Alpine.data("goshPin", pin);
     window.Alpine.data("goshEditable", editable);

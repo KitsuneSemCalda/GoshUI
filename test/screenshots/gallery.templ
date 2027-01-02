@@ -745,6 +745,22 @@ templ shotDonutChart() {
 	@ui.DonutChart(ui.DonutChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 25}, {Label: "East", Value: 10}}})
 }
 
+templ shotRangeSlider() {
+	@ui.RangeSliderField(ui.RangeSliderFieldProps{ID: "price", Name: "price", Label: "Price", Low: 20, High: 70})
+}
+
+templ shotAngleSlider() {
+	@ui.AngleSliderField(ui.AngleSliderFieldProps{ID: "turn", Name: "turn", Label: "Rotation", Value: 135})
+}
+
+templ shotMultiCombobox() {
+	@ui.MultiCombobox(ui.MultiComboboxProps{ID: "teams", Name: "teams", Label: "Teams", Values: []string{"web", "data"}, Options: []ui.Option{{Value: "web", Label: "Web"}, {Value: "data", Label: "Data"}, {Value: "ops", Label: "Operations"}}})
+}
+
+templ shotPasswordStrength() {
+	@ui.InputField(ui.InputFieldProps{ID: "new-password", Name: "new-password", Label: "New password", Type: ui.InputPassword, Strength: true, Reveal: true})
+}
+
 templ shotLineChart() {
 	@ui.LineChart(ui.LineChartProps{ID: "traffic", Label: "Traffic", Toggle: true, Categories: []string{"Jan", "Feb", "Mar", "Apr"}, Series: []ui.ChartSeries{{Name: "Visits", Values: []float64{20, 45, 35, 60}}, {Name: "Orders", Values: []float64{5, 12, 18, 22}}}})
 }

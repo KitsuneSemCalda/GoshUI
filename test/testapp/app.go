@@ -149,6 +149,17 @@ func New(apiURL string, css []byte) http.Handler {
 	mux.HandleFunc("GET /members", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, sortable(r.URL.Query().Get("sort")))
 	})
+	mux.HandleFunc("GET /visits", func(w http.ResponseWriter, r *http.Request) {
+		var found []ui.Option
+		if r.FormValue("visit-query") != "" {
+			found = []ui.Option{{Value: "porto", Label: "Visit porto"}}
+		}
+		render(w, r, ui.ComboboxOptions("visit", found))
+	})
+	mux.HandleFunc("POST /visits/validate", func(w http.ResponseWriter, r *http.Request) {
+		r.ParseForm()
+		render(w, r, ui.MultiCombobox(visits(r.PostForm["visit"])))
+	})
 	mux.HandleFunc("GET /traffic", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, traffic(true))
 	})

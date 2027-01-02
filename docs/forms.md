@@ -149,6 +149,46 @@ A native range input that shows its value (Alpine.js).
 
 - `Min`, `Max` (default 100) and `Step` set the scale.
 
+## RangeSliderField
+
+<img src="images/range-slider.png" alt="RangeSliderField" width="480">
+
+Two native range inputs on one track. Each thumb is a slider for the keyboard, named by `LowLabel` and `HighLabel`. The values are sent as `Name-low` and `Name-high`. Alpine.js keeps them from crossing; check them on the server with `ui.ParseRange`. The thumbs take the pointer, not the track.
+
+```templ
+@ui.RangeSliderField(ui.RangeSliderFieldProps{ID: "price", Name: "price", Label: "Price", Low: 20, High: 70})
+```
+
+## AngleSliderField
+
+<img src="images/angle-slider.png" alt="AngleSliderField" width="480">
+
+An angle from 0 to 359 degrees: a native range input, and a dial that can be dragged (Alpine.js).
+
+```templ
+@ui.AngleSliderField(ui.AngleSliderFieldProps{ID: "turn", Name: "turn", Label: "Rotation", Value: 135, Step: 15})
+```
+
+## MultiCombobox
+
+<img src="images/multi-combobox.png" alt="MultiCombobox" width="480">
+
+A `Combobox` that keeps several choices, shown as tags and each sent under `Name`. Enter chooses, Backspace on an empty input removes the last, and `Max` limits them, announcing `MaxLabel` when a choice is refused. `Source` searches on the server and `ValidateURL` posts the choices on each change. It needs Alpine.js; check on the server that every value is allowed.
+
+```templ
+@ui.MultiCombobox(ui.MultiComboboxProps{ID: "teams", Name: "teams", Label: "Teams", Values: []string{"web"}, Options: []ui.Option{{Value: "web", Label: "Web"}, {Value: "data", Label: "Data"}}})
+```
+
+## Password strength
+
+<img src="images/password-strength.png" alt="Password strength" width="480">
+
+`Strength` adds a meter below a password, worked out in the browser (Alpine.js) from its length and kinds of character. The password is sent nowhere. It is a hint, not a rule: the server decides what it accepts. `StrengthLabel` and `StrengthLevels` translate it.
+
+```templ
+@ui.InputField(ui.InputFieldProps{ID: "password", Name: "password", Label: "New password", Type: ui.InputPassword, Strength: true, Reveal: true})
+```
+
 ## TagsField
 
 <img src="images/tags-field.png" alt="TagsField" width="480">

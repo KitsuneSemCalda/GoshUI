@@ -2,6 +2,7 @@ package ui
 
 import (
 	"errors"
+	"slices"
 	"strings"
 
 	"github.com/a-h/templ"
@@ -62,6 +63,15 @@ type InputFieldProps struct {
 	Reveal bool
 	// RevealLabel is the text of that button. It defaults to "Show password".
 	RevealLabel string
+	// Strength shows how hard a new password seems to guess, for
+	// InputPassword. It is a hint worked out in the browser, which sends the
+	// password nowhere: the server still decides what it accepts.
+	Strength bool
+	// StrengthLabel names the meter. It defaults to "Password strength".
+	StrengthLabel string
+	// StrengthLevels name its four levels, from the weakest. They default to
+	// "Weak", "Fair", "Good" and "Strong".
+	StrengthLevels []string
 	// Prefix and Suffix are short texts joined to the input, such as "https://"
 	// or "kg". They are read as part of its description.
 	Prefix, Suffix string
@@ -93,6 +103,14 @@ func (p InputFieldProps) validate() error {
 			errs = append(errs, errors.New("Reveal is only for InputPassword"))
 		}
 		errs = append(errs, checkReserved(p.Attrs, "x-bind"))
+	}
+	if p.Strength {
+		if p.Type != InputPassword {
+			errs = append(errs, errors.New("Strength is only for InputPassword"))
+		}
+		if p.StrengthLevels != nil && (len(p.StrengthLevels) != 4 || slices.Contains(p.StrengthLevels, "")) {
+			errs = append(errs, errors.New("StrengthLevels needs four names"))
+		}
 	}
 	if p.Type == InputPassword && p.Value != "" {
 		errs = append(errs, errors.New("Value must be empty for a password"))
@@ -136,4 +154,11 @@ func InputField(props InputFieldProps) templ.Component {
 		return validated("InputField", err, nil)
 	}
 	return validated("InputField", props.validate(), inputField(props))
+}
+
+func (p InputFieldProps) levels() []string {
+	if p.StrengthLevels == nil {
+		return []string{"Weak", "Fair", "Good", "Strong"}
+	}
+	return p.StrengthLevels
 }

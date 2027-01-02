@@ -35,6 +35,8 @@ type shot struct {
 	// Click and Focus are selectors acted on before the picture, and Wait one
 	// that has to show up after that.
 	Click, Focus, Wait string
+	// Type is typed into the first input before the picture.
+	Type string
 }
 
 func main() {
@@ -102,6 +104,11 @@ func take(browser playwright.Browser, url, out string, s shot) error {
 	}
 	if s.Click != "" {
 		if err := window.Locator(s.Click).First().Click(); err != nil {
+			return err
+		}
+	}
+	if s.Type != "" {
+		if err := window.Locator("input").First().Fill(s.Type); err != nil {
 			return err
 		}
 	}

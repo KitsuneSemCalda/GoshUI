@@ -63,7 +63,7 @@ make example   # http://127.0.0.1:8080
 | --- | --- |
 | Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Center`, `Wrap`, `AspectRatio`, `Image`, `VisuallyHidden`, `SimpleGrid`, `Float`, `Sticky`, `Bleed` |
 | Typography | `Heading`, `Text`, `Link`, `ButtonLink`, `Blockquote`, `Highlight`, `LinkBox`, `LinkOverlay`, `Prose` |
-| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup`, `RadioCards`, `CheckboxGroup`, `CheckboxCards`, `Fieldset`, `Listbox`, `Calendar`, `DatePicker`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm`, `Toggle`, `ToggleGroup`, `ColorPicker`, `SignaturePad` |
+| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup`, `RadioCards`, `CheckboxGroup`, `CheckboxCards`, `Fieldset`, `Listbox`, `RangeSliderField`, `AngleSliderField`, `MultiCombobox`, `Calendar`, `DatePicker`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm`, `Toggle`, `ToggleGroup`, `ColorPicker`, `SignaturePad` |
 | Panels | `Carousel`, `ScrollArea`, `ScrollMore`, `Splitter`, `ColorSwatch`, `HoverCard`, `ToggleTip`, `ActionBar`, `TreeView`, `TreeNodes` |
 | Feedback | `Alert`, `Badge`, `StatusDot`, `Spinner`, `Progress`, `ProgressCircle`, `ToastRegion`, `Toast` |
 | App shell | `SkipNav`, `IconButton`, `CloseButton`, `ButtonGroup`, `Navbar`, `Sidebar`, `ColorModeButton`, `DownloadButton` |
@@ -157,6 +157,9 @@ The zero value of each option keeps the component plain.
 | `Pagination` | `Target` | Replaces an element instead of the page | HTMX |
 | `Combobox` | `Source` | Searches on the server | HTMX, Alpine |
 | `InputField` | `Reveal` | Shows a password | Alpine |
+| `InputField` | `Strength` | Measures a new password | Alpine |
+| `RangeSliderField`, `AngleSliderField`, `MultiCombobox` | `ValidateURL` | Posts a changed value | HTMX |
+| `MultiCombobox` | `Source` | Searches on the server | HTMX, Alpine |
 | `TextareaField` | `MaxLength` | Counts characters | Alpine |
 | `FileField` | `MaxSize` | Rejects large files before sending | Alpine |
 | `Alert` | `Dismissible` | Can be closed | Alpine |
@@ -190,7 +193,7 @@ The zero value of each option keeps the component plain.
 
 When a `Source` fails, `Dialog`, `Popover`, `Disclosure`, `Accordion` and `Tabs` announce it with the text of `LoadError`. A `Combobox` announces `EmptyLabel` when nothing matches, and keeps a form from sending text that chose no option, with `ChoiceError`.
 
-`Tour`, `FloatingPanel`, `SignaturePad`, `ColorModeButton`, `Timer`, `Tabs`, `Menu`, `Combobox`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `EditableForm` and an `Avatar` with a picture always use Alpine. `Calendar`, `TreeView`, `ActionBar`, `Carousel`, `Splitter` and `HoverCard` use Alpine too, and stay usable without it, except for resizing a `Splitter`. `Editable` needs HTMX. Layout and typography are only HTML and Tailwind.
+`Tour`, `FloatingPanel`, `SignaturePad`, `ColorModeButton`, `Timer`, `Tabs`, `Menu`, `Combobox`, `MultiCombobox`, `RangeSliderField`, `AngleSliderField`, `Tooltip`, `Toast`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `EditableForm` and an `Avatar` with a picture always use Alpine. `Calendar`, `TreeView`, `ActionBar`, `Carousel`, `Splitter` and `HoverCard` use Alpine too, and stay usable without it, except for resizing a `Splitter`. `Editable` needs HTMX. Layout and typography are only HTML and Tailwind.
 
 ## Uploads
 

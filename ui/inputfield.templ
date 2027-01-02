@@ -3,16 +3,31 @@ package ui
 templ inputField(props InputFieldProps) {
 	<div { props.field().wrapper(props.Class)... }>
 		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
-		if props.Reveal {
-			<div class="flex flex-col gap-stack-xs" x-data="goshReveal">
-				@inputControl(props)
-				<button type="button" class={ buttonClass(Ghost, ButtonSm, "self-start") } aria-controls={ props.ID } aria-pressed="false" x-bind="toggle" hidden>{ orDefault(props.RevealLabel, "Show password") }</button>
+		if props.Strength {
+			<div class="flex flex-col gap-stack-xs" x-data="goshStrength" x-bind="root">
+				@revealControl(props)
+				<div class="flex flex-col gap-stack-xs" x-bind="result" hidden>
+					<meter class="gosh-meter" min="0" max="4" low="2" high="3" optimum="4" value="0" aria-label={ orDefault(props.StrengthLabel, "Password strength") } x-ref="meter"></meter>
+					<p class="gosh-help" role="status" x-ref="level" data-levels-1={ props.levels()[0] } data-levels-2={ props.levels()[1] } data-levels-3={ props.levels()[2] } data-levels-4={ props.levels()[3] }></p>
+				</div>
 			</div>
 		} else {
-			@inputControl(props)
+			@revealControl(props)
 		}
 		@fieldMessages(props.field())
 	</div>
+}
+
+// revealControl is the input, with the button of Reveal when it has one.
+templ revealControl(props InputFieldProps) {
+	if props.Reveal {
+		<div class="flex flex-col gap-stack-xs" x-data="goshReveal">
+			@inputControl(props)
+			<button type="button" class={ buttonClass(Ghost, ButtonSm, "self-start") } aria-controls={ props.ID } aria-pressed="false" x-bind="toggle" hidden>{ orDefault(props.RevealLabel, "Show password") }</button>
+		</div>
+	} else {
+		@inputControl(props)
+	}
 }
 
 // inputControl is the input, joined to its addons when it has any.

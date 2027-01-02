@@ -34,7 +34,7 @@ func TestNumberAndSlider(t *testing.T) {
 
 		volume := page.GetByLabel("Volume")
 		check(t, volume.Press("ArrowRight"))
-		check(t, expect.Locator(page.Locator("output")).ToHaveText("51"))
+		check(t, expect.Locator(page.Locator("output[for=volume]")).ToHaveText("51"))
 	})
 }
 

@@ -414,6 +414,20 @@ templ newer() {
 	@ui.Timer(ui.TimerProps{ID: "break", Label: "Break", Duration: time.Second, Source: "/activity", StartLabel: "Start break", ResetLabel: "Reset break"})
 }
 
+func stackOptions() []ui.Option {
+	return []ui.Option{{Value: "go", Label: "Go"}, {Value: "templ", Label: "Templ"}, {Value: "htmx", Label: "HTMX"}}
+}
+
+// visits is the field that the server answers with, with its choices.
+func visits(values []string) ui.MultiComboboxProps {
+	props := ui.MultiComboboxProps{ID: "visit", Name: "visit", Label: "Visit", Source: "/visits", ValidateURL: "/visits/validate", Values: values}
+	for _, value := range values {
+		props.Options = append(props.Options, ui.Option{Value: value, Label: "Visit " + value})
+	}
+	props.Help = strconv.Itoa(len(values)) + " chosen"
+	return props
+}
+
 func trafficProps(updated bool) ui.LineChartProps {
 	props := ui.LineChartProps{ID: "traffic", Label: "Traffic", Toggle: true, Source: "/traffic",
 		Categories: []string{"Monday", "Tuesday", "Wednesday"},
@@ -431,6 +445,14 @@ templ wider(sort string) {
 	@ui.BarChart(ui.BarChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 20}}})
 	@ui.DonutChart(ui.DonutChartProps{Label: "Storage", Points: []ui.ChartPoint{{Label: "Photos", Value: 3}, {Label: "Documents", Value: 1}}})
 	@traffic(false)
+	<form id="controls-form">
+		@ui.RangeSliderField(ui.RangeSliderFieldProps{ID: "budget", Name: "budget", Label: "Budget", Low: 20, High: 80})
+		@ui.AngleSliderField(ui.AngleSliderFieldProps{ID: "tilt", Name: "tilt", Label: "Tilt", Value: 45, Step: 15})
+		@ui.MultiCombobox(ui.MultiComboboxProps{ID: "stack", Name: "stack", Label: "Stack", Required: true, Max: 2, Values: []string{"go"}, Options: stackOptions()})
+		@ui.MultiCombobox(ui.MultiComboboxProps{ID: "visit", Name: "visit", Label: "Visit", Source: "/visits", ValidateURL: "/visits/validate"})
+		@ui.InputField(ui.InputFieldProps{ID: "newpass", Name: "newpass", Label: "New password", Type: ui.InputPassword, Strength: true, Reveal: true, RevealLabel: "Reveal new password"})
+		<button type="reset">Reset controls</button>
+	</form>
 	@ui.AreaChart(ui.LineChartProps{ID: "signups", Label: "Signups", Categories: []string{"January", "February", "March"}, Series: []ui.ChartSeries{{Name: "Free", Values: []float64{1200, 1900, 2400}}, {Name: "Paid", Values: []float64{300, 500, 900}}}})
 	@ui.BarList(ui.BarListProps{Label: "Top pages", Sorted: true, Items: []ui.BarListItem{{Label: "/pricing", Value: 20}, {Label: "/a-very-long-address-of-a-page-that-has-to-wrap-somewhere", Value: 40, Href: "/components"}}})
 	@ui.BarSegment(ui.BarSegmentProps{Label: "Plans", Points: []ui.ChartPoint{{Label: "Free", Value: 3}, {Label: "Paid", Value: 1}}})
