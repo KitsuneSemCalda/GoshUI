@@ -128,7 +128,7 @@ func QRCode(props QRCodeProps) templ.Component {
 	errs := []error{
 		checkClass(props.Attrs),
 		checkKnown("level", props.Level, qrLevels),
-		checkReserved(props.Attrs, "role", "aria-label", "viewbox"),
+		checkReserved(props.Attrs, "role", "aria-label", "viewbox", "shape-rendering"),
 	}
 	if strings.TrimSpace(props.Label) == "" {
 		errs = append(errs, errors.New("Label is required to name the code"))

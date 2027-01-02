@@ -141,7 +141,7 @@ type ImageProps struct {
 func Image(props ImageProps) templ.Component {
 	errs := []error{
 		checkKnown("fit", props.Fit, fitClasses), checkClass(props.Attrs),
-		checkReserved(props.Attrs, "src", "srcset", "alt", "width", "height", "loading"),
+		checkReserved(props.Attrs, "src", "srcset", "alt", "width", "height", "loading", "decoding"),
 	}
 	if strings.TrimSpace(props.Src) == "" {
 		errs = append(errs, errors.New("Src is required"))

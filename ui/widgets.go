@@ -261,6 +261,9 @@ func Combobox(props ComboboxProps) templ.Component {
 		"id", "name", "type", "role", "value", "required", "disabled", "autocomplete",
 		"aria-invalid", "aria-describedby", "aria-autocomplete", "aria-expanded", "aria-controls", "x-ref", "x-bind", "data-choice-error")}
 	errs = append(errs, checkValidation(props.ValidateURL, props.Attrs))
+	if props.Source != "" {
+		errs = append(errs, checkReserved(props.Attrs, "hx-get", "hx-trigger", "hx-target", "hx-swap"))
+	}
 	if props.Source == "" || props.Value != "" {
 		errs = append(errs, checkOptions(props.Options, props.Value))
 	}
@@ -331,6 +334,7 @@ func FileField(props FileFieldProps) templ.Component {
 		return validated("FileField", errors.New("MaxSize cannot be negative"), nil)
 	}
 	err := props.field().validate(props.Attrs,
-		"x-bind", "id", "name", "type", "value", "accept", "multiple", "required", "disabled", "aria-invalid", "aria-describedby")
+		"x-bind", "id", "name", "type", "value", "accept", "multiple", "required", "disabled", "aria-invalid", "aria-describedby",
+		"data-max-size", "data-size-error")
 	return validated("FileField", err, fileField(props))
 }

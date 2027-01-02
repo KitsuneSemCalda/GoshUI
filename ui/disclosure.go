@@ -36,7 +36,7 @@ func (p DisclosureProps) attributes() templ.Attributes {
 // Disclosure shows and hides content with the native details element, without
 // JavaScript. Its first child should be a DisclosureSummary.
 func Disclosure(props DisclosureProps) templ.Component {
-	err := checkClass(props.Attrs)
+	err := errors.Join(checkClass(props.Attrs), checkReserved(props.Attrs, "open"))
 	if props.Source != "" {
 		err = errors.Join(err, checkReserved(props.Attrs, "x-data"))
 	}

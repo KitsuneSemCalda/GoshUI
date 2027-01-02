@@ -61,7 +61,7 @@ type SparklineProps struct {
 // Sparkline draws a small line of a series, from its lowest value to its
 // highest. Screen readers hear the Label and every value.
 func Sparkline(props SparklineProps) templ.Component {
-	errs := []error{checkClass(props.Attrs), checkReserved(props.Attrs, "role", "aria-label", "viewbox")}
+	errs := []error{checkClass(props.Attrs), checkReserved(props.Attrs, "role", "aria-label", "viewbox", "preserveaspectratio")}
 	if strings.TrimSpace(props.Label) == "" {
 		errs = append(errs, errors.New("Label is required to name the chart"))
 	}

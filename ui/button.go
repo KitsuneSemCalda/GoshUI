@@ -100,6 +100,7 @@ func (p ButtonProps) validate() error {
 		checkKnown("type", p.Type, buttonTypes),
 		checkClass(p.Attrs),
 	}
+	errs = append(errs, checkReserved(p.Attrs, "disabled"))
 	if err := checkReserved(p.Attrs, "type"); err != nil {
 		errs = append(errs, fmt.Errorf("set the type with Type: %w", err))
 	}

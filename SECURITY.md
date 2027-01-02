@@ -37,6 +37,7 @@ GoshUI runs on the presentation server of a Gosh application, between the browse
 ## Rules for application code
 
 - `Attrs` are trusted. Never build an attribute name, or the value of an `x-*`, `hx-*`, `on*`, `href`, `action` or `style` attribute, from user data.
+- Give your own `<form>` elements `method="post"`, even with `hx-post`: if HTMX does not load, a form with no method puts its values, passwords included, in the address.
 - HTMX posts the whole form around a field with `ValidateURL`, passwords included. Do not log the body there, or narrow what is sent with `hx-params` in `Attrs`.
 - `Source`, `ValidateURL`, `Action`, `Remove`, `EditURL`, `SaveURL` and `CancelURL` are addresses your code writes. Escape user data placed in them with `url.PathEscape` or `url.Values`.
 - Set `External` only for addresses your code chose. Do not derive it from the address of a user. Check a redirect address yourself.

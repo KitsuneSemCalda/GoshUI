@@ -2,7 +2,6 @@ package ui
 
 import (
 	"errors"
-	"strings"
 
 	"github.com/KitsuneSemCalda/GoshUI/internal/class"
 	"github.com/a-h/templ"
@@ -79,14 +78,7 @@ func LinkBox(props BoxProps) templ.Component {
 // LinkOverlay renders a link that can be clicked anywhere on the surrounding
 // LinkBox. Its children name it, so keep them short.
 func LinkOverlay(props LinkProps) templ.Component {
-	err := errors.Join(
-		checkClass(props.Attrs),
-		checkReserved(props.Attrs, "href"),
-		checkExternal(props.Href, props.External),
-	)
-	if strings.TrimSpace(props.Href) == "" {
-		err = errors.Join(err, errors.New("Href is required"))
-	}
-	attrs := props.attributes(class.Merge("gosh-link gosh-link-overlay"))
+	err := errors.Join(props.validate(), checkKnown("palette", props.Palette, palettes))
+	attrs := props.attributes(class.Merge("gosh-link gosh-link-overlay", linkPalettes[props.Palette]))
 	return validated("LinkOverlay", err, linkOverlay(props.Href, attrs))
 }

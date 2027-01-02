@@ -27,7 +27,7 @@ templ signupForm(form signup) {
 				Welcome, { form.Name }. Your account is ready.
 			}
 		} else {
-			<form hx-post="/signup" hx-target="#signup" hx-swap="outerHTML">
+			<form method="post" hx-post="/signup" hx-target="#signup" hx-swap="outerHTML">
 				@ui.Stack(ui.StackProps{}) {
 					@signupName(form.Name, form.Errors["name"])
 					@ui.InputField(ui.InputFieldProps{

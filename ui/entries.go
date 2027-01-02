@@ -160,7 +160,7 @@ func (p SignaturePadProps) typedAttributes() templ.Attributes {
 // there is another way to agree.
 func SignaturePad(props SignaturePadProps) templ.Component {
 	errs := []error{
-		props.field().validate(props.Attrs, "id", "role", "aria-labelledby", "aria-describedby", "x-bind", "viewbox"),
+		props.field().validate(props.Attrs, "id", "role", "aria-labelledby", "aria-describedby", "x-bind", "viewbox", "data-invalid"),
 	}
 	if ValidateSignature(props.Value) != nil {
 		errs = append(errs, errors.New("Value is not a signature"))

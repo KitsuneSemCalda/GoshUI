@@ -93,6 +93,18 @@ func TestSignupPlace(t *testing.T) {
 	}
 }
 
+// Without HTMX, a form with no method would put what was typed, passwords
+// included, in the address.
+func TestFormsPost(t *testing.T) {
+	app := start(t)
+	for _, path := range []string{"/", "/signin", "/signup", "/settings"} {
+		_, body := send(t, "GET", app+path, nil, nil)
+		if n, posts := strings.Count(body, "<form"), strings.Count(body, `<form method="post"`)+strings.Count(body, `<form method="dialog"`); n != posts {
+			t.Errorf("%s: %d forms, %d with a method: %s", path, n, posts, body)
+		}
+	}
+}
+
 func TestPages(t *testing.T) {
 	app := start(t)
 	send(t, "GET", app, nil, nil, "Ana Souza", `id="new-user"`, `id="toasts"`)

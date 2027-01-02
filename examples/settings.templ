@@ -45,7 +45,7 @@ templ preferences(theme string) {
 
 // profile uploads a picture and searches the cities on the server.
 templ profile() {
-	<form hx-post="/settings/profile" hx-encoding="multipart/form-data" hx-swap="none">
+	<form method="post" hx-post="/settings/profile" hx-encoding="multipart/form-data" enctype="multipart/form-data" hx-swap="none">
 		@ui.Stack(ui.StackProps{}) {
 			@ui.Combobox(ui.ComboboxProps{ID: "city", Name: "city", Label: "City", Source: "/cities", Help: "Type to search."})
 			@ui.FileField(ui.FileFieldProps{ID: "photo", Name: "photo", Label: "Photo", Accept: "image/*", Help: "Up to 1 MB.", MaxSize: maxPhoto})

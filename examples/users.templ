@@ -102,7 +102,7 @@ templ rowActions(user User) {
 // the page, which also closes it.
 templ newUserDialog(attrs templ.Attributes) {
 	@ui.Dialog(ui.DialogProps{ID: "new-user", Title: "New user", Attrs: attrs}) {
-		<form hx-post="/users" hx-target="#new-user-fields" hx-swap="outerHTML">
+		<form method="post" hx-post="/users" hx-target="#new-user-fields" hx-swap="outerHTML">
 			@userFields(userForm{})
 			@ui.Stack(ui.StackProps{Direction: ui.Row, Justify: ui.JustifyEnd, Gap: ui.GapSm, Class: "mt-4"}) {
 				@ui.DialogClose("new-user", ui.ButtonProps{Variant: ui.Outline}) {

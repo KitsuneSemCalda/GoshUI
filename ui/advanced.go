@@ -188,8 +188,11 @@ func (p PinInputProps) length() int {
 }
 
 func (p PinInputProps) inputAttributes() templ.Attributes {
-	attrs := templ.Attributes{"autocomplete": "one-time-code"}
+	attrs := templ.Attributes{}
 	maps.Copy(attrs, p.Attrs)
+	if !hasAttribute(attrs, "autocomplete") {
+		attrs["autocomplete"] = "one-time-code"
+	}
 	attrs = p.field().control("gosh-input gosh-pin "+pinSizes[p.Size], attrs, p.Required, p.Disabled)
 
 	kind, mode, allowed := "text", "numeric", "[0-9]"
@@ -221,7 +224,8 @@ func PinInput(props PinInputProps) templ.Component {
 		return validated("PinInput", err, nil)
 	}
 	err := props.field().validate(props.Attrs, "id", "name", "type", "value", "inputmode",
-		"pattern", "minlength", "maxlength", "required", "disabled", "aria-describedby", "aria-invalid", "x-bind")
+		"pattern", "minlength", "maxlength", "required", "disabled", "aria-describedby", "aria-invalid",
+		"x-data", "x-bind", "autocapitalize", "spellcheck")
 	if length := props.length(); length < 3 || length > maxPinLength {
 		err = errors.Join(err, fmt.Errorf("Length must be between 3 and %d, got %d", maxPinLength, length))
 	}
@@ -295,8 +299,11 @@ type EditableFormProps struct {
 }
 
 func (p EditableFormProps) input() InputFieldProps {
-	attrs := templ.Attributes{"autofocus": true}
+	attrs := templ.Attributes{}
 	maps.Copy(attrs, p.Attrs)
+	if !hasAttribute(attrs, "autofocus") {
+		attrs["autofocus"] = true
+	}
 	return InputFieldProps{
 		ID: p.ID + "-input", Name: p.Name, Label: p.Label, Value: p.Value, Type: p.Type,
 		Help: p.Help, Error: p.Error, Required: p.Required, Attrs: attrs,

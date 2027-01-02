@@ -289,6 +289,9 @@ func MultiCombobox(props MultiComboboxProps) templ.Component {
 		"aria-invalid", "aria-describedby", "aria-autocomplete", "aria-expanded", "aria-controls",
 		"x-ref", "x-bind", "data-choice-error", "data-required-error")}
 	errs = append(errs, checkValidation(props.ValidateURL, props.Attrs), checkPlain(props.Options))
+	if props.Source != "" {
+		errs = append(errs, checkReserved(props.Attrs, "hx-get", "hx-trigger", "hx-target", "hx-swap"))
+	}
 	if props.Source == "" && len(props.Options) == 0 {
 		errs = append(errs, errors.New("Options is required"))
 	}
