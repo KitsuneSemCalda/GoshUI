@@ -12,7 +12,7 @@ import (
 // Charts are drawn in SVG on the server. Their values are always there as text
 // too, so that nothing depends on seeing shapes or colors.
 
-// ChartPoint is a named value of a BarChart or DonutChart.
+// ChartPoint is a named value of a BarChart, DonutChart or PieChart.
 type ChartPoint struct {
 	Label string
 	Value float64
@@ -144,7 +144,7 @@ func BarChart(props BarChartProps) templ.Component {
 // by text as well.
 var sliceClasses = []string{"text-primary", "text-info", "text-success", "text-warning", "text-danger", "text-muted"}
 
-// DonutChartProps configures a DonutChart. Label and Points are required.
+// DonutChartProps configures a DonutChart or a PieChart. Label and Points are required.
 type DonutChartProps struct {
 	Label string
 	// Points are the parts of a whole, up to six, at least one above zero.
@@ -161,17 +161,32 @@ type slice struct{ label, text, color, dash, offset string }
 // DonutChart draws parts of a whole as a ring, with a legend of names, values
 // and shares.
 func DonutChart(props DonutChartProps) templ.Component {
+	return wholeChart("DonutChart", "gosh-donut", "14", props)
+}
+
+// PieChart is a DonutChart without the hole.
+func PieChart(props DonutChartProps) templ.Component {
+	// A circle with a stroke as wide as its diameter is a disk.
+	return wholeChart("PieChart", "gosh-donut gosh-pie", "8", props)
+}
+
+func wholeChart(name, base, radius string, props DonutChartProps) templ.Component {
 	errs := []error{checkClass(props.Attrs), checkLabel(props.Label)}
 	slices, shares, err := wholeParts(props.Points, props.Format)
 	errs = append(errs, err)
 	before := 0.0
 	for i := range slices {
-		slices[i].dash = coordinate(max(shares[i]-0.8, 0)) + " 100"
+		gap := 0.8
+		// A single part has nothing to be told apart from.
+		if shares[i] == 100 {
+			gap = 0
+		}
+		slices[i].dash = coordinate(max(shares[i]-gap, 0)) + " 100"
 		slices[i].offset = coordinate(-before)
 		before += shares[i]
 	}
-	attrs := styled(props.Attrs, props.Class, "gosh-donut")
-	return validated("DonutChart", errors.Join(errs...), donutChart(props.Label, attrs, slices))
+	attrs := styled(props.Attrs, props.Class, base)
+	return validated(name, errors.Join(errs...), donutChart(props.Label, attrs, radius, slices))
 }
 
 // wholeParts checks the parts of a whole and returns their legend and their

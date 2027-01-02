@@ -127,12 +127,19 @@ type SelectFieldProps struct {
 	Attrs templ.Attributes
 	// Size is that of the control.
 	Size Size
+	// Styled draws the list of options with the tokens of the theme, where the
+	// browser supports appearance: base-select. Others show their own list.
+	Styled bool
 }
 
 func (p SelectFieldProps) field() formField { return formField{p.ID, p.Name, p.Label, p.Help, p.Error} }
 
 func (p SelectFieldProps) selectAttributes() templ.Attributes {
-	attrs := p.field().control("gosh-input"+" "+controlSizes[p.Size], p.Attrs, p.Required, p.Disabled)
+	base := "gosh-input"
+	if p.Styled {
+		base += " gosh-select"
+	}
+	attrs := p.field().control(base+" "+controlSizes[p.Size], p.Attrs, p.Required, p.Disabled)
 	addValidation(attrs, p.ValidateURL, p.ID)
 	return attrs
 }

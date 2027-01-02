@@ -84,6 +84,36 @@ func TestListboxAndTree(t *testing.T) {
 	})
 }
 
+func TestFieldsAndIcon(t *testing.T) {
+	swapped(t, func(t *testing.T, page playwright.Page) {
+		check(t, expect.Locator(page.GetByRole("img", playwright.PageGetByRoleOptions{Name: "Verified"})).ToBeVisible())
+		check(t, expect.Locator(page.GetByText("Traffic sources")).ToBeVisible())
+
+		plan := page.GetByLabel("Plan", playwright.PageGetByLabelOptions{Exact: playwright.Bool(true)})
+		themed, err := page.Evaluate(`() => CSS.supports("appearance", "base-select")`)
+		check(t, err)
+		if themed == true {
+			check(t, plan.Focus())
+			check(t, page.Keyboard().Press("Space"))
+			check(t, page.Keyboard().Press("ArrowDown"))
+			check(t, page.Keyboard().Press("Enter"))
+			check(t, expect.Locator(plan).ToBeFocused())
+		} else {
+			// The list of the browser is out of reach of the test.
+			_, err := plan.SelectOption(playwright.SelectOptionValues{Values: &[]string{"pro"}})
+			check(t, err)
+		}
+		check(t, expect.Locator(plan).ToHaveValue("pro"))
+
+		meeting := page.GetByLabel("Meeting time")
+		check(t, expect.Locator(meeting).ToHaveAccessibleDescription("Local time"))
+		check(t, meeting.Fill("09:30"))
+		check(t, meeting.DispatchEvent("change", nil))
+		check(t, expect.Locator(page.Locator("#meeting-field")).ToContainText("Too early."))
+		check(t, expect.Locator(page.GetByLabel("Meeting time")).ToHaveAttribute("aria-invalid", "true"))
+	})
+}
+
 func TestFloating(t *testing.T) {
 	swapped(t, func(t *testing.T, page playwright.Page) {
 		link := page.GetByRole("link", playwright.PageGetByRoleOptions{Name: "Ana profile"})

@@ -62,14 +62,14 @@ make example   # http://127.0.0.1:8080
 | Area | Components |
 | --- | --- |
 | Layout | `Box`, `Stack`, `Grid`, `Container`, `Separator`, `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Center`, `Wrap`, `AspectRatio`, `Image`, `VisuallyHidden`, `SimpleGrid`, `Float`, `Sticky`, `Bleed` |
-| Typography | `Heading`, `Text`, `Link`, `ButtonLink`, `Blockquote`, `Highlight`, `LinkBox`, `LinkOverlay`, `Prose` |
-| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Checkbox`, `Switch`, `RadioGroup`, `RadioCards`, `CheckboxGroup`, `CheckboxCards`, `Fieldset`, `Listbox`, `RangeSliderField`, `AngleSliderField`, `MultiCombobox`, `Calendar`, `DatePicker`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm`, `Toggle`, `ToggleGroup`, `ColorPicker`, `SignaturePad` |
+| Typography | `Heading`, `Text`, `Link`, `ButtonLink`, `Blockquote`, `Highlight`, `Icon`, `LinkBox`, `LinkOverlay`, `Prose` |
+| Forms | `Button`, `InputField`, `TextareaField`, `SelectField`, `Field`, `Checkbox`, `Switch`, `RadioGroup`, `RadioCards`, `CheckboxGroup`, `CheckboxCards`, `Fieldset`, `Listbox`, `RangeSliderField`, `AngleSliderField`, `MultiCombobox`, `Calendar`, `DatePicker`, `SegmentedControl`, `Rating`, `RatingDisplay`, `PinInput`, `Editable`, `EditableForm`, `Toggle`, `ToggleGroup`, `ColorPicker`, `SignaturePad` |
 | Panels | `Carousel`, `ScrollArea`, `ScrollMore`, `Splitter`, `ColorSwatch`, `HoverCard`, `ToggleTip`, `ActionBar`, `TreeView`, `TreeNodes` |
 | Feedback | `Alert`, `Badge`, `StatusDot`, `Spinner`, `Progress`, `ProgressCircle`, `ToastRegion`, `Toast` |
 | App shell | `SkipNav`, `IconButton`, `CloseButton`, `ButtonGroup`, `Navbar`, `Sidebar`, `ColorModeButton`, `DownloadButton` |
 | Overlays | `Dialog`, `DialogTrigger`, `DialogClose`, `Popover`, `PopoverTrigger`, `Disclosure`, `DisclosureSummary`, `Tour`, `FloatingPanel` |
 | Navigation | `Breadcrumb`, `TabNav`, `Pagination` |
-| Data | `Table`, `Avatar`, `List`, `DataList`, `Timeline`, `Tag`, `Code`, `Kbd`, `CodeBlock`, `AvatarGroup`, `Time`, `QRCode`, `Sparkline`, `BarChart`, `DonutChart`, `LineChart`, `AreaChart`, `ScatterChart`, `RadarChart`, `Heatmap`, `BarList`, `BarSegment`, `SortHeader`, `SelectCell`, `SelectAllHeader` |
+| Data | `Table`, `Avatar`, `List`, `DataList`, `Timeline`, `Tag`, `Code`, `Kbd`, `CodeBlock`, `AvatarGroup`, `Time`, `QRCode`, `Sparkline`, `BarChart`, `DonutChart`, `PieChart`, `LineChart`, `AreaChart`, `ScatterChart`, `RadarChart`, `Heatmap`, `BarList`, `BarSegment`, `SortHeader`, `SelectCell`, `SelectAllHeader` |
 | Widgets | `Tabs`, `Menu`, `Combobox`, `ComboboxOptions`, `Tooltip`, `FileField` |
 | More | `Accordion`, `NumberField`, `SliderField`, `TagsField`, `CopyButton`, `ConfirmDialog`, `Skeleton`, `Steps`, `Stat`, `EmptyState`, `Marquee`, `Timer` |
 
@@ -143,6 +143,7 @@ The zero value of each option keeps the component plain.
 | Component | Option | Does | With |
 | --- | --- | --- | --- |
 | `InputField` | `Prefix`, `Suffix`, `Action` | Joins texts or a button to the input | HTML |
+| `SelectField` | `Styled` | Themes the list of options | CSS |
 | `FileField` | `Dropzone` | A large area to drop files on | Alpine |
 | `Toggle`, `ToggleGroup`, `ColorPicker` | `ValidateURL` | Posts a changed value | HTMX |
 | `SignaturePad` | `Typed` | Types a name instead of drawing | HTML |

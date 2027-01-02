@@ -46,6 +46,30 @@ A native select.
 })
 ```
 
+## Styled SelectField
+
+<img src="images/styled-select.png" alt="SelectField with Styled" width="480">
+
+With `Styled`, the list of options follows the theme in browsers that support `appearance: base-select`. It is still the native `select`, so the keyboard, forms and screen readers work as before, and other browsers show their own list.
+
+```templ
+@ui.SelectField(ui.SelectFieldProps{ID: "role", Name: "role", Label: "Role", Styled: true, Options: roles})
+```
+
+## Field
+
+<img src="images/field.png" alt="Field" width="480">
+
+The label, hint and error of a field around a control of your own. Spread `ControlAttributes` on it: they carry the id, name, state, messages and, with `ValidateURL`, the HTMX request. The server answers with the whole `Field`.
+
+```templ
+templ meeting(props ui.FieldProps) {
+	@ui.Field(props) {
+		<input type="time" class="gosh-input" { props.ControlAttributes()... }/>
+	}
+}
+```
+
 ## Checkbox
 
 <img src="images/checkbox.png" alt="Checkbox" width="480">

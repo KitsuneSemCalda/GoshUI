@@ -4,6 +4,18 @@
 
 Plain HTML and Tailwind.
 
+## Icon
+
+<img src="images/icon.png" alt="Icon" width="480">
+
+An SVG in the color of the text, around the shapes you give it; GoshUI ships no icon set. It is hidden from screen readers unless it has a `Label`. `Size` is `SizeSm`, `SizeMd` or `SizeLg`.
+
+```templ
+@ui.Icon(ui.IconProps{Label: "Favorite"}) {
+	<path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"></path>
+}
+```
+
 ## Heading
 
 <img src="images/heading.png" alt="Heading" width="480">

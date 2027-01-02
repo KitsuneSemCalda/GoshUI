@@ -242,6 +242,16 @@ Parts of a whole, up to six, with a legend of values and shares.
 @ui.DonutChart(ui.DonutChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 25}, {Label: "East", Value: 10}}})
 ```
 
+## PieChart
+
+<img src="images/pie-chart.png" alt="PieChart" width="480">
+
+A `DonutChart` without the hole, with the same props.
+
+```templ
+@ui.PieChart(ui.DonutChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 25}, {Label: "East", Value: 10}}})
+```
+
 ## LineChart and AreaChart
 
 <img src="images/line-chart.png" alt="LineChart" width="480">

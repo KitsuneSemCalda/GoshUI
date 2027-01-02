@@ -23,12 +23,12 @@ templ barChart(label string, attrs templ.Attributes, bars []bar) {
 	</table>
 }
 
-templ donutChart(label string, attrs templ.Attributes, slices []slice) {
+templ donutChart(label string, attrs templ.Attributes, radius string, slices []slice) {
 	<figure { attrs... }>
 		<figcaption class="gosh-label">{ label }</figcaption>
 		<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false">
 			for _, s := range slices {
-				<circle class={ s.color } cx="18" cy="18" r="14" pathLength="100" stroke-dasharray={ s.dash } stroke-dashoffset={ s.offset } transform="rotate(-90 18 18)"></circle>
+				<circle class={ s.color } cx="18" cy="18" r={ radius } pathLength="100" stroke-dasharray={ s.dash } stroke-dashoffset={ s.offset } transform="rotate(-90 18 18)"></circle>
 			}
 		</svg>
 		<ul>

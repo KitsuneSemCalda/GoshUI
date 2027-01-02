@@ -1,0 +1,9 @@
+package ui
+
+templ customField(props FieldProps) {
+	<div { props.wrapperAttributes()... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		{ children... }
+		@fieldMessages(props.field())
+	</div>
+}

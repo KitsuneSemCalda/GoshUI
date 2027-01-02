@@ -1,0 +1,7 @@
+package ui
+
+templ icon(viewBox string, attrs templ.Attributes) {
+	<svg viewBox={ viewBox } focusable="false" { attrs... }>
+		{ children... }
+	</svg>
+}

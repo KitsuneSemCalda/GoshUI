@@ -71,6 +71,9 @@ func New(apiURL string, css []byte) http.Handler {
 		}
 		render(w, r, nickname(value, message))
 	})
+	mux.HandleFunc("POST /meeting", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, meeting(ui.FieldProps{ID: "meeting", Name: "meeting", Label: "Meeting time", Error: "Too early.", ValidateURL: "/meeting"}))
+	})
 	mux.HandleFunc("GET /slow", func(w http.ResponseWriter, r *http.Request) {
 		time.Sleep(700 * time.Millisecond)
 		render(w, r, fragment())

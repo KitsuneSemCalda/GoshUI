@@ -716,8 +716,8 @@
     }
   }
 
-  /* The parts of a date take the focus, not always the input itself. */
-  .gosh-input[type="date"]:focus-within {
+  /* The parts of a date or time take the focus, not always the input itself. */
+  .gosh-input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]):focus-within {
     outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
     outline-offset: var(--gosh-focus-offset);
   }
@@ -2168,6 +2168,64 @@
       align-items: center;
       gap: var(--gosh-space-2);
       font-size: var(--gosh-text-sm);
+    }
+  }
+
+  /* As wide as twice the radius, so that nothing is left in the middle. */
+  .gosh-pie > svg {
+    stroke-width: 16;
+  }
+
+  .gosh-glyph {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  /* The native select, drawn with the tokens. Browsers without base-select
+     drop this block and keep their own list. */
+  @supports (appearance: base-select) {
+    .gosh-select,
+    .gosh-select::picker(select) {
+      appearance: base-select;
+    }
+
+    .gosh-select {
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gosh-select::picker(select) {
+      max-height: 15rem;
+      margin-block: var(--gosh-space-1);
+      padding: var(--gosh-space-1);
+      border: 1px solid var(--gosh-color-border);
+      border-radius: var(--gosh-radius-md);
+      background-color: var(--gosh-color-background);
+      color: var(--gosh-color-foreground);
+      box-shadow: var(--gosh-shadow-md);
+    }
+
+    .gosh-select option {
+      padding: var(--gosh-space-2) var(--gosh-space-3);
+      border-radius: var(--gosh-radius-sm);
+      cursor: pointer;
+    }
+
+    .gosh-select option:checked {
+      background-color: var(--gosh-color-surface);
+    }
+
+    .gosh-select option:hover,
+    .gosh-select option:focus-visible {
+      background-color: var(--gosh-color-surface);
+      outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
+      outline-offset: calc(-1 * var(--gosh-focus-width));
+    }
+
+    .gosh-select option:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
     }
   }
 
