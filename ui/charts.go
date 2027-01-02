@@ -127,7 +127,7 @@ func BarChart(props BarChartProps) templ.Component {
 	for i, point := range props.Points {
 		width := 0.0
 		if largest > 0 {
-			width = 100 * point.Value / largest
+			width = point.Value / largest * 100
 		}
 		bars[i] = bar{point.Label, FormatNumber(point.Value, props.Format), coordinate(width)}
 	}
@@ -156,35 +156,43 @@ type slice struct{ label, text, color, dash, offset string }
 // DonutChart draws parts of a whole as a ring, with a legend of names, values
 // and shares.
 func DonutChart(props DonutChartProps) templ.Component {
-	errs := []error{checkClass(props.Attrs), checkPoints(props.Points)}
-	if strings.TrimSpace(props.Label) == "" {
-		errs = append(errs, errors.New("Label is required to name the chart"))
-	}
-	if len(props.Points) > len(sliceClasses) {
-		errs = append(errs, errors.New("a ring shows up to six Points; join the smallest"))
-	}
-	total := 0.0
-	for _, point := range props.Points {
-		total += point.Value
-	}
-	if len(props.Points) > 0 && (total <= 0 || !finite(total)) {
-		errs = append(errs, errors.New("the values must add up to a positive number"))
-	}
-	var slices []slice
-	if len(props.Points) <= len(sliceClasses) && total > 0 && finite(total) {
-		before := 0.0
-		for i, point := range props.Points {
-			share := 100 * point.Value / total
-			slices = append(slices, slice{
-				label:  point.Label,
-				text:   FormatNumber(point.Value, props.Format) + " (" + strconv.Itoa(int(math.Round(share))) + "%)",
-				color:  sliceClasses[i],
-				dash:   coordinate(max(share-0.8, 0)) + " 100",
-				offset: coordinate(-before),
-			})
-			before += share
-		}
+	errs := []error{checkClass(props.Attrs), checkLabel(props.Label)}
+	slices, shares, err := wholeParts(props.Points, props.Format)
+	errs = append(errs, err)
+	before := 0.0
+	for i := range slices {
+		slices[i].dash = coordinate(max(shares[i]-0.8, 0)) + " 100"
+		slices[i].offset = coordinate(-before)
+		before += shares[i]
 	}
 	attrs := styled(props.Attrs, props.Class, "gosh-donut")
 	return validated("DonutChart", errors.Join(errs...), donutChart(props.Label, attrs, slices))
+}
+
+// wholeParts checks the parts of a whole and returns their legend and their
+// shares, in percent.
+func wholeParts(points []ChartPoint, format NumberFormat) ([]slice, []float64, error) {
+	if err := checkPoints(points); err != nil {
+		return nil, nil, err
+	}
+	if len(points) > len(sliceClasses) {
+		return nil, nil, errors.New("a whole shows up to six Points; join the smallest")
+	}
+	total := 0.0
+	for _, point := range points {
+		total += point.Value
+	}
+	if total <= 0 || !finite(total) {
+		return nil, nil, errors.New("the values must add up to a positive number")
+	}
+	parts, shares := make([]slice, len(points)), make([]float64, len(points))
+	for i, point := range points {
+		shares[i] = point.Value / total * 100
+		parts[i] = slice{
+			label: point.Label,
+			text:  FormatNumber(point.Value, format) + " (" + strconv.Itoa(int(math.Round(shares[i]))) + "%)",
+			color: sliceClasses[i],
+		}
+	}
+	return parts, shares, nil
 }

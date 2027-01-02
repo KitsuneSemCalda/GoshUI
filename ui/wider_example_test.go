@@ -10,6 +10,30 @@ func ExampleSparkline() {
 	// <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-label="Visits: 1; 2" class="gosh-sparkline" role="img"><polyline points="0,28 100,2"></polyline></svg>
 }
 
+func ExampleLineChart() {
+	render(ui.LineChart(ui.LineChartProps{ID: "sales", Label: "Sales", Categories: []string{"Jan", "Feb"}, Series: []ui.ChartSeries{{Name: "North", Values: []float64{1, 2}}}}))
+	// Output:
+	// <figure class="gosh-plot" id="sales"><figcaption class="gosh-label">Sales</figcaption><ul class="gosh-plot-legend"><li><span class="gosh-plot-name"><svg class="gosh-series-key text-primary gosh-series-1" viewBox="0 0 24 4" aria-hidden="true" focusable="false"><line x1="0" y1="2" x2="24" y2="2"></line></svg> <span>North</span></span></li></ul><div class="gosh-plot-area" aria-hidden="true"><div class="gosh-plot-axis"><span>2</span> <span>0</span></div><svg viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false"><path class="gosh-plot-grid" d="M0 1H100M0 39H100M0 39H100"></path> <g class="text-primary gosh-series-1" data-gosh-series="1" data-gosh-name="North"><title>North</title><polyline points="0,20 100,1"></polyline></g></svg><div class="gosh-plot-ends"><span>Jan</span> <span>Feb</span></div></div><details class="gosh-plot-data"><summary id="sales-data">Data</summary><div class="gosh-plot-table" role="group" aria-label="Sales" tabindex="0"><table><caption class="sr-only">Sales</caption> <thead><tr><th scope="col">Category</th><th scope="col">North</th></tr></thead> <tbody><tr><th scope="row">Jan</th><td>1</td></tr><tr><th scope="row">Feb</th><td>2</td></tr></tbody></table></div></details></figure>
+}
+
+func ExampleAreaChart() {
+	render(ui.AreaChart(ui.LineChartProps{ID: "visits", Label: "Visits", Categories: []string{"Jan", "Feb"}, Series: []ui.ChartSeries{{Name: "Site", Values: []float64{1, 2}}}}))
+	// Output:
+	// <figure class="gosh-plot" id="visits"><figcaption class="gosh-label">Visits</figcaption><ul class="gosh-plot-legend"><li><span class="gosh-plot-name"><svg class="gosh-series-key text-primary gosh-series-1" viewBox="0 0 24 4" aria-hidden="true" focusable="false"><line x1="0" y1="2" x2="24" y2="2"></line></svg> <span>Site</span></span></li></ul><div class="gosh-plot-area" aria-hidden="true"><div class="gosh-plot-axis"><span>2</span> <span>0</span></div><svg viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false"><path class="gosh-plot-grid" d="M0 1H100M0 39H100M0 39H100"></path> <g class="text-primary gosh-series-1" data-gosh-series="1" data-gosh-name="Site"><title>Site</title><polygon points="0,39 0,20 100,1 100,39"></polygon> <polyline points="0,20 100,1"></polyline></g></svg><div class="gosh-plot-ends"><span>Jan</span> <span>Feb</span></div></div><details class="gosh-plot-data"><summary id="visits-data">Data</summary><div class="gosh-plot-table" role="group" aria-label="Visits" tabindex="0"><table><caption class="sr-only">Visits</caption> <thead><tr><th scope="col">Category</th><th scope="col">Site</th></tr></thead> <tbody><tr><th scope="row">Jan</th><td>1</td></tr><tr><th scope="row">Feb</th><td>2</td></tr></tbody></table></div></details></figure>
+}
+
+func ExampleBarList() {
+	render(ui.BarList(ui.BarListProps{Label: "Pages", Items: []ui.BarListItem{{Label: "Home", Value: 2, Href: "/"}}}))
+	// Output:
+	// <figure class="gosh-bar-list"><figcaption class="gosh-label">Pages</figcaption><ul><li><a class="gosh-bar-name gosh-link underline" href="/">Home</a> <span class="gosh-bar-value">2</span> <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="100" height="1"></rect></svg></li></ul></figure>
+}
+
+func ExampleBarSegment() {
+	render(ui.BarSegment(ui.BarSegmentProps{Label: "Sales", Points: points}))
+	// Output:
+	// <figure class="gosh-bar-segment"><figcaption class="gosh-label">Sales</figcaption><svg class="gosh-parts" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="text-primary" x="0" width="74.6" height="1"></rect><rect class="text-info" x="75" width="24.6" height="1"></rect></svg><ul><li><svg class="gosh-donut-key text-primary" viewBox="0 0 1 1" aria-hidden="true" focusable="false"><rect width="1" height="1"></rect></svg> <span>North</span> <span class="text-muted">3 (75%)</span></li><li><svg class="gosh-donut-key text-info" viewBox="0 0 1 1" aria-hidden="true" focusable="false"><rect width="1" height="1"></rect></svg> <span>South</span> <span class="text-muted">1 (25%)</span></li></ul></figure>
+}
+
 func ExampleBarChart() {
 	render(ui.BarChart(ui.BarChartProps{Label: "Sales", Points: points}))
 	// Output:

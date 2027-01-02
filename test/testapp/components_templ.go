@@ -2082,6 +2082,17 @@ func newer() templ.Component {
 	})
 }
 
+func trafficProps(updated bool) ui.LineChartProps {
+	props := ui.LineChartProps{ID: "traffic", Label: "Traffic", Toggle: true, Source: "/traffic",
+		Categories: []string{"Monday", "Tuesday", "Wednesday"},
+		Series:     []ui.ChartSeries{{Name: "Visits", Values: []float64{10, 30, 20}}, {Name: "Orders", Values: []float64{2, 5, 4}}}}
+	if updated {
+		props.Source = ""
+		props.Series[0].Values[2] = 45
+	}
+	return props
+}
+
 // wider shows the charts, layout helpers, the sortable table and the guides.
 func wider(sort string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
@@ -2109,6 +2120,22 @@ func wider(sort string) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		templ_7745c5c3_Err = ui.DonutChart(ui.DonutChartProps{Label: "Storage", Points: []ui.ChartPoint{{Label: "Photos", Value: 3}, {Label: "Documents", Value: 1}}}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = traffic(false).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = ui.AreaChart(ui.LineChartProps{ID: "signups", Label: "Signups", Categories: []string{"January", "February", "March"}, Series: []ui.ChartSeries{{Name: "Free", Values: []float64{1200, 1900, 2400}}, {Name: "Paid", Values: []float64{300, 500, 900}}}}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = ui.BarList(ui.BarListProps{Label: "Top pages", Sorted: true, Items: []ui.BarListItem{{Label: "/pricing", Value: 20}, {Label: "/a-very-long-address-of-a-page-that-has-to-wrap-somewhere", Value: 40, Href: "/components"}}}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = ui.BarSegment(ui.BarSegmentProps{Label: "Plans", Points: []ui.ChartPoint{{Label: "Free", Value: 3}, {Label: "Paid", Value: 1}}}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -2456,7 +2483,7 @@ func sortable(sort string) templ.Component {
 				var templ_7745c5c3_Var95 string
 				templ_7745c5c3_Var95, templ_7745c5c3_Err = templ.JoinStringErrs(name)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `test/testapp/components.templ`, Line: 483, Col: 16}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `test/testapp/components.templ`, Line: 498, Col: 16}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var95))
 				if templ_7745c5c3_Err != nil {
@@ -2981,7 +3008,7 @@ func sent(values string) templ.Component {
 		var templ_7745c5c3_Var113 string
 		templ_7745c5c3_Var113, templ_7745c5c3_Err = templ.JoinStringErrs(values)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `test/testapp/components.templ`, Line: 577, Col: 18}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `test/testapp/components.templ`, Line: 592, Col: 18}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var113))
 		if templ_7745c5c3_Err != nil {
@@ -3149,6 +3176,33 @@ func saved() templ.Component {
 			return nil
 		})
 		templ_7745c5c3_Err = ui.Toast(ui.ToastProps{Region: "toasts", Status: ui.StatusSuccess}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var120), templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		return nil
+	})
+}
+
+// traffic is a chart that refreshes itself until the server answers without
+// Source.
+func traffic(updated bool) templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
+		}
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
+		}
+		ctx = templ.InitializeContext(ctx)
+		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = ui.LineChart(trafficProps(updated)).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

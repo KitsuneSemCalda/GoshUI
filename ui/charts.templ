@@ -33,11 +33,7 @@ templ donutChart(label string, attrs templ.Attributes, slices []slice) {
 		</svg>
 		<ul>
 			for _, s := range slices {
-				<li>
-					<svg class={ "gosh-donut-key " + s.color } viewBox="0 0 1 1" aria-hidden="true" focusable="false"><rect width="1" height="1"></rect></svg>
-					<span>{ s.label }</span>
-					<span class="text-muted">{ s.text }</span>
-				</li>
+				@partLegend(s)
 			}
 		</ul>
 	</figure>

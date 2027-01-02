@@ -242,6 +242,39 @@ Parts of a whole, up to six, with a legend of values and shares.
 @ui.DonutChart(ui.DonutChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 25}, {Label: "East", Value: 10}}})
 ```
 
+## LineChart and AreaChart
+
+<img src="images/line-chart.png" alt="LineChart" width="480">
+
+<img src="images/area-chart.png" alt="AreaChart" width="480">
+
+Up to six series over categories, in SVG drawn on the server. The lines differ by dashes as well as color, the vertical axis always includes zero, and every value is in a table that opens under the chart. With `Toggle`, the legend hides and shows lines (Alpine.js). With `Source`, HTMX replaces the chart every five seconds, and what was hidden or opened stays so (Alpine.js); answer without `Source` to stop. `DataLabel` and `CategoryLabel` translate the table.
+
+```templ
+@ui.LineChart(ui.LineChartProps{ID: "traffic", Label: "Traffic", Toggle: true, Categories: []string{"Jan", "Feb"}, Series: []ui.ChartSeries{{Name: "Visits", Values: []float64{20, 45}}}})
+@ui.AreaChart(ui.LineChartProps{ID: "signups", Label: "Signups", Categories: []string{"Jan", "Feb"}, Series: []ui.ChartSeries{{Name: "Free", Values: []float64{12, 19}}}})
+```
+
+## BarList
+
+<img src="images/bar-list.png" alt="BarList" width="480">
+
+A ranking, such as of pages or countries. `Sorted` puts the largest first, and an item with `Href` is a link, which needs `External` to leave the site. With `Source`, which needs an `ID`, HTMX refreshes it every five seconds.
+
+```templ
+@ui.BarList(ui.BarListProps{Label: "Top pages", Items: []ui.BarListItem{{Label: "/pricing", Value: 830, Href: "/pricing"}}})
+```
+
+## BarSegment
+
+<img src="images/bar-segment.png" alt="BarSegment" width="480">
+
+Parts of a whole, up to six, as one bar with a legend of values and shares. `Source`, with an `ID`, works as in `BarList`.
+
+```templ
+@ui.BarSegment(ui.BarSegmentProps{Label: "Plans", Points: []ui.ChartPoint{{Label: "Free", Value: 60}, {Label: "Team", Value: 40}}})
+```
+
 ## Sorting and selection
 
 <img src="images/table-sorting.png" alt="Sorting and selection" width="480">

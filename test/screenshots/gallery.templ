@@ -745,6 +745,22 @@ templ shotDonutChart() {
 	@ui.DonutChart(ui.DonutChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 25}, {Label: "East", Value: 10}}})
 }
 
+templ shotLineChart() {
+	@ui.LineChart(ui.LineChartProps{ID: "traffic", Label: "Traffic", Toggle: true, Categories: []string{"Jan", "Feb", "Mar", "Apr"}, Series: []ui.ChartSeries{{Name: "Visits", Values: []float64{20, 45, 35, 60}}, {Name: "Orders", Values: []float64{5, 12, 18, 22}}}})
+}
+
+templ shotAreaChart() {
+	@ui.AreaChart(ui.LineChartProps{ID: "signups", Label: "Signups", Categories: []string{"Jan", "Feb", "Mar", "Apr"}, Series: []ui.ChartSeries{{Name: "Free", Values: []float64{12, 19, 24, 31}}, {Name: "Paid", Values: []float64{3, 5, 9, 14}}}})
+}
+
+templ shotBarList() {
+	@ui.BarList(ui.BarListProps{Label: "Top pages", Items: []ui.BarListItem{{Label: "/", Value: 1240}, {Label: "/pricing", Value: 830}, {Label: "/docs", Value: 410}}})
+}
+
+templ shotBarSegment() {
+	@ui.BarSegment(ui.BarSegmentProps{Label: "Plans", Points: []ui.ChartPoint{{Label: "Free", Value: 60}, {Label: "Team", Value: 25}, {Label: "Business", Value: 15}}})
+}
+
 templ shotTableSorting() {
 	@ui.Table(ui.TableProps{Caption: "Team", Selectable: true}) {
 		<thead>

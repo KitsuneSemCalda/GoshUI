@@ -397,6 +397,60 @@
     },
   });
 
+  // LineChart and AreaChart. What was chosen in a chart is kept by its id, so
+  // that it survives the chart being replaced.
+  const charts = new Map();
+  const chart = () => ({
+    off: [],
+    init() {
+      const root = this.$el;
+      const state = charts.get(root.id) ?? { off: [], open: false };
+      charts.set(root.id, state);
+      this.off = state.off;
+      const data = root.querySelector("details");
+      data.open = state.open;
+      data.addEventListener("toggle", () => (state.open = data.open));
+      // The answer of a Source may have no Alpine component, and the buttons of
+      // the legend are still hidden when HTMX gives the focus back.
+      root.addEventListener("htmx:beforeSwap", (event) => {
+        if (!event.detail.shouldSwap) return;
+        const focused = root.contains(document.activeElement) ? document.activeElement.id : "";
+        const open = data.open;
+        document.addEventListener("htmx:afterSettle", () => {
+          const next = document.getElementById(root.id);
+          if (!next) return;
+          next.querySelector("details").open = open;
+          if (focused && document.activeElement === document.body) document.getElementById(focused)?.focus();
+        }, { once: true });
+      });
+      for (const line of root.querySelectorAll("g[data-gosh-series]")) {
+        line.toggleAttribute("data-gosh-off", this.off.includes(line.dataset.goshName));
+      }
+    },
+    // The name shows without Alpine; the button replaces it.
+    name: {
+      ":hidden"() {
+        return true;
+      },
+    },
+    key: {
+      ":hidden"() {
+        return false;
+      },
+      ":aria-pressed"() {
+        return String(!this.off.includes(this.$el.dataset.goshName));
+      },
+      "@click"() {
+        const { goshName, goshSeries } = this.$el.dataset;
+        const state = charts.get(this.$root.id);
+        const hide = !state.off.includes(goshName);
+        state.off = hide ? [...state.off, goshName] : state.off.filter((other) => other !== goshName);
+        this.off = state.off;
+        this.$root.querySelector(`g[data-gosh-series="${goshSeries}"]`).toggleAttribute("data-gosh-off", hide);
+      },
+    },
+  });
+
   // Password with Reveal.
   const reveal = () => ({
     shown: false,
@@ -1271,6 +1325,7 @@
     window.Alpine.data("goshCarousel", carousel);
     window.Alpine.data("goshSplitter", splitter);
     window.Alpine.data("goshChecks", checks);
+    window.Alpine.data("goshChart", chart);
     window.Alpine.data("goshImage", image);
     window.Alpine.data("goshPin", pin);
     window.Alpine.data("goshEditable", editable);

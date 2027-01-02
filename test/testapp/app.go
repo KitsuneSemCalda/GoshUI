@@ -149,6 +149,9 @@ func New(apiURL string, css []byte) http.Handler {
 	mux.HandleFunc("GET /members", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, sortable(r.URL.Query().Get("sort")))
 	})
+	mux.HandleFunc("GET /traffic", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, traffic(true))
+	})
 	mux.HandleFunc("GET /report", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Write([]byte("report"))

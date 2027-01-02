@@ -414,11 +414,26 @@ templ newer() {
 	@ui.Timer(ui.TimerProps{ID: "break", Label: "Break", Duration: time.Second, Source: "/activity", StartLabel: "Start break", ResetLabel: "Reset break"})
 }
 
+func trafficProps(updated bool) ui.LineChartProps {
+	props := ui.LineChartProps{ID: "traffic", Label: "Traffic", Toggle: true, Source: "/traffic",
+		Categories: []string{"Monday", "Tuesday", "Wednesday"},
+		Series:     []ui.ChartSeries{{Name: "Visits", Values: []float64{10, 30, 20}}, {Name: "Orders", Values: []float64{2, 5, 4}}}}
+	if updated {
+		props.Source = ""
+		props.Series[0].Values[2] = 45
+	}
+	return props
+}
+
 // wider shows the charts, layout helpers, the sortable table and the guides.
 templ wider(sort string) {
 	@ui.Sparkline(ui.SparklineProps{Label: "Visits", Values: []float64{3, 7, 5, 9}})
 	@ui.BarChart(ui.BarChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 20}}})
 	@ui.DonutChart(ui.DonutChartProps{Label: "Storage", Points: []ui.ChartPoint{{Label: "Photos", Value: 3}, {Label: "Documents", Value: 1}}})
+	@traffic(false)
+	@ui.AreaChart(ui.LineChartProps{ID: "signups", Label: "Signups", Categories: []string{"January", "February", "March"}, Series: []ui.ChartSeries{{Name: "Free", Values: []float64{1200, 1900, 2400}}, {Name: "Paid", Values: []float64{300, 500, 900}}}})
+	@ui.BarList(ui.BarListProps{Label: "Top pages", Sorted: true, Items: []ui.BarListItem{{Label: "/pricing", Value: 20}, {Label: "/a-very-long-address-of-a-page-that-has-to-wrap-somewhere", Value: 40, Href: "/components"}}})
+	@ui.BarSegment(ui.BarSegmentProps{Label: "Plans", Points: []ui.ChartPoint{{Label: "Free", Value: 3}, {Label: "Paid", Value: 1}}})
 	@ui.SimpleGrid(ui.SimpleGridProps{MinWidth: ui.WidthSm}) {
 		<div>Cell one</div>
 		<div>Cell two</div>
@@ -599,4 +614,10 @@ templ saved() {
 	@ui.Toast(ui.ToastProps{Region: "toasts", Status: ui.StatusSuccess}) {
 		Saved.
 	}
+}
+
+// traffic is a chart that refreshes itself until the server answers without
+// Source.
+templ traffic(updated bool) {
+	@ui.LineChart(trafficProps(updated))
 }

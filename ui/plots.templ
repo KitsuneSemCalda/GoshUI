@@ -1,0 +1,131 @@
+package ui
+
+templ barList(label string, attrs templ.Attributes, rows []barRow) {
+	<figure { attrs... }>
+		<figcaption class="gosh-label">{ label }</figcaption>
+		<ul>
+			for _, row := range rows {
+				<li>
+					if row.href == "" {
+						<span class="gosh-bar-name">{ row.label }</span>
+					} else {
+						<a
+							class="gosh-bar-name gosh-link underline"
+							href={ templ.URL(row.href) }
+							if row.id != "" {
+								id={ row.id }
+							}
+							if row.external {
+								rel={ externalRel }
+							}
+						>{ row.label }</a>
+					}
+					<span class="gosh-bar-value">{ row.text }</span>
+					<svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width={ row.width } height="1"></rect></svg>
+				</li>
+			}
+		</ul>
+	</figure>
+}
+
+templ barSegment(label string, attrs templ.Attributes, segments []segment) {
+	<figure { attrs... }>
+		<figcaption class="gosh-label">{ label }</figcaption>
+		<svg class="gosh-parts" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+			for _, s := range segments {
+				<rect class={ s.color } x={ s.x } width={ s.width } height="1"></rect>
+			}
+		</svg>
+		<ul>
+			for _, s := range segments {
+				@partLegend(s.slice)
+			}
+		</ul>
+	</figure>
+}
+
+// partLegend names a part of a whole, with its value and share.
+templ partLegend(s slice) {
+	<li>
+		<svg class={ "gosh-donut-key " + s.color } viewBox="0 0 1 1" aria-hidden="true" focusable="false"><rect width="1" height="1"></rect></svg>
+		<span>{ s.label }</span>
+		<span class="text-muted">{ s.text }</span>
+	</li>
+}
+
+templ seriesKey(line plotLine) {
+	<svg class={ "gosh-series-key " + line.class } viewBox="0 0 24 4" aria-hidden="true" focusable="false"><line x1="0" y1="2" x2="24" y2="2"></line></svg>
+	<span>{ line.name }</span>
+}
+
+templ seriesPlot(attrs templ.Attributes, view plot) {
+	<figure { attrs... }>
+		<figcaption class="gosh-label">{ view.label }</figcaption>
+		<ul class="gosh-plot-legend">
+			for _, line := range view.lines {
+				<li>
+					if view.toggle {
+						<span class="gosh-plot-name" x-bind="name">
+							@seriesKey(line)
+						</span>
+						<button type="button" class="gosh-plot-toggle" id={ view.id + "-key-" + line.number } data-gosh-series={ line.number } data-gosh-name={ line.name } aria-pressed="true" x-bind="key" hidden>
+							@seriesKey(line)
+						</button>
+					} else {
+						<span class="gosh-plot-name">
+							@seriesKey(line)
+						</span>
+					}
+				</li>
+			}
+		</ul>
+		<div class="gosh-plot-area" aria-hidden="true">
+			<div class="gosh-plot-axis">
+				<span>{ view.top }</span>
+				<span>{ view.bottom }</span>
+			</div>
+			<svg viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false">
+				<path class="gosh-plot-grid" d={ "M0 1H100M0 39H100M0 " + view.zero + "H100" }></path>
+				for _, line := range view.lines {
+					<g class={ line.class } data-gosh-series={ line.number } data-gosh-name={ line.name }>
+						<title>{ line.name }</title>
+						if line.area != "" {
+							<polygon points={ line.area }></polygon>
+						}
+						<polyline points={ line.points }></polyline>
+					</g>
+				}
+			</svg>
+			<div class="gosh-plot-ends">
+				<span>{ view.first }</span>
+				<span>{ view.last }</span>
+			</div>
+		</div>
+		<details class="gosh-plot-data">
+			<summary id={ view.id + "-data" }>{ view.dataLabel }</summary>
+			<div class="gosh-plot-table" role="group" aria-label={ view.label } tabindex="0">
+				<table>
+					<caption class="sr-only">{ view.label }</caption>
+					<thead>
+						<tr>
+							<th scope="col">{ view.categoryLabel }</th>
+							for _, line := range view.lines {
+								<th scope="col">{ line.name }</th>
+							}
+						</tr>
+					</thead>
+					<tbody>
+						for _, row := range view.rows {
+							<tr>
+								<th scope="row">{ row.category }</th>
+								for _, value := range row.values {
+									<td>{ value }</td>
+								}
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</details>
+	</figure>
+}

@@ -107,3 +107,43 @@ func TestChartsAndDownload(t *testing.T) {
 		}
 	})
 }
+
+func TestSeriesCharts(t *testing.T) {
+	swapped(t, func(t *testing.T, page playwright.Page) {
+		check(t, page.SetViewportSize(320, 640))
+		chart := page.Locator("#traffic")
+		orders := chart.Locator(`g[data-gosh-name="Orders"]`)
+		key := chart.GetByRole("button", playwright.LocatorGetByRoleOptions{Name: "Orders"})
+		data := chart.Locator("summary")
+		check(t, expect.Locator(orders).ToBeVisible())
+		check(t, key.Press("Enter"))
+		check(t, expect.Locator(key).ToHaveAttribute("aria-pressed", "false"))
+		check(t, expect.Locator(orders).ToBeHidden())
+		check(t, data.Press("Enter"))
+		check(t, expect.Locator(chart.GetByRole("cell", playwright.LocatorGetByRoleOptions{Name: "30"})).ToBeVisible())
+		check(t, key.Focus())
+
+		// The server answers five seconds later; the choices and focus stay.
+		check(t, expect.Locator(chart).Not().ToHaveAttribute("hx-get", "/traffic", playwright.LocatorAssertionsToHaveAttributeOptions{Timeout: playwright.Float(10000)}))
+		check(t, expect.Locator(chart.GetByRole("cell", playwright.LocatorGetByRoleOptions{Name: "45"})).ToBeVisible())
+		check(t, expect.Locator(key).ToHaveAttribute("aria-pressed", "false"))
+		check(t, expect.Locator(orders).ToBeHidden())
+		check(t, expect.Locator(key).ToBeFocused())
+		check(t, key.Press("Space"))
+		check(t, expect.Locator(orders).ToBeVisible())
+
+		whole := role(page, "figure", "Plans").Locator("svg").First()
+		if bar, part := box(t, whole), box(t, whole.Locator("rect").First()); part.Height < bar.Height-1 || part.Width < bar.Width*0.7 {
+			t.Errorf("a part of %+v in a bar of %+v", part, bar)
+		}
+		short, long := box(t, role(page, "figure", "Top pages").Locator("rect").Nth(1)), box(t, role(page, "figure", "Top pages").Locator("rect").Nth(0))
+		if short.Width >= long.Width*0.6 {
+			t.Errorf("bars of %v and %v", long.Width, short.Width)
+		}
+		overflows, err := page.Evaluate("document.documentElement.scrollWidth > 320")
+		check(t, err)
+		if overflows != false {
+			t.Error("the page scrolls horizontally at 320px")
+		}
+	})
+}
