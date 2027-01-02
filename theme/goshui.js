@@ -1162,7 +1162,102 @@
     },
   });
 
+  // Tour. The popover is opened by the browser; this moves between its steps.
+  const tour = () => ({
+    at: 0,
+    steps() {
+      return [...this.$root.querySelectorAll("[data-gosh-step]")];
+    },
+    // Removes the outline from the element of the last step.
+    unmark() {
+      for (const el of document.querySelectorAll("[data-gosh-spotlight]")) el.removeAttribute("data-gosh-spotlight");
+    },
+    show(at) {
+      const steps = this.steps();
+      this.at = at;
+      steps.forEach((step, i) => (step.hidden = i !== at));
+      this.$root.querySelector("[x-ref=count]").textContent = `${at + 1} / ${steps.length}`;
+      this.$root.querySelector("[x-bind=back]").setAttribute("aria-disabled", String(at === 0));
+      const next = this.$root.querySelector("[x-bind=next]");
+      next.textContent = at === steps.length - 1 ? next.dataset.done : next.dataset.next;
+      this.unmark();
+      const target = document.getElementById(steps[at].dataset.goshStep);
+      target?.setAttribute("data-gosh-spotlight", "");
+      target?.scrollIntoView({ block: "center" });
+    },
+    destroy() {
+      this.unmark();
+    },
+    panel: {
+      "@toggle"(event) {
+        if (event.newState === "open") this.show(0);
+        else this.unmark();
+      },
+    },
+    controls: {
+      ":hidden"() {
+        return false;
+      },
+    },
+    back: {
+      "@click"() {
+        if (this.at > 0) this.show(this.at - 1);
+      },
+    },
+    next: {
+      "@click"() {
+        if (this.at < this.steps().length - 1) this.show(this.at + 1);
+        else this.$root.hidePopover();
+      },
+    },
+  });
+
+  // FloatingPanel. Moved through CSSOM, which the strict policy allows.
+  const floating = () => ({
+    grab: null,
+    move(left, top) {
+      const panel = this.$root;
+      const within = (n, max) => Math.round(Math.min(Math.max(0, max), Math.max(0, n)));
+      const page = document.documentElement;
+      panel.style.inset = "auto";
+      panel.style.left = `${within(left, page.clientWidth - panel.offsetWidth)}px`;
+      panel.style.top = `${within(top, page.clientHeight - panel.offsetHeight)}px`;
+    },
+    panel: {
+      "@keydown.escape"() {
+        this.$root.hidePopover();
+      },
+    },
+    handle: {
+      ":hidden"() {
+        return false;
+      },
+      "@keydown"(event) {
+        const step = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const box = this.$root.getBoundingClientRect();
+        this.move(box.left + step[0], box.top + step[1]);
+      },
+      "@pointerdown"(event) {
+        event.preventDefault();
+        event.currentTarget.setPointerCapture(event.pointerId);
+        event.currentTarget.focus();
+        const box = this.$root.getBoundingClientRect();
+        this.grab = [event.clientX - box.left, event.clientY - box.top];
+      },
+      "@pointermove"(event) {
+        if (this.grab) this.move(event.clientX - this.grab[0], event.clientY - this.grab[1]);
+      },
+      "@lostpointercapture"() {
+        this.grab = null;
+      },
+    },
+  });
+
   document.addEventListener("alpine:init", () => {
+    window.Alpine.data("goshTour", tour);
+    window.Alpine.data("goshFloating", floating);
     window.Alpine.data("goshDrop", drop);
     window.Alpine.data("goshColorMode", colorMode);
     window.Alpine.data("goshColor", color);

@@ -1,0 +1,44 @@
+package ui
+
+templ sparkline(attrs templ.Attributes, points string) {
+	<svg viewBox="0 0 100 30" preserveAspectRatio="none" { attrs... }>
+		<polyline points={ points }></polyline>
+	</svg>
+}
+
+templ barChart(label string, attrs templ.Attributes, bars []bar) {
+	<table { attrs... }>
+		<caption class="gosh-label">{ label }</caption>
+		<tbody>
+			for _, b := range bars {
+				<tr>
+					<th scope="row">{ b.label }</th>
+					<td class="gosh-bar-cell" aria-hidden="true">
+						<svg viewBox="0 0 100 1" preserveAspectRatio="none" focusable="false"><rect width={ b.width } height="1"></rect></svg>
+					</td>
+					<td class="gosh-bar-value">{ b.text }</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+}
+
+templ donutChart(label string, attrs templ.Attributes, slices []slice) {
+	<figure { attrs... }>
+		<figcaption class="gosh-label">{ label }</figcaption>
+		<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+			for _, s := range slices {
+				<circle class={ s.color } cx="18" cy="18" r="14" pathLength="100" stroke-dasharray={ s.dash } stroke-dashoffset={ s.offset } transform="rotate(-90 18 18)"></circle>
+			}
+		</svg>
+		<ul>
+			for _, s := range slices {
+				<li>
+					<svg class={ "gosh-donut-key " + s.color } viewBox="0 0 1 1" aria-hidden="true" focusable="false"><rect width="1" height="1"></rect></svg>
+					<span>{ s.label }</span>
+					<span class="text-muted">{ s.text }</span>
+				</li>
+			}
+		</ul>
+	</figure>
+}

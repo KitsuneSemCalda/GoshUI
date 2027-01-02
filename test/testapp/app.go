@@ -146,6 +146,13 @@ func New(apiURL string, css []byte) http.Handler {
 	mux.HandleFunc("GET /choices", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, sent(r.FormValue("view")+"+"+r.FormValue("score")))
 	})
+	mux.HandleFunc("GET /members", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, sortable(r.URL.Query().Get("sort")))
+	})
+	mux.HandleFunc("GET /report", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Write([]byte("report"))
+	})
 	mux.HandleFunc("GET /new-sent", func(w http.ResponseWriter, r *http.Request) {
 		r.ParseForm()
 		typed := r.Form.Get("sign-typed")

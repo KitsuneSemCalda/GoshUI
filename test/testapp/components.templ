@@ -14,6 +14,13 @@ var (
 	roles    = []ui.Option{{Value: "admin", Label: "Administrator"}, {Value: "reader", Label: "Reader"}}
 )
 
+func members(sort string) []string {
+	if sort == "desc" {
+		return []string{"Zoe", "Max", "Ada"}
+	}
+	return []string{"Ada", "Max", "Zoe"}
+}
+
 func pageURL(n int) string { return "/components?page=" + strconv.Itoa(n) }
 
 // components shows every component in the given theme.
@@ -92,7 +99,7 @@ templ components(theme string) {
 							}
 						}
 					}
-					@ui.Table(ui.TableProps{Caption: "Members"}) {
+					@ui.Table(ui.TableProps{Caption: "Crew"}) {
 						<thead><tr><th scope="col">Name</th><th scope="col">E-mail</th><th scope="col">Role</th></tr></thead>
 						<tbody><tr><td>Ana Souza</td><td>ana.souza@a-rather-long-domain.example.com</td><td>Administrator</td></tr></tbody>
 					}
@@ -151,6 +158,7 @@ templ widgets() {
 	@enhancements()
 	@extras()
 					@newer()
+					@wider("")
 	@shell()
 	@display()
 	@advanced()
@@ -403,6 +411,80 @@ templ newer() {
 		<span>Contoso</span>
 	}
 	@ui.Timer(ui.TimerProps{ID: "break", Label: "Break", Duration: time.Second, Source: "/activity", StartLabel: "Start break", ResetLabel: "Reset break"})
+}
+
+// wider shows the charts, layout helpers, the sortable table and the guides.
+templ wider(sort string) {
+	@ui.Sparkline(ui.SparklineProps{Label: "Visits", Values: []float64{3, 7, 5, 9}})
+	@ui.BarChart(ui.BarChartProps{Label: "Sales by region", Points: []ui.ChartPoint{{Label: "North", Value: 40}, {Label: "South", Value: 20}}})
+	@ui.DonutChart(ui.DonutChartProps{Label: "Storage", Points: []ui.ChartPoint{{Label: "Photos", Value: 3}, {Label: "Documents", Value: 1}}})
+	@ui.SimpleGrid(ui.SimpleGridProps{MinWidth: ui.WidthSm}) {
+		<div>Cell one</div>
+		<div>Cell two</div>
+	}
+	@ui.Box(ui.BoxProps{Class: "relative self-start"}) {
+		@ui.Avatar(ui.AvatarProps{Name: "Fay Cruz"})
+		@ui.Float(ui.FloatProps{}) {
+			@ui.Badge(ui.BadgeProps{}) {
+				3
+			}
+		}
+	}
+	@ui.Box(ui.BoxProps{Class: "px-4"}) {
+		@ui.Bleed(ui.BleedProps{}) {
+			<hr/>
+		}
+	}
+	@ui.Sticky(ui.StickyProps{}) {
+		<p>Sticky note</p>
+	}
+	@ui.Prose(ui.SlotProps{}) {
+		<h2>Release notes</h2>
+		<p>Long text with <a href="#main">a link</a>.</p>
+	}
+	@sortable(sort)
+	@ui.PopoverTrigger("welcome-tour", ui.ButtonProps{}) {
+		Start tour
+	}
+	@ui.Tour(ui.TourProps{ID: "welcome-tour", Label: "Welcome", Steps: []ui.TourStep{
+		{Title: "Navigation", Text: "Pages are here.", Target: "sections-nav"},
+		{Title: "Members", Text: "Your team is listed here.", Target: "crew"},
+	}})
+	@ui.PopoverTrigger("pad-panel", ui.ButtonProps{}) {
+		Open scratchpad
+	}
+	@ui.FloatingPanel(ui.FloatingPanelProps{ID: "pad-panel", Title: "Scratchpad"}) {
+		<p>Keep this open while you work.</p>
+	}
+	@ui.DownloadButton(ui.DownloadButtonProps{Href: "/report", Filename: "report.txt"}) {
+		Download report
+	}
+}
+
+// sortable is a table that the server sorts by name.
+templ sortable(sort string) {
+	<div id="crew">
+		@ui.Table(ui.TableProps{Caption: "Roster", Selectable: true}) {
+			<thead>
+				<tr>
+					@ui.SelectAllHeader("Select all roster")
+					if sort == "desc" {
+						@ui.SortHeader(ui.SortHeaderProps{ID: "sort-name", Label: "Member", Sort: ui.SortDescending, URL: "/members?sort=asc", Target: "crew"})
+					} else {
+						@ui.SortHeader(ui.SortHeaderProps{ID: "sort-name", Label: "Member", Sort: ui.SortAscending, URL: "/members?sort=desc", Target: "crew"})
+					}
+				</tr>
+			</thead>
+			<tbody>
+				for _, name := range members(sort) {
+					<tr>
+						@ui.SelectCell(ui.SelectCellProps{Name: "member", Value: name, Label: "Select " + name})
+						<td>{ name }</td>
+					</tr>
+				}
+			</tbody>
+		}
+	</div>
 }
 
 // enhancements shows the optional behavior of the components.

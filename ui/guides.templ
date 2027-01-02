@@ -1,0 +1,35 @@
+package ui
+
+templ tour(props TourProps, attrs templ.Attributes) {
+	<div id={ props.ID } popover role="dialog" aria-label={ props.Label } x-data="goshTour" x-bind="panel" { attrs... }>
+		<div aria-live="polite">
+			for _, step := range props.Steps {
+				<div data-gosh-step={ step.Target }>
+					<p class="font-bold">{ step.Title }</p>
+					<p>{ step.Text }</p>
+				</div>
+			}
+		</div>
+		<div class="flex flex-wrap items-center gap-2">
+			<span class="flex flex-wrap items-center gap-2" x-bind="controls" hidden>
+				<span class="gosh-help text-muted" x-ref="count"></span>
+				<button type="button" class={ buttonClass(Outline, ButtonSm, "") } x-bind="back">{ orDefault(props.BackLabel, "Back") }</button>
+				<button type="button" class={ buttonClass(Solid, ButtonSm, "") } x-bind="next" data-next={ orDefault(props.NextLabel, "Next") } data-done={ orDefault(props.DoneLabel, "Done") } autofocus>{ orDefault(props.NextLabel, "Next") }</button>
+			</span>
+			<button type="button" class={ buttonClass(Ghost, ButtonSm, "ms-auto") } popovertarget={ props.ID } popovertargetaction="hide">{ orDefault(props.CloseLabel, "Close") }</button>
+		</div>
+	</div>
+}
+
+templ floatingPanel(props FloatingPanelProps, attrs templ.Attributes) {
+	<div id={ props.ID } popover="manual" role="dialog" aria-labelledby={ props.ID + "-title" } x-data="goshFloating" x-bind="panel" { attrs... }>
+		<div class="gosh-floating-header">
+			<p class="font-bold" id={ props.ID + "-title" }>{ props.Title }</p>
+			<button type="button" class={ buttonClass(Ghost, ButtonSm, "gosh-floating-move ms-auto") } aria-label={ orDefault(props.MoveLabel, "Move panel") } x-bind="handle" hidden>&#10021;</button>
+			<button type="button" class={ buttonClass(Ghost, ButtonSm, "") } aria-label={ orDefault(props.CloseLabel, "Close") } popovertarget={ props.ID } popovertargetaction="hide" autofocus>&times;</button>
+		</div>
+		<div>
+			{ children... }
+		</div>
+	</div>
+}

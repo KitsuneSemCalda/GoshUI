@@ -12,6 +12,8 @@ import (
 type TableProps struct {
 	// Caption names the table. It is read by screen readers and not shown.
 	Caption string
+	// Selectable makes a SelectAllHeader work over the SelectCell boxes (Alpine).
+	Selectable bool
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	Attrs templ.Attributes
@@ -24,7 +26,13 @@ func Table(props TableProps) templ.Component {
 	if strings.TrimSpace(props.Caption) == "" {
 		errs = append(errs, errors.New("Caption is required to name the table"))
 	}
-	return validated("Table", errors.Join(errs...), table(props.Caption, styled(props.Attrs, props.Class, "gosh-table")))
+	attrs := styled(props.Attrs, props.Class, "gosh-table")
+	if props.Selectable {
+		errs = append(errs, checkReserved(props.Attrs, "x-data", "x-bind"))
+		attrs["x-data"] = "goshChecks"
+		attrs["x-bind"] = "group"
+	}
+	return validated("Table", errors.Join(errs...), table(props.Caption, attrs))
 }
 
 // AvatarSize is the size of an Avatar. The zero value is AvatarMd.

@@ -1,0 +1,25 @@
+package ui
+
+templ sortHeader(props SortHeaderProps, attrs, link templ.Attributes, glyph string) {
+	<th scope="col" { attrs... }>
+		<a href={ templ.URL(props.URL) } { link... }>
+			{ props.Label }
+			<span aria-hidden="true">{ glyph }</span>
+		</a>
+	</th>
+}
+
+templ selectCell(props SelectCellProps) {
+	<td>
+		<input class="gosh-check" type="checkbox" name={ props.Name } value={ props.Value } aria-label={ props.Label } checked?={ props.Checked }/>
+	</td>
+}
+
+templ selectAllHeader(label string) {
+	<th scope="col">
+		<span class="sr-only">{ label }</span>
+		<span x-bind="allRow" hidden>
+			<input class="gosh-check" type="checkbox" aria-label={ label } x-ref="all" x-bind="all"/>
+		</span>
+	</th>
+}

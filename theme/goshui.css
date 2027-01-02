@@ -1894,6 +1894,283 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .gosh-sparkline {
+    display: inline-block;
+    width: 8rem;
+    height: 2rem;
+    overflow: visible;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+
+    & polyline {
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  .gosh-bar-chart {
+    width: 100%;
+    border-collapse: collapse;
+
+    & caption {
+      text-align: start;
+      margin-bottom: var(--gosh-space-2);
+    }
+
+    & th,
+    & td {
+      padding: var(--gosh-space-1) var(--gosh-space-2) var(--gosh-space-1) 0;
+      text-align: start;
+      font-size: var(--gosh-text-sm);
+      font-weight: var(--gosh-font-weight-normal);
+      overflow-wrap: anywhere;
+    }
+
+    & .gosh-bar-cell {
+      width: 60%;
+
+      & > svg {
+        display: block;
+        width: 100%;
+        height: 0.75rem;
+        fill: var(--gosh-color-primary);
+      }
+    }
+
+    & .gosh-bar-value {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .gosh-donut {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gosh-space-4);
+
+    & > figcaption {
+      width: 100%;
+    }
+
+    & > svg {
+      width: 8rem;
+      height: 8rem;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 5;
+    }
+
+    & li {
+      display: flex;
+      align-items: center;
+      gap: var(--gosh-space-2);
+      font-size: var(--gosh-text-sm);
+    }
+  }
+
+  .gosh-donut-key {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex-shrink: 0;
+    fill: currentcolor;
+  }
+
+  .gosh-float {
+    position: absolute;
+    display: inline-flex;
+    line-height: 1;
+
+    /* What is under it must not show through. */
+    & > * {
+      background-color: var(--gosh-color-background);
+    }
+  }
+
+  .gosh-float-top-end {
+    top: 0;
+    inset-inline-end: 0;
+    translate: 50% -50%;
+  }
+
+  .gosh-float-top-start {
+    top: 0;
+    inset-inline-start: 0;
+    translate: -50% -50%;
+  }
+
+  .gosh-float-bottom-end {
+    bottom: 0;
+    inset-inline-end: 0;
+    translate: 50% 50%;
+  }
+
+  .gosh-float-bottom-start {
+    bottom: 0;
+    inset-inline-start: 0;
+    translate: -50% 50%;
+  }
+
+  /* Start and end swap sides, so the shift does too. */
+  [dir="rtl"] :is(.gosh-float-top-end, .gosh-float-bottom-end, .gosh-float-top-start, .gosh-float-bottom-start) {
+    scale: -1 1;
+
+    & > * {
+      scale: -1 1;
+    }
+  }
+
+  .gosh-sticky {
+    position: sticky;
+    top: 0;
+    z-index: var(--gosh-layer-sticky);
+    background-color: var(--gosh-color-background);
+  }
+
+  .gosh-sticky-bottom {
+    top: auto;
+    bottom: 0;
+  }
+
+  .gosh-prose {
+    max-width: 65ch;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+
+    & > * + * {
+      margin-top: var(--gosh-space-4);
+    }
+
+    & :is(h2, h3, h4) {
+      font-weight: var(--gosh-font-weight-bold);
+      line-height: 1.25;
+    }
+
+    & h2 {
+      font-size: var(--gosh-text-2xl);
+      margin-top: var(--gosh-space-8);
+    }
+
+    & h3 {
+      font-size: var(--gosh-text-xl);
+      margin-top: var(--gosh-space-6);
+    }
+
+    & ul {
+      list-style: disc;
+      padding-inline-start: var(--gosh-space-6);
+    }
+
+    & ol {
+      list-style: decimal;
+      padding-inline-start: var(--gosh-space-6);
+    }
+
+    & a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    & a:focus-visible {
+      outline: var(--gosh-focus-width) solid var(--gosh-color-focus);
+      outline-offset: var(--gosh-focus-offset);
+    }
+
+    & blockquote {
+      padding-inline-start: var(--gosh-space-4);
+      border-inline-start: 4px solid var(--gosh-color-border);
+    }
+
+    & :is(code, pre) {
+      font-family: var(--gosh-font-mono);
+      font-size: var(--gosh-text-sm);
+      background-color: var(--gosh-color-surface);
+    }
+
+    & pre {
+      padding: var(--gosh-space-3);
+      overflow-x: auto;
+    }
+
+    & img {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  /* The column of the boxes is only as wide as they are. */
+  .gosh-table :is(th, td):has(> input[type="checkbox"], > [x-bind="allRow"]) {
+    width: 1%;
+  }
+
+  .gosh-table tr:has(input:checked) {
+    background-color: var(--gosh-color-surface);
+  }
+
+  .gosh-sort {
+    display: inline-flex;
+    gap: var(--gosh-space-1);
+    min-height: 2rem;
+    align-items: center;
+  }
+
+  /* At the bottom, so that it does not cover the middle of the page. */
+  .gosh-popover.gosh-tour {
+    position: fixed;
+    inset: auto var(--gosh-space-4) var(--gosh-space-4) var(--gosh-space-4);
+    width: min(24rem, calc(100% - 2rem));
+    margin-inline: auto;
+    padding: var(--gosh-space-4);
+
+    & [aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &:popover-open {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gosh-space-3);
+    }
+  }
+
+  [data-gosh-spotlight] {
+    outline: 3px solid var(--gosh-color-focus);
+    outline-offset: 4px;
+  }
+
+  .gosh-floating {
+    position: fixed;
+    inset: auto var(--gosh-space-4) var(--gosh-space-4) auto;
+    width: min(20rem, calc(100% - 2rem));
+    max-height: 80vh;
+    margin: 0;
+    padding: var(--gosh-space-3);
+    overflow: auto;
+    border: 1px solid var(--gosh-color-border);
+    border-radius: var(--gosh-radius-lg);
+    background-color: var(--gosh-color-background);
+    color: var(--gosh-color-foreground);
+    box-shadow: var(--gosh-shadow-lg);
+  }
+
+  .gosh-floating-header {
+    display: flex;
+    align-items: center;
+    gap: var(--gosh-space-1);
+    margin-bottom: var(--gosh-space-2);
+  }
+
+  .gosh-floating-move {
+    cursor: move;
+    touch-action: none;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
   .gosh-skip-nav:focus-visible,
   .gosh-nav-link:focus-visible,
   .gosh-color:focus-visible,
