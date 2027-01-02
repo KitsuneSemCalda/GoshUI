@@ -5,14 +5,34 @@ templ inputField(props InputFieldProps) {
 		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
 		if props.Reveal {
 			<div class="flex flex-col gap-stack-xs" x-data="goshReveal">
-				<input { props.inputAttributes()... }/>
+				@inputControl(props)
 				<button type="button" class={ buttonClass(Ghost, ButtonSm, "self-start") } aria-controls={ props.ID } aria-pressed="false" x-bind="toggle" hidden>{ orDefault(props.RevealLabel, "Show password") }</button>
 			</div>
 		} else {
-			<input { props.inputAttributes()... }/>
+			@inputControl(props)
 		}
 		@fieldMessages(props.field())
 	</div>
+}
+
+// inputControl is the input, joined to its addons when it has any.
+templ inputControl(props InputFieldProps) {
+	if props.grouped() {
+		<div class="gosh-input-group">
+			if props.Prefix != "" {
+				<span class="gosh-addon" id={ props.ID + "-prefix" }>{ props.Prefix }</span>
+			}
+			<input { props.inputAttributes()... }/>
+			if props.Suffix != "" {
+				<span class="gosh-addon" id={ props.ID + "-suffix" }>{ props.Suffix }</span>
+			}
+			if props.Action != nil {
+				@props.Action
+			}
+		</div>
+	} else {
+		<input { props.inputAttributes()... }/>
+	}
 }
 
 templ fieldMessages(f formField) {

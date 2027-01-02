@@ -1,0 +1,64 @@
+package ui
+
+import "strconv"
+
+templ colorPicker(props ColorPickerProps) {
+	<div { props.field().wrapper(props.Class)... }>
+		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
+		<div class="flex flex-col gap-stack-xs" x-data="goshColor">
+			<div class="flex items-center gap-2">
+				<input { props.inputAttributes()... }/>
+				<code class="gosh-code" x-bind="text" hidden>{ props.value() }</code>
+			</div>
+			if len(props.Swatches) > 0 {
+				<div class="gosh-swatches" role="group" aria-label={ orDefault(props.SwatchesLabel, "Suggested colors") } x-bind="list" hidden>
+					for _, color := range props.Swatches {
+						<button
+							type="button"
+							class="gosh-swatch-button"
+							data-color={ color }
+							aria-label={ color }
+							aria-pressed="false"
+							x-bind="swatch"
+							disabled?={ props.Disabled }
+						>
+							<svg viewBox="0 0 1 1" aria-hidden="true" focusable="false"><rect width="1" height="1" fill={ color }></rect></svg>
+						</button>
+					}
+				</div>
+			}
+		</div>
+		@fieldMessages(props.field())
+	</div>
+}
+
+templ signaturePad(props SignaturePadProps) {
+	<div { props.field().wrapper(props.Class)... }>
+		<span class="gosh-label" id={ props.ID + "-label" }>{ props.Label }</span>
+		<div class="flex flex-col gap-stack-xs" x-data="goshSignature" x-bind="root">
+			<svg viewBox={ "0 0 " + strconv.Itoa(signatureWidth) + " " + strconv.Itoa(signatureHeight) } x-bind="pad" { props.padAttributes()... }>
+				<path d={ props.Value } x-ref="path"></path>
+			</svg>
+			<input type="hidden" name={ props.Name } value={ props.Value } data-default={ props.Value } x-ref="value" disabled?={ props.Disabled }/>
+			if !props.Disabled {
+				<button type="button" class={ buttonClass(Outline, ButtonSm, "self-start") } x-bind="clear" hidden>{ orDefault(props.ClearLabel, "Clear") }</button>
+			}
+		</div>
+		@fieldMessages(props.field())
+	</div>
+}
+
+templ avatarGroup(props AvatarGroupProps, attrs templ.Attributes) {
+	<ul { attrs... }>
+		for _, person := range props.shown() {
+			<li>
+				@Avatar(person)
+			</li>
+		}
+		if rest := len(props.Avatars) - len(props.shown()); rest > 0 {
+			<li>
+				<span class={ "gosh-avatar gosh-avatar-more " + avatarSizes[props.Avatars[0].Size] } role="img" aria-label={ props.moreLabel(rest) }>+{ strconv.Itoa(rest) }</span>
+			</li>
+		}
+	</ul>
+}

@@ -1,0 +1,47 @@
+package ui
+
+import "time"
+
+templ timeElement(attrs templ.Attributes, text string) {
+	<time { attrs... }>{ text }</time>
+}
+
+templ qrCode(attrs templ.Attributes, side, path string) {
+	<svg viewBox={ "0 0 " + side + " " + side } shape-rendering="crispEdges" { attrs... }>
+		<rect width={ side } height={ side } fill="#ffffff"></rect>
+		<path d={ path } fill="#000000"></path>
+	</svg>
+}
+
+templ marquee(attrs templ.Attributes, pause string) {
+	<div { attrs... }>
+		<label class="gosh-marquee-pause">
+			<input class="gosh-check" type="checkbox"/>
+			<span>{ pause }</span>
+		</label>
+		<div class="gosh-marquee-window">
+			<div class="gosh-marquee-track">
+				<div class="gosh-marquee-copy">
+					{ children... }
+				</div>
+				<div class="gosh-marquee-copy" aria-hidden="true" inert>
+					{ children... }
+				</div>
+			</div>
+		</div>
+	</div>
+}
+
+templ timer(props TimerProps) {
+	<div { props.attributes()... }>
+		<div class="gosh-timer-value" role="timer" aria-label={ props.Label } x-ref="value">{ clock(int(props.Duration / time.Second)) }</div>
+		<p class="sr-only" role="status" x-ref="status"></p>
+		<div class="flex gap-2" x-bind="controls" hidden>
+			<button type="button" class={ buttonClass(Outline, ButtonSm, "") } x-bind="toggleButton">{ orDefault(props.StartLabel, "Start") }</button>
+			<button type="button" class={ buttonClass(Ghost, ButtonSm, "") } x-bind="resetButton">{ orDefault(props.ResetLabel, "Reset") }</button>
+		</div>
+		if props.Source != "" {
+			<div { lazyAttributes(props.Source, false)... } x-ref="done"></div>
+		}
+	</div>
+}

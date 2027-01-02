@@ -1,0 +1,65 @@
+package ui
+
+templ navbar(props NavbarProps, attrs templ.Attributes) {
+	<header { attrs... }>
+		if props.Brand != nil {
+			<div class="gosh-navbar-brand">
+				@props.Brand
+			</div>
+		}
+		<button type="button" class={ buttonClass(Outline, ButtonSm, "gosh-nav-toggle") } popovertarget={ props.ID }>{ orDefault(props.MenuLabel, "Menu") }</button>
+		<nav class="gosh-nav-panel gosh-navbar-links" id={ props.ID } popover aria-label={ orDefault(props.Label, "Main") }>
+			@navLinks(props.Items, "")
+		</nav>
+		<div class="gosh-navbar-actions">
+			{ children... }
+		</div>
+	</header>
+}
+
+templ sidebar(props SidebarProps, attrs templ.Attributes) {
+	<div { attrs... }>
+		<button type="button" class={ buttonClass(Outline, ButtonSm, "gosh-nav-toggle") } popovertarget={ props.ID }>{ orDefault(props.MenuLabel, "Menu") }</button>
+		<nav class="gosh-nav-panel gosh-sidebar-links" id={ props.ID } popover aria-label={ orDefault(props.Label, "Sidebar") }>
+			for i, section := range props.Sections {
+				<div>
+					if section.Title != "" {
+						<p class="gosh-nav-title" id={ props.titleID(i) }>{ section.Title }</p>
+						@navLinks(section.Items, props.titleID(i))
+					} else {
+						@navLinks(section.Items, "")
+					}
+				</div>
+			}
+		</nav>
+	</div>
+}
+
+templ navLinks(items []NavItem, labelledBy string) {
+	<ul
+		class="gosh-nav-list"
+		if labelledBy != "" {
+			aria-labelledby={ labelledBy }
+		}
+	>
+		for _, item := range items {
+			<li>
+				<a href={ templ.URL(item.Href) } { item.attributes("gosh-nav-link")... }>{ item.Label }</a>
+			</li>
+		}
+	</ul>
+}
+
+templ colorModeButton(props ColorModeButtonProps) {
+	<button
+		type="button"
+		class={ buttonClass(props.Variant, props.Size, props.Class) }
+		x-data="goshColorMode"
+		x-bind="button"
+		data-mode={ props.Mode.String() }
+		data-light={ props.labels()[0] }
+		data-dark={ props.labels()[1] }
+		data-system={ props.labels()[2] }
+		hidden
+	>{ props.labels()[props.Mode] }</button>
+}

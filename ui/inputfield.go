@@ -2,6 +2,7 @@ package ui
 
 import (
 	"errors"
+	"strings"
 
 	"github.com/a-h/templ"
 )
@@ -61,6 +62,11 @@ type InputFieldProps struct {
 	Reveal bool
 	// RevealLabel is the text of that button. It defaults to "Show password".
 	RevealLabel string
+	// Prefix and Suffix are short texts joined to the input, such as "https://"
+	// or "kg". They are read as part of its description.
+	Prefix, Suffix string
+	// Action is joined to the end of the input, such as a Button.
+	Action templ.Component
 	// Class adds classes to the wrapper.
 	Class string
 	// Attrs adds attributes to the input, such as autocomplete, hx-* and x-*.
@@ -102,7 +108,24 @@ func (p InputFieldProps) inputAttributes() templ.Attributes {
 		attrs["x-bind"] = "input"
 	}
 	addValidation(attrs, p.ValidateURL, p.ID)
+	if ids := p.addonIDs(); ids != "" {
+		attrs["aria-describedby"] = strings.TrimSpace(ids + " " + p.field().describedBy())
+	}
 	return attrs
+}
+
+func (p InputFieldProps) grouped() bool { return p.Prefix != "" || p.Suffix != "" || p.Action != nil }
+
+// addonIDs lists the ids of the texts joined to the input.
+func (p InputFieldProps) addonIDs() string {
+	var ids []string
+	if p.Prefix != "" {
+		ids = append(ids, p.ID+"-prefix")
+	}
+	if p.Suffix != "" {
+		ids = append(ids, p.ID+"-suffix")
+	}
+	return strings.Join(ids, " ")
 }
 
 // InputField renders a labeled input with an optional hint and error message.

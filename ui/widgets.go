@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/KitsuneSemCalda/GoshUI/internal/class"
 	"github.com/a-h/templ"
 )
 
@@ -283,6 +284,12 @@ type FileFieldProps struct {
 	// SizeError is shown for a larger file. It defaults to "The file is too
 	// large.".
 	SizeError string
+	// Dropzone makes a large area to drop files on. The native input already
+	// accepts them; Alpine marks the area while files are over it.
+	Dropzone bool
+	// DropLabel is the hint of that area. It defaults to "Choose a file or drop
+	// it here.". Accept does not limit dropped files: check them on the server.
+	DropLabel string
 	// Class adds classes to the wrapper.
 	Class string
 	// Attrs adds attributes to the input.
@@ -294,6 +301,9 @@ func (p FileFieldProps) field() formField { return formField{p.ID, p.Name, p.Lab
 func (p FileFieldProps) inputAttributes() templ.Attributes {
 	attrs := p.field().control("gosh-input gosh-file", p.Attrs, p.Required, p.Disabled)
 	attrs["type"] = "file"
+	if p.Dropzone {
+		attrs["class"] = class.Merge("gosh-input gosh-file gosh-dropzone", attrs["class"].(string))
+	}
 	if p.Accept != "" {
 		attrs["accept"] = p.Accept
 	}

@@ -936,7 +936,238 @@
     },
   });
 
+  // FileField with Dropzone: marks the area while files are over it. The native
+  // input takes the drop.
+  const drop = () => ({
+    depth: 0,
+    zone: {
+      ":data-over"() {
+        return this.depth > 0 ? "" : null;
+      },
+      "@dragenter"() {
+        this.depth++;
+      },
+      "@dragleave"() {
+        this.depth--;
+      },
+      "@drop"() {
+        this.depth = 0;
+      },
+    },
+  });
+
+  // ColorModeButton. The mode of <html> is the state; a cookie lets the server
+  // render it on the next page.
+  const modes = ["light", "dark", "system"];
+  const colorMode = () => ({
+    mode: "light",
+    init() {
+      this.mode = document.documentElement.dataset.theme || this.$el.dataset.mode;
+    },
+    button: {
+      ":hidden"() {
+        return false;
+      },
+      "x-text"() {
+        return this.$root.dataset[this.mode];
+      },
+      "@click"() {
+        const next = modes[(modes.indexOf(this.mode) + 1) % modes.length];
+        const secure = location.protocol === "https:" ? "; Secure" : "";
+        document.documentElement.dataset.theme = next;
+        document.cookie = `gosh-theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+        window.dispatchEvent(new CustomEvent("gosh:color-mode", { detail: next }));
+      },
+      // Every button of the page follows.
+      "@gosh:color-mode.window"(event) {
+        this.mode = event.detail;
+      },
+    },
+  });
+
+  // ColorPicker. The input is the state; its text and swatches follow it.
+  const color = () => ({
+    value: "",
+    init() {
+      this.value = this.$el.querySelector("input").value;
+    },
+    input: {
+      "@input"(event) {
+        this.value = event.target.value;
+      },
+      "@change"(event) {
+        this.value = event.target.value;
+      },
+    },
+    text: {
+      ":hidden"() {
+        return false;
+      },
+      "x-text"() {
+        return this.value;
+      },
+    },
+    list: {
+      ":hidden"() {
+        return false;
+      },
+    },
+    swatch: {
+      ":aria-pressed"() {
+        return String(this.value === this.$el.dataset.color.toLowerCase());
+      },
+      "@click"(event) {
+        const input = this.$root.querySelector("input[type=color]");
+        if (input.disabled) return;
+        input.value = event.currentTarget.dataset.color.toLowerCase();
+        notify(input);
+      },
+    },
+  });
+
+  // SignaturePad. Each stroke adds to the path, which is what the form sends.
+  const signature = () => ({
+    drawing: false,
+    // Stays below the limit that ValidateSignature accepts.
+    limit: 99000,
+    point(event) {
+      const svg = event.currentTarget;
+      const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      const within = (n, max) => Math.round(Math.min(max, Math.max(0, n)));
+      return `${within(at.x, svg.viewBox.baseVal.width)} ${within(at.y, svg.viewBox.baseVal.height)}`;
+    },
+    extend(command) {
+      const path = this.$refs.path;
+      const d = path.getAttribute("d") ?? "";
+      if (d.length < this.limit) path.setAttribute("d", d + command);
+    },
+    finish() {
+      if (!this.drawing) return;
+      this.drawing = false;
+      this.$refs.value.value = this.$refs.path.getAttribute("d");
+      this.$refs.value.dispatchEvent(new Event("change", { bubbles: true }));
+    },
+    erase() {
+      this.$refs.path.setAttribute("d", "");
+      this.$refs.value.value = "";
+    },
+    pad: {
+      "@pointerdown"(event) {
+        const svg = event.currentTarget;
+        if (event.button !== 0 || svg.hasAttribute("data-disabled")) return;
+        event.preventDefault();
+        svg.setPointerCapture(event.pointerId);
+        this.drawing = true;
+        // The second point makes a single tap visible.
+        const at = this.point(event);
+        this.extend(`M${at}L${at}`);
+      },
+      "@pointermove"(event) {
+        if (this.drawing) this.extend(`L${this.point(event)}`);
+      },
+      "@lostpointercapture"() {
+        this.finish();
+      },
+    },
+    clear: {
+      ":hidden"() {
+        return false;
+      },
+      "@click"() {
+        this.erase();
+        this.$refs.value.dispatchEvent(new Event("change", { bubbles: true }));
+      },
+    },
+    root: {
+      // A form reset does not restore hidden inputs by itself.
+      "@reset.window"(event) {
+        if (!event.target.contains(this.$refs.value)) return;
+        const saved = this.$refs.value.dataset.default;
+        this.$refs.value.value = saved;
+        this.$refs.path.setAttribute("d", saved);
+      },
+    },
+  });
+
+  // Timer. Time is measured against the clock, so that a slow tab does not drift.
+  const timer = () => ({
+    interval: 0,
+    // Milliseconds counted before the last start.
+    counted: 0,
+    since: 0,
+    done: false,
+    init() {
+      if (this.$el.hasAttribute("data-autostart")) this.start();
+    },
+    destroy() {
+      clearInterval(this.interval);
+    },
+    elapsed() {
+      return this.counted + (this.interval ? Date.now() - this.since : 0);
+    },
+    show() {
+      const { seconds, up } = this.$root.dataset;
+      const passed = Math.floor(this.elapsed() / 1000);
+      const total = up !== undefined ? Number(seconds) + passed : Math.max(0, Number(seconds) - passed);
+      const two = (n) => String(n).padStart(2, "0");
+      const hours = Math.floor(total / 3600);
+      const text = `${two(Math.floor(total / 60) % 60)}:${two(total % 60)}`;
+      this.$root.querySelector("[x-ref=value]").textContent = hours ? `${hours}:${text}` : text;
+      if (up === undefined && total === 0 && this.interval) this.finish();
+    },
+    start() {
+      if (this.done) this.reset();
+      this.since = Date.now();
+      this.interval = setInterval(() => this.show(), 250);
+      this.label();
+    },
+    stop() {
+      this.counted = this.elapsed();
+      clearInterval(this.interval);
+      this.interval = 0;
+      this.label();
+    },
+    finish() {
+      this.stop();
+      this.done = true;
+      this.$root.querySelector("[x-ref=status]").textContent = this.$root.dataset.done;
+      load(this.$root.querySelector(":scope > [data-gosh-pending]"));
+    },
+    reset() {
+      this.stop();
+      this.counted = 0;
+      this.done = false;
+      this.$root.querySelector("[x-ref=status]").textContent = "";
+      this.show();
+    },
+    label() {
+      const data = this.$root.dataset;
+      this.$root.querySelector("[x-bind=toggleButton]").textContent = this.interval ? data.pause : data.start;
+    },
+    controls: {
+      ":hidden"() {
+        return false;
+      },
+    },
+    toggleButton: {
+      "@click"() {
+        if (this.interval) this.stop();
+        else this.start();
+      },
+    },
+    resetButton: {
+      "@click"() {
+        this.reset();
+      },
+    },
+  });
+
   document.addEventListener("alpine:init", () => {
+    window.Alpine.data("goshDrop", drop);
+    window.Alpine.data("goshColorMode", colorMode);
+    window.Alpine.data("goshColor", color);
+    window.Alpine.data("goshSignature", signature);
+    window.Alpine.data("goshTimer", timer);
     window.Alpine.data("goshCalendar", calendar);
     window.Alpine.data("goshDatePicker", datePicker);
     window.Alpine.data("goshSelected", selected);

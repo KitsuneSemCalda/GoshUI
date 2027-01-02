@@ -150,6 +150,7 @@ templ widgets() {
 	@ui.FileField(ui.FileFieldProps{ID: "photo", Name: "photo", Label: "Photo", Accept: "image/*"})
 	@enhancements()
 	@extras()
+					@newer()
 	@shell()
 	@display()
 	@advanced()
@@ -364,6 +365,44 @@ templ shell() {
 			Board
 		}
 	}
+}
+
+// newer shows the input composition, app navigation, advanced entries and
+// display utilities.
+templ newer() {
+	@ui.Navbar(ui.NavbarProps{ID: "main-nav", Label: "Application", MenuLabel: "Open navigation", Brand: templ.Raw("Acme"), Items: navItems}) {
+		@ui.ColorModeButton(ui.ColorModeButtonProps{Variant: ui.Outline})
+	}
+	@ui.Sidebar(ui.SidebarProps{ID: "sections-nav", Label: "Workspace", MenuLabel: "Open workspace", Sections: []ui.NavSection{{Title: "Team", Items: navItems}}})
+	<form hx-get="/new-sent" hx-target="#new-sent">
+		@ui.InputField(ui.InputFieldProps{ID: "price", Name: "price", Label: "Price", Prefix: "R$", Suffix: ".00", Action: ui.Button(ui.ButtonProps{Variant: ui.Outline})})
+		@ui.Toggle(ui.ToggleProps{ID: "bold", Name: "bold", Label: "Bold"})
+		@ui.ToggleGroup(ui.CheckboxGroupProps{ID: "marks", Name: "mark", Label: "Marks", Max: 2, Options: []ui.Option{{Value: "i", Label: "Italic"}, {Value: "u", Label: "Underline"}, {Value: "s", Label: "Strike"}}})
+		@ui.ColorPicker(ui.ColorPickerProps{ID: "brand", Name: "brand", Label: "Brand color", Value: "#005fcc", Swatches: []string{"#b91c1c", "#166534"}})
+		@ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", ClearLabel: "Erase signature"})
+		@ui.Button(ui.ButtonProps{Type: ui.TypeSubmit}) {
+			Submit extras
+		}
+	</form>
+	<div id="new-sent"></div>
+	@ui.FileField(ui.FileFieldProps{ID: "drop", Name: "drop", Label: "Attachment", Dropzone: true})
+	@ui.LinkBox(ui.BoxProps{Class: "rounded-md border border-border p-4", Attrs: templ.Attributes{"id": "story"}}) {
+		@ui.LinkOverlay(ui.LinkProps{Href: "#story"}) {
+			Read the story
+		}
+		<p>The whole card is clickable.</p>
+		@ui.Link(ui.LinkProps{Href: "#main"}) {
+			Author
+		}
+	}
+	@ui.AvatarGroup(ui.AvatarGroupProps{Label: "Reviewers", Max: 2, Avatars: []ui.AvatarProps{{Name: "Ana Souza"}, {Name: "Bo Lima"}, {Name: "Cy Reis"}}})
+	@ui.QRCode(ui.QRCodeProps{Value: "https://example.com/invite/4815", Label: "Invitation link"})
+	@ui.Time(ui.TimeProps{At: time.Date(2027, time.March, 4, 0, 0, 0, 0, time.UTC)})
+	@ui.Marquee(ui.MarqueeProps{Label: "Partners", PauseLabel: "Pause partners"}) {
+		<span>Northwind</span>
+		<span>Contoso</span>
+	}
+	@ui.Timer(ui.TimerProps{ID: "break", Label: "Break", Duration: time.Second, Source: "/activity", StartLabel: "Start break", ResetLabel: "Reset break"})
 }
 
 // enhancements shows the optional behavior of the components.

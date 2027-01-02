@@ -1,0 +1,37 @@
+package ui
+
+templ toggle(props ToggleProps) {
+	<span { props.field().wrapper("inline-flex self-start " + props.Class)... }>
+		<label class="gosh-toggle">
+			<input { props.inputAttributes()... }/>
+			if props.Icon {
+				<span class="gosh-icon" aria-hidden="true">
+					{ children... }
+				</span>
+			} else {
+				<span>{ props.Label }</span>
+			}
+		</label>
+	</span>
+}
+
+templ toggleGroup(props CheckboxGroupProps) {
+	<fieldset { props.fieldsetAttributes()... }>
+		<legend class="gosh-label">{ props.Label }</legend>
+		<div class="gosh-segments">
+			for i, option := range props.Options {
+				<label class="gosh-segment">
+					<input { props.toggleAttributes(i, option)... }/>
+					<span>{ option.Label }</span>
+				</label>
+			}
+		</div>
+		@fieldMessages(props.field())
+	</fieldset>
+}
+
+templ linkOverlay(href string, attrs templ.Attributes) {
+	<a href={ templ.URL(href) } { attrs... }>
+		{ children... }
+	</a>
+}

@@ -94,16 +94,28 @@ templ comboboxOptions(listID string, options []Option) {
 	}
 }
 
+// fileInput is the input, with the message of MaxSize when it has one.
+templ fileInput(props FileFieldProps) {
+	if props.MaxSize > 0 {
+		<div class="flex flex-col gap-stack-xs" x-data="goshFile">
+			<input { props.inputAttributes()... }/>
+			<p class="gosh-error" role="alert" x-text="error"></p>
+		</div>
+	} else {
+		<input { props.inputAttributes()... }/>
+	}
+}
+
 templ fileField(props FileFieldProps) {
 	<div { props.field().wrapper(props.Class)... }>
 		<label class="gosh-label" for={ props.ID }>{ props.Label }</label>
-		if props.MaxSize > 0 {
-			<div class="flex flex-col gap-stack-xs" x-data="goshFile">
-				<input { props.inputAttributes()... }/>
-				<p class="gosh-error" role="alert" x-text="error"></p>
+		if props.Dropzone {
+			<div class="flex flex-col gap-stack-xs" x-data="goshDrop" x-bind="zone">
+				@fileInput(props)
+				<p class="gosh-help text-muted">{ orDefault(props.DropLabel, "Choose a file or drop it here.") }</p>
 			</div>
 		} else {
-			<input { props.inputAttributes()... }/>
+			@fileInput(props)
 		}
 		@fieldMessages(props.field())
 	</div>
