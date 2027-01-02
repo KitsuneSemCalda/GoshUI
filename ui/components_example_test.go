@@ -28,7 +28,7 @@ func ExampleLink() {
 func ExampleButtonLink() {
 	render(ui.ButtonLink(ui.LinkProps{Href: "/users/new"}, ui.Solid, ui.ButtonMd), templ.Raw("New user"))
 	// Output:
-	// <a href="/users/new" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-10 px-4 text-sm">New user</a>
+	// <a href="/users/new" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-control-md px-4 text-sm">New user</a>
 }
 
 func ExampleContainer() {
@@ -154,13 +154,13 @@ func ExampleDialog() {
 func ExampleDialogTrigger() {
 	render(ui.DialogTrigger("edit", ui.ButtonProps{}), templ.Raw("Edit"))
 	// Output:
-	// <button class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-10 px-4 text-sm" command="show-modal" commandfor="edit" type="button">Edit</button>
+	// <button class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-control-md px-4 text-sm" command="show-modal" commandfor="edit" type="button">Edit</button>
 }
 
 func ExampleDialogClose() {
 	render(ui.DialogClose("edit", ui.ButtonProps{Variant: ui.Outline}), templ.Raw("Cancel"))
 	// Output:
-	// <button class="gosh-button border-border text-foreground hover:bg-surface min-h-10 px-4 text-sm" command="close" commandfor="edit" type="button">Cancel</button>
+	// <button class="gosh-button border-border text-foreground hover:bg-surface min-h-control-md px-4 text-sm" command="close" commandfor="edit" type="button">Cancel</button>
 }
 
 func ExamplePopover() {
@@ -172,7 +172,7 @@ func ExamplePopover() {
 func ExamplePopoverTrigger() {
 	render(ui.PopoverTrigger("actions", ui.ButtonProps{}), templ.Raw("Actions"))
 	// Output:
-	// <button class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-10 px-4 text-sm" popovertarget="actions" type="button">Actions</button>
+	// <button class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-control-md px-4 text-sm" popovertarget="actions" type="button">Actions</button>
 }
 
 func ExampleBreadcrumb() {
@@ -205,7 +205,7 @@ func ExampleTable() {
 func ExampleAvatar() {
 	render(ui.Avatar(ui.AvatarProps{Name: "Ana Souza"}))
 	// Output:
-	// <span role="img" aria-label="Ana Souza" class="gosh-avatar size-10 text-sm">AS</span>
+	// <span role="img" aria-label="Ana Souza" class="gosh-avatar size-control-md text-sm">AS</span>
 }
 
 func ExampleAccordion() {
@@ -220,7 +220,7 @@ func ExampleAccordion() {
 func ExampleNumberField() {
 	render(ui.NumberField(ui.NumberFieldProps{ID: "seats", Name: "seats", Label: "Seats", Value: 1, Min: 1, Max: 10}))
 	// Output:
-	// <div class="flex flex-col gap-stack-xs" id="seats-field"><label class="gosh-label" for="seats">Seats</label><div class="flex items-center gap-2" x-data="goshStepper"><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-10 px-4 text-base" aria-label="Decrease" aria-controls="seats" x-bind="decrease" hidden>−</button><input class="gosh-input" id="seats" max="10" min="1" name="seats" step="1" type="number" value="1" x-ref="input"><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-10 px-4 text-base" aria-label="Increase" aria-controls="seats" x-bind="increase" hidden>+</button></div></div>
+	// <div class="flex flex-col gap-stack-xs" id="seats-field"><label class="gosh-label" for="seats">Seats</label><div class="flex items-center gap-2" x-data="goshStepper"><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-control-md px-4 text-base" aria-label="Decrease" aria-controls="seats" x-bind="decrease" hidden>−</button><input class="gosh-input" id="seats" max="10" min="1" name="seats" step="1" type="number" value="1" x-ref="input"><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-control-md px-4 text-base" aria-label="Increase" aria-controls="seats" x-bind="increase" hidden>+</button></div></div>
 }
 
 func ExampleSliderField() {
@@ -238,7 +238,7 @@ func ExampleTagsField() {
 func ExampleCopyButton() {
 	render(ui.CopyButton(ui.CopyButtonProps{Text: "go get example.com/x"}))
 	// Output:
-	// <span class="contents" x-data="goshCopy" data-text="go get example.com/x" data-label="Copy" data-copied="Copied" data-failed="Copy failed"><button class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-10 px-4 text-sm" hidden type="button" x-bind="button"><span x-text="text" aria-live="polite">Copy</span></button></span>
+	// <span class="contents" x-data="goshCopy" data-text="go get example.com/x" data-label="Copy" data-copied="Copied" data-failed="Copy failed"><button class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-control-md px-4 text-sm" hidden type="button" x-bind="button"><span x-text="text" aria-live="polite">Copy</span></button></span>
 }
 
 func ExampleConfirmDialog() {
@@ -247,7 +247,7 @@ func ExampleConfirmDialog() {
 		Action: templ.Attributes{"hx-delete": "/users/1"},
 	}))
 	// Output:
-	// <dialog id="remove" class="gosh-dialog" role="alertdialog" aria-labelledby="remove-title" aria-describedby="remove-message"><h2 class="gosh-heading text-lg" id="remove-title">Delete the user?</h2><p class="pt-2" id="remove-message">This cannot be undone.</p><div class="flex flex-wrap justify-end gap-2 pt-4"><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-10 px-4 text-sm" command="close" commandfor="remove" autofocus>Cancel</button><button class="gosh-button border-transparent bg-danger text-on-danger hover:underline min-h-10 px-4 text-sm" command="close" commandfor="remove" hx-delete="/users/1" type="button">Confirm</button></div></dialog>
+	// <dialog id="remove" class="gosh-dialog" role="alertdialog" aria-labelledby="remove-title" aria-describedby="remove-message"><h2 class="gosh-heading text-lg" id="remove-title">Delete the user?</h2><p class="pt-2" id="remove-message">This cannot be undone.</p><div class="flex flex-wrap justify-end gap-2 pt-4"><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-control-md px-4 text-sm" command="close" commandfor="remove" autofocus>Cancel</button><button class="gosh-button border-transparent bg-danger text-on-danger hover:underline min-h-control-md px-4 text-sm" command="close" commandfor="remove" hx-delete="/users/1" type="button">Confirm</button></div></dialog>
 }
 
 func ExampleSkeleton() {
@@ -286,7 +286,7 @@ func ExampleTabs() {
 func ExampleTooltip() {
 	render(ui.Tooltip(ui.TooltipProps{ID: "send-hint", Text: "By e-mail"}, ui.ButtonProps{}), templ.Raw("Send"))
 	// Output:
-	// <span class="gosh-tooltip" x-data="goshTooltip" x-bind="root"><button aria-describedby="send-hint" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-10 px-4 text-sm" type="button">Send</button><span role="tooltip" id="send-hint">By e-mail</span></span>
+	// <span class="gosh-tooltip" x-data="goshTooltip" x-bind="root"><button aria-describedby="send-hint" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-control-md px-4 text-sm" type="button">Send</button><span role="tooltip" id="send-hint">By e-mail</span></span>
 }
 
 func ExampleMenu() {
@@ -295,7 +295,7 @@ func ExampleMenu() {
 		Items: []ui.MenuItem{{Label: "Open", Href: "/open"}},
 	}))
 	// Output:
-	// <div class="contents" x-data="goshMenu"><button aria-haspopup="menu" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-10 px-4 text-sm" hidden id="file-trigger" popovertarget="file" type="button" x-bind="trigger">File</button><div id="file" class="gosh-popover gosh-menu" popover="auto" role="menu" aria-labelledby="file-trigger" x-bind="list"><a href="/open" class="gosh-menuitem" role="menuitem">Open</a></div></div>
+	// <div class="contents" x-data="goshMenu"><button aria-haspopup="menu" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-control-md px-4 text-sm" hidden id="file-trigger" popovertarget="file" type="button" x-bind="trigger">File</button><div id="file" class="gosh-popover gosh-menu" popover="auto" role="menu" aria-labelledby="file-trigger" x-bind="list"><a href="/open" class="gosh-menuitem" role="menuitem">Open</a></div></div>
 }
 
 func ExampleCombobox() {
@@ -322,13 +322,13 @@ func ExampleFileField() {
 func ExampleIconButton() {
 	render(ui.IconButton("Open menu", ui.ButtonProps{Variant: ui.Ghost}), templ.Raw("☰"))
 	// Output:
-	// <button aria-label="Open menu" class="gosh-button gosh-icon-button border-transparent text-foreground hover:bg-surface min-h-10 text-sm min-w-10 px-0" type="button"><span class="gosh-icon" aria-hidden="true">☰</span> </button>
+	// <button aria-label="Open menu" class="gosh-button gosh-icon-button border-transparent text-foreground hover:bg-surface min-h-control-md text-sm min-w-control-md px-0" type="button"><span class="gosh-icon" aria-hidden="true">☰</span> </button>
 }
 
 func ExampleCloseButton() {
 	render(ui.CloseButton(ui.CloseButtonProps{Attrs: templ.Attributes{"command": "close", "commandfor": "menu"}}))
 	// Output:
-	// <button aria-label="Close" class="gosh-button gosh-icon-button border-transparent text-foreground hover:bg-surface min-h-10 min-w-10 px-0 text-xl" command="close" commandfor="menu" type="button"><span class="gosh-icon" aria-hidden="true">&times;</span> </button>
+	// <button aria-label="Close" class="gosh-button gosh-icon-button border-transparent text-foreground hover:bg-surface min-h-control-md min-w-control-md px-0 text-xl" command="close" commandfor="menu" type="button"><span class="gosh-icon" aria-hidden="true">&times;</span> </button>
 }
 
 func ExampleButtonGroup() {
@@ -415,7 +415,7 @@ func ExamplePinInput() {
 func ExampleEditable() {
 	render(ui.Editable(ui.EditableProps{ID: "name", Label: "Name", Value: "Ana", EditURL: "/name/edit"}))
 	// Output:
-	// <div class="gosh-editable" id="name"><span class="text-sm text-muted">Name</span><div class="flex flex-wrap items-center gap-2"><span>Ana</span> <button aria-label="Edit Name" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-8 px-3 text-sm" hx-get="/name/edit" hx-push-url="false" hx-swap="outerHTML" hx-target="#name" id="name-edit" type="button">Edit</button></div></div>
+	// <div class="gosh-editable" id="name"><span class="text-sm text-muted">Name</span><div class="flex flex-wrap items-center gap-2"><span>Ana</span> <button aria-label="Edit Name" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-control-sm px-3 text-sm" hx-get="/name/edit" hx-push-url="false" hx-swap="outerHTML" hx-target="#name" id="name-edit" type="button">Edit</button></div></div>
 }
 
 func ExampleEditableForm() {
@@ -423,7 +423,7 @@ func ExampleEditableForm() {
 		ID: "name", Name: "name", Label: "Name", Value: "Ana", SaveURL: "/name", CancelURL: "/name",
 	}))
 	// Output:
-	// <form class="gosh-editable" hx-post="/name" hx-push-url="false" hx-swap="outerHTML" hx-target="this" id="name" method="post" x-bind="form" x-data="goshEditable"><div class="flex flex-col gap-stack-xs" id="name-input-field"><label class="gosh-label" for="name-input">Name</label> <input autofocus class="gosh-input" id="name-input" name="name" type="text" value="Ana"></div><div class="flex flex-wrap gap-2"><button type="submit" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-8 px-3 text-sm">Save</button> <button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-8 px-3 text-sm" hx-get="/name" hx-target="#name" hx-swap="outerHTML" x-ref="cancel">Cancel</button></div></form>
+	// <form class="gosh-editable" hx-post="/name" hx-push-url="false" hx-swap="outerHTML" hx-target="this" id="name" method="post" x-bind="form" x-data="goshEditable"><div class="flex flex-col gap-stack-xs" id="name-input-field"><label class="gosh-label" for="name-input">Name</label> <input autofocus class="gosh-input" id="name-input" name="name" type="text" value="Ana"></div><div class="flex flex-wrap gap-2"><button type="submit" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-control-sm px-3 text-sm">Save</button> <button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-control-sm px-3 text-sm" hx-get="/name" hx-target="#name" hx-swap="outerHTML" x-ref="cancel">Cancel</button></div></form>
 }
 
 func ExampleCenter() {

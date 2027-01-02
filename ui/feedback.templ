@@ -6,9 +6,9 @@ templ badge(attrs templ.Attributes) {
 	</span>
 }
 
-templ spinner(label string, attrs templ.Attributes) {
+templ spinner(label, size string, attrs templ.Attributes) {
 	<span role="status" { attrs... }>
-		<span class="gosh-spinner" aria-hidden="true"></span>
+		<span class={ size } aria-hidden="true"></span>
 		<span class="sr-only">{ label }</span>
 	</span>
 }

@@ -56,7 +56,7 @@ func ExampleHoverCard() {
 func ExampleToggleTip() {
 	render(ui.ToggleTip(ui.ToggleTipProps{ID: "plan-tip", Label: "About plans", Text: "Billed monthly."}))
 	// Output:
-	// <button aria-label="About plans" class="gosh-button gosh-icon-button border-transparent text-foreground hover:bg-surface min-h-8 text-sm min-w-8 px-0" popovertarget="plan-tip" type="button"><span class="gosh-icon" aria-hidden="true"><span aria-hidden="true">&#9432;</span></span> </button><div id="plan-tip" class="gosh-popover gosh-toggle-tip" popover="auto">Billed monthly.</div>
+	// <button aria-label="About plans" class="gosh-button gosh-icon-button border-transparent text-foreground hover:bg-surface min-h-control-sm text-sm min-w-control-sm px-0" popovertarget="plan-tip" type="button"><span class="gosh-icon" aria-hidden="true"><span aria-hidden="true">&#9432;</span></span> </button><div id="plan-tip" class="gosh-popover gosh-toggle-tip" popover="auto">Billed monthly.</div>
 }
 
 func ExampleActionBar() {

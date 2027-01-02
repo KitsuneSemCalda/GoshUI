@@ -35,20 +35,20 @@ func Table(props TableProps) templ.Component {
 	return validated("Table", errors.Join(errs...), table(props.Caption, attrs))
 }
 
-// AvatarSize is the size of an Avatar. The zero value is AvatarMd.
-type AvatarSize int
+// AvatarSize is the Size of an Avatar.
+type AvatarSize = Size
 
 // Avatar sizes.
 const (
-	AvatarMd AvatarSize = iota
-	AvatarSm
-	AvatarLg
+	AvatarMd = SizeMd
+	AvatarSm = SizeSm
+	AvatarLg = SizeLg
 )
 
 var avatarSizes = map[AvatarSize]string{
-	AvatarMd: "size-10 text-sm",
-	AvatarSm: "size-8 text-sm",
-	AvatarLg: "size-12 text-base",
+	AvatarMd: "size-control-md text-sm",
+	AvatarSm: "size-control-sm text-sm",
+	AvatarLg: "size-control-lg text-base",
 }
 
 // AvatarProps configures an Avatar. Name is required.
@@ -56,8 +56,10 @@ type AvatarProps struct {
 	Name string
 	// Src is the picture. Without it, or if it fails to load, the initials of
 	// Name are shown.
-	Src  string
-	Size AvatarSize
+	Src        string
+	Size       AvatarSize
+	Palette    Palette
+	Appearance Appearance
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	// Attrs adds attributes to the avatar. With Src they go on the element
@@ -82,6 +84,7 @@ func initials(name string) string {
 func Avatar(props AvatarProps) templ.Component {
 	errs := []error{
 		checkKnown("size", props.Size, avatarSizes), checkClass(props.Attrs),
+		checkKnown("palette", props.Palette, palettes), checkKnown("appearance", props.Appearance, appearances),
 		checkReserved(props.Attrs, "src", "alt", "role", "aria-label"),
 	}
 	if strings.TrimSpace(props.Name) == "" {
@@ -90,7 +93,7 @@ func Avatar(props AvatarProps) templ.Component {
 	if props.Src != "" {
 		errs = append(errs, checkReserved(props.Attrs, "x-data"))
 	}
-	attrs := styled(props.Attrs, props.Class, "gosh-avatar", avatarSizes[props.Size])
+	attrs := styled(props.Attrs, props.Class, "gosh-avatar", avatarSizes[props.Size], colorClasses(props.Appearance, props.Palette, PaletteAuto))
 	return validated("Avatar", errors.Join(errs...), avatar(props, attrs, pictureWrapper(props.Attrs)))
 }
 

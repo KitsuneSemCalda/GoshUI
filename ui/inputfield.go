@@ -71,6 +71,8 @@ type InputFieldProps struct {
 	Class string
 	// Attrs adds attributes to the input, such as autocomplete, hx-* and x-*.
 	Attrs templ.Attributes
+	// Size is that of the control.
+	Size Size
 }
 
 func (p InputFieldProps) field() formField {
@@ -99,7 +101,7 @@ func (p InputFieldProps) validate() error {
 }
 
 func (p InputFieldProps) inputAttributes() templ.Attributes {
-	attrs := p.field().control("gosh-input", p.Attrs, p.Required, p.Disabled)
+	attrs := p.field().control("gosh-input"+" "+controlSizes[p.Size], p.Attrs, p.Required, p.Disabled)
 	attrs["type"] = inputTypes[p.Type]
 	if p.Value != "" {
 		attrs["value"] = p.Value
@@ -130,5 +132,8 @@ func (p InputFieldProps) addonIDs() string {
 
 // InputField renders a labeled input with an optional hint and error message.
 func InputField(props InputFieldProps) templ.Component {
+	if err := checkKnown("size", props.Size, controlSizes); err != nil {
+		return validated("InputField", err, nil)
+	}
 	return validated("InputField", props.validate(), inputField(props))
 }

@@ -47,7 +47,7 @@ func ExampleButton() {
 		Attrs:   templ.Attributes{"hx-post": "/cart", "hx-disabled-elt": "this"},
 	}), templ.Raw("Add to cart"))
 	// Output:
-	// <button class="gosh-button border-border text-foreground hover:bg-surface min-h-10 px-4 text-sm" hx-disabled-elt="this" hx-post="/cart" type="button">Add to cart</button>
+	// <button class="gosh-button border-border text-foreground hover:bg-surface min-h-control-md px-4 text-sm" hx-disabled-elt="this" hx-post="/cart" type="button">Add to cart</button>
 }
 
 // When swapping a Disclosure with HTMX, set Open to keep it expanded.

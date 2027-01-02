@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/KitsuneSemCalda/GoshUI/internal/class"
 	"github.com/a-h/templ"
 )
 
@@ -91,6 +92,7 @@ type DownloadButtonProps struct {
 	Filename string
 	Variant  ButtonVariant
 	Size     ButtonSize
+	Palette  Palette
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	Attrs templ.Attributes
@@ -100,7 +102,7 @@ type DownloadButtonProps struct {
 // checks that the user may have it.
 func DownloadButton(props DownloadButtonProps) templ.Component {
 	errs := []error{
-		checkKnown("variant", props.Variant, buttonVariants),
+		checkColors(props.Variant, props.Palette),
 		checkKnown("size", props.Size, buttonSizes),
 		checkClass(props.Attrs),
 		checkReserved(props.Attrs, "href", "download", "hx-boost"),
@@ -111,7 +113,7 @@ func DownloadButton(props DownloadButtonProps) templ.Component {
 	if strings.ContainsAny(props.Filename, "/\\\x00\r\n") {
 		errs = append(errs, errors.New("Filename must be a name, without a path"))
 	}
-	attrs := styled(props.Attrs, "", buttonClass(props.Variant, props.Size, props.Class))
+	attrs := styled(props.Attrs, "", class.Merge("gosh-button", buttonColors(props.Variant, props.Palette), buttonSizes[props.Size], props.Class))
 	attrs["download"] = true
 	if props.Filename != "" {
 		attrs["download"] = props.Filename

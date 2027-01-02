@@ -159,6 +159,7 @@ templ widgets() {
 	@extras()
 					@newer()
 					@wider("")
+					@recipes()
 	@shell()
 	@display()
 	@advanced()
@@ -484,6 +485,29 @@ templ sortable(sort string) {
 				}
 			</tbody>
 		}
+	</div>
+}
+
+// recipes shows palettes, appearances and sizes.
+templ recipes() {
+	<div id="recipes" class="flex flex-wrap items-center gap-2">
+		@ui.Button(ui.ButtonProps{Palette: ui.PaletteSuccess}) {
+			Approve
+		}
+		@ui.Button(ui.ButtonProps{Variant: ui.Subtle, Palette: ui.PaletteDanger, Size: ui.ButtonSm}) {
+			Discard
+		}
+		@ui.Button(ui.ButtonProps{Variant: ui.Plain, Size: ui.ButtonLg}) {
+			Later
+		}
+		for _, appearance := range []ui.Appearance{ui.AppearanceOutline, ui.AppearanceSolid, ui.AppearanceSubtle, ui.AppearancePlain} {
+			@ui.Badge(ui.BadgeProps{Status: ui.StatusWarning, Appearance: appearance}) {
+				Pending
+			}
+		}
+		@ui.Spinner(ui.SpinnerProps{Size: ui.SizeLg, Label: "Working"})
+		@ui.InputField(ui.InputFieldProps{ID: "compact", Name: "compact", Label: "Compact", Size: ui.SizeSm})
+		@ui.InputField(ui.InputFieldProps{ID: "roomy", Name: "roomy", Label: "Roomy", Size: ui.SizeLg})
 	</div>
 }
 

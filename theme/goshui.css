@@ -30,9 +30,24 @@
     --gosh-color-success: #166534;
     --gosh-color-warning: #854d0e;
     --gosh-color-info: #1d4ed8;
+    --gosh-color-on-success: #ffffff;
+    --gosh-color-on-warning: #ffffff;
+    --gosh-color-on-info: #ffffff;
     color-scheme: light;
     --gosh-color-primary-hover: color-mix(in srgb, var(--gosh-color-primary) 85%, var(--gosh-color-background));
     --gosh-color-highlight: color-mix(in srgb, var(--gosh-color-warning) 25%, var(--gosh-color-background));
+
+    /* Tints for subtle appearances. */
+    --gosh-color-primary-subtle: color-mix(in srgb, var(--gosh-color-primary) 12%, var(--gosh-color-background));
+    --gosh-color-danger-subtle: color-mix(in srgb, var(--gosh-color-danger) 12%, var(--gosh-color-background));
+    --gosh-color-success-subtle: color-mix(in srgb, var(--gosh-color-success) 12%, var(--gosh-color-background));
+    --gosh-color-warning-subtle: color-mix(in srgb, var(--gosh-color-warning) 12%, var(--gosh-color-background));
+    --gosh-color-info-subtle: color-mix(in srgb, var(--gosh-color-info) 12%, var(--gosh-color-background));
+
+    /* Height of small, medium and large controls. */
+    --gosh-control-sm: 2rem;
+    --gosh-control-md: 2.5rem;
+    --gosh-control-lg: 3rem;
 
     /* Spacing */
     --gosh-space-1: 0.25rem;
@@ -100,6 +115,9 @@
     --gosh-color-success: #4ade80;
     --gosh-color-warning: #facc15;
     --gosh-color-info: #93c5fd;
+    --gosh-color-on-success: #171717;
+    --gosh-color-on-warning: #171717;
+    --gosh-color-on-info: #171717;
     color-scheme: dark;
   }
 
@@ -118,6 +136,9 @@
       --gosh-color-success: #4ade80;
       --gosh-color-warning: #facc15;
       --gosh-color-info: #93c5fd;
+      --gosh-color-on-success: #171717;
+      --gosh-color-on-warning: #171717;
+      --gosh-color-on-info: #171717;
       color-scheme: dark;
     }
   }
@@ -141,6 +162,14 @@
   --color-warning: var(--gosh-color-warning);
   --color-success: var(--gosh-color-success);
   --color-on-danger: var(--gosh-color-on-danger);
+  --color-on-success: var(--gosh-color-on-success);
+  --color-on-warning: var(--gosh-color-on-warning);
+  --color-on-info: var(--gosh-color-on-info);
+  --color-primary-subtle: var(--gosh-color-primary-subtle);
+  --color-danger-subtle: var(--gosh-color-danger-subtle);
+  --color-success-subtle: var(--gosh-color-success-subtle);
+  --color-warning-subtle: var(--gosh-color-warning-subtle);
+  --color-info-subtle: var(--gosh-color-info-subtle);
   --color-muted: var(--gosh-color-muted);
 
   --spacing-1: var(--gosh-space-1);
@@ -149,6 +178,9 @@
   --spacing-4: var(--gosh-space-4);
   --spacing-6: var(--gosh-space-6);
   --spacing-8: var(--gosh-space-8);
+  --spacing-control-sm: var(--gosh-control-sm);
+  --spacing-control-md: var(--gosh-control-md);
+  --spacing-control-lg: var(--gosh-control-lg);
   --spacing-stack-xs: var(--gosh-space-1);
   --spacing-stack-sm: var(--gosh-space-2);
   --spacing-stack-md: var(--gosh-space-4);
@@ -528,7 +560,7 @@
 
   .gosh-input {
     width: 100%;
-    min-height: 2.5rem;
+    min-height: var(--gosh-control-md);
     padding: var(--gosh-space-2) var(--gosh-space-3);
     border: 1px solid var(--gosh-color-border);
     border-radius: var(--gosh-radius-md);
@@ -595,6 +627,11 @@
     border-inline-start-width: 4px;
     border-radius: var(--gosh-radius-md);
     background-color: var(--gosh-color-background);
+  }
+
+  /* The focus color may not show on the fill. */
+  .gosh-alert-solid :focus-visible {
+    outline-color: currentcolor;
   }
 
   .gosh-badge {

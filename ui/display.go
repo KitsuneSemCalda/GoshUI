@@ -136,6 +136,9 @@ type TagProps struct {
 	Remove templ.Attributes
 	// RemoveLabel starts the name of the button. It defaults to "Remove".
 	RemoveLabel string
+	Palette     Palette
+	Appearance  Appearance
+	Size        Size
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	Attrs templ.Attributes
@@ -167,6 +170,11 @@ func Tag(props TagProps) templ.Component {
 		checkClass(props.Attrs), checkReserved(props.Attrs, "x-data", "x-bind"),
 		checkReserved(props.Remove, "type", "class", "aria-label", "x-bind", "hidden"),
 	}
+	errs = append(errs,
+		checkKnown("palette", props.Palette, palettes),
+		checkKnown("appearance", props.Appearance, appearances),
+		checkKnown("size", props.Size, labelSizes),
+	)
 	if strings.TrimSpace(props.Label) == "" {
 		errs = append(errs, errors.New("Label is required"))
 	}
@@ -176,7 +184,7 @@ func Tag(props TagProps) templ.Component {
 	if props.Remove != nil && !hasRequest(props.Remove) {
 		errs = append(errs, errors.New("Remove needs a request, such as hx-delete"))
 	}
-	attrs := styled(props.Attrs, props.Class, "gosh-tag")
+	attrs := styled(props.Attrs, props.Class, "gosh-tag", colorClasses(props.Appearance, props.Palette, PaletteAuto), labelSizes[props.Size])
 	if props.removable() {
 		attrs["x-data"] = "goshDismiss"
 		if props.Remove != nil {

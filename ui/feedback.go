@@ -33,6 +33,10 @@ var statusClasses = map[Status]string{
 // AlertProps configures an Alert.
 type AlertProps struct {
 	Status Status
+	// Palette colors it instead of the color of the Status, which still says how
+	// it is announced.
+	Palette    Palette
+	Appearance Appearance
 	// Dismissible adds a button that removes the alert.
 	Dismissible bool
 	// CloseLabel names that button. It defaults to "Dismiss".
@@ -47,10 +51,17 @@ type AlertProps struct {
 func Alert(props AlertProps) templ.Component {
 	err := errors.Join(
 		checkKnown("status", props.Status, statusClasses),
+		checkKnown("palette", props.Palette, palettes),
+		checkKnown("appearance", props.Appearance, appearances),
 		checkClass(props.Attrs),
 		checkReserved(props.Attrs, "role"),
 	)
-	attrs := styled(props.Attrs, props.Class, "gosh-alert", statusClasses[props.Status])
+	solid := ""
+	if props.Appearance == AppearanceSolid {
+		solid = "gosh-alert-solid"
+	}
+	colors := colorClasses(props.Appearance, props.Palette, statusPalettes[props.Status])
+	attrs := styled(props.Attrs, props.Class, "gosh-alert", solid, colors)
 	attrs["role"] = "status"
 	if props.Status == StatusDanger {
 		attrs["role"] = "alert"
@@ -67,6 +78,10 @@ func Alert(props AlertProps) templ.Component {
 // BadgeProps configures a Badge.
 type BadgeProps struct {
 	Status Status
+	// Palette colors it instead of the color of the Status.
+	Palette    Palette
+	Appearance Appearance
+	Size       Size
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	Attrs templ.Attributes
@@ -74,13 +89,21 @@ type BadgeProps struct {
 
 // Badge renders a short inline label.
 func Badge(props BadgeProps) templ.Component {
-	err := errors.Join(checkKnown("status", props.Status, statusClasses), checkClass(props.Attrs))
-	attrs := styled(props.Attrs, props.Class, "gosh-badge", statusClasses[props.Status])
+	err := errors.Join(
+		checkKnown("status", props.Status, statusClasses),
+		checkKnown("palette", props.Palette, palettes),
+		checkKnown("appearance", props.Appearance, appearances),
+		checkKnown("size", props.Size, labelSizes),
+		checkClass(props.Attrs),
+	)
+	colors := colorClasses(props.Appearance, props.Palette, statusPalettes[props.Status])
+	attrs := styled(props.Attrs, props.Class, "gosh-badge", colors, labelSizes[props.Size])
 	return validated("Badge", err, badge(attrs))
 }
 
 // SpinnerProps configures a Spinner.
 type SpinnerProps struct {
+	Size Size
 	// Label is read by screen readers. It defaults to "Loading".
 	Label string
 	// Class adds classes, such as htmx-indicator.
@@ -97,8 +120,8 @@ func (p SpinnerProps) label() string {
 
 // Spinner shows that something is in progress.
 func Spinner(props SpinnerProps) templ.Component {
-	err := errors.Join(checkClass(props.Attrs), checkReserved(props.Attrs, "role"))
-	return validated("Spinner", err, spinner(props.label(), styled(props.Attrs, props.Class)))
+	err := errors.Join(checkKnown("size", props.Size, spinnerSizes), checkClass(props.Attrs), checkReserved(props.Attrs, "role"))
+	return validated("Spinner", err, spinner(props.label(), spinnerSizes[props.Size], styled(props.Attrs, props.Class)))
 }
 
 // ProgressProps configures a Progress. Label is required.

@@ -91,12 +91,14 @@ type NumberFieldProps struct {
 	Class string
 	// Attrs adds attributes to the input.
 	Attrs templ.Attributes
+	// Size is that of the control.
+	Size Size
 }
 
 func (p NumberFieldProps) field() formField { return formField{p.ID, p.Name, p.Label, p.Help, p.Error} }
 
 func (p NumberFieldProps) inputAttributes() templ.Attributes {
-	attrs := p.field().control("gosh-input", p.Attrs, p.Required, p.Disabled)
+	attrs := p.field().control("gosh-input"+" "+controlSizes[p.Size], p.Attrs, p.Required, p.Disabled)
 	attrs["type"] = "number"
 	attrs["value"] = strconv.Itoa(p.Value)
 	attrs["step"] = strconv.Itoa(max(p.Step, 1))
@@ -111,6 +113,9 @@ func (p NumberFieldProps) inputAttributes() templ.Attributes {
 
 // NumberField renders a number input with buttons to decrease and increase it.
 func NumberField(props NumberFieldProps) templ.Component {
+	if err := checkKnown("size", props.Size, controlSizes); err != nil {
+		return validated("NumberField", err, nil)
+	}
 	errs := []error{
 		props.field().validate(props.Attrs, "id", "name", "type", "value", "min", "max", "step",
 			"required", "disabled", "aria-invalid", "aria-describedby", "x-ref"),

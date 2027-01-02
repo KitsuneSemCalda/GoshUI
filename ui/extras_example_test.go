@@ -37,19 +37,19 @@ func ExampleLinkOverlay() {
 func ExampleNavbar() {
 	render(ui.Navbar(ui.NavbarProps{ID: "main-nav", Items: extraItems}))
 	// Output:
-	// <header class="gosh-navbar"><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-8 px-3 text-sm gosh-nav-toggle" popovertarget="main-nav">Menu</button><nav class="gosh-nav-panel gosh-navbar-links" id="main-nav" popover aria-label="Main"><ul class="gosh-nav-list"><li><a href="/" aria-current="page" class="gosh-nav-link">Home</a></li></ul></nav><div class="gosh-navbar-actions"></div></header>
+	// <header class="gosh-navbar"><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-control-sm px-3 text-sm gosh-nav-toggle" popovertarget="main-nav">Menu</button><nav class="gosh-nav-panel gosh-navbar-links" id="main-nav" popover aria-label="Main"><ul class="gosh-nav-list"><li><a href="/" aria-current="page" class="gosh-nav-link">Home</a></li></ul></nav><div class="gosh-navbar-actions"></div></header>
 }
 
 func ExampleSidebar() {
 	render(ui.Sidebar(ui.SidebarProps{ID: "side", Sections: []ui.NavSection{{Title: "Team", Items: extraItems}}}))
 	// Output:
-	// <div class="gosh-sidebar"><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-8 px-3 text-sm gosh-nav-toggle" popovertarget="side">Menu</button><nav class="gosh-nav-panel gosh-sidebar-links" id="side" popover aria-label="Sidebar"><div><p class="gosh-nav-title" id="side-section-0">Team</p><ul class="gosh-nav-list" aria-labelledby="side-section-0"><li><a href="/" aria-current="page" class="gosh-nav-link">Home</a></li></ul></div></nav></div>
+	// <div class="gosh-sidebar"><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-control-sm px-3 text-sm gosh-nav-toggle" popovertarget="side">Menu</button><nav class="gosh-nav-panel gosh-sidebar-links" id="side" popover aria-label="Sidebar"><div><p class="gosh-nav-title" id="side-section-0">Team</p><ul class="gosh-nav-list" aria-labelledby="side-section-0"><li><a href="/" aria-current="page" class="gosh-nav-link">Home</a></li></ul></div></nav></div>
 }
 
 func ExampleColorModeButton() {
 	render(ui.ColorModeButton(ui.ColorModeButtonProps{Mode: ui.ColorModeDark}))
 	// Output:
-	// <button type="button" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-10 px-4 text-sm" x-data="goshColorMode" x-bind="button" data-mode="dark" data-light="Theme: light" data-dark="Theme: dark" data-system="Theme: system" hidden>Theme: dark</button>
+	// <button type="button" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-control-md px-4 text-sm" x-data="goshColorMode" x-bind="button" data-mode="dark" data-light="Theme: light" data-dark="Theme: dark" data-system="Theme: system" hidden>Theme: dark</button>
 }
 
 func ExampleColorModeFrom() {
@@ -68,7 +68,7 @@ func ExampleColorPicker() {
 func ExampleSignaturePad() {
 	render(ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature"}))
 	// Output:
-	// <div class="flex flex-col gap-stack-xs" id="sign-field"><span class="gosh-label" id="sign-label">Signature</span><div class="flex flex-col gap-stack-xs" x-data="goshSignature" x-bind="root"><svg viewBox="0 0 600 200" x-bind="pad" aria-labelledby="sign-label" class="gosh-signature" id="sign" role="img"><path d="" x-ref="path"></path></svg> <input type="hidden" name="sign" value="" data-default="" x-ref="value"> <button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-8 px-3 text-sm self-start" x-bind="clear" hidden>Clear</button></div></div>
+	// <div class="flex flex-col gap-stack-xs" id="sign-field"><span class="gosh-label" id="sign-label">Signature</span><div class="flex flex-col gap-stack-xs" x-data="goshSignature" x-bind="root"><svg viewBox="0 0 600 200" x-bind="pad" aria-labelledby="sign-label" class="gosh-signature" id="sign" role="img"><path d="" x-ref="path"></path></svg> <input type="hidden" name="sign" value="" data-default="" x-ref="value"> <button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-control-sm px-3 text-sm self-start" x-bind="clear" hidden>Clear</button></div></div>
 }
 
 func ExampleValidateSignature() {
@@ -80,7 +80,7 @@ func ExampleValidateSignature() {
 func ExampleAvatarGroup() {
 	render(ui.AvatarGroup(ui.AvatarGroupProps{Label: "Team", Max: 1, Avatars: []ui.AvatarProps{{Name: "Ana Souza"}, {Name: "Bo Lima"}}}))
 	// Output:
-	// <ul aria-label="Team" class="gosh-avatar-group"><li><span role="img" aria-label="Ana Souza" class="gosh-avatar size-10 text-sm">AS</span></li><li><span class="gosh-avatar gosh-avatar-more size-10 text-sm" role="img" aria-label="1 more">+1</span></li></ul>
+	// <ul aria-label="Team" class="gosh-avatar-group"><li><span role="img" aria-label="Ana Souza" class="gosh-avatar size-control-md text-sm">AS</span></li><li><span class="gosh-avatar gosh-avatar-more size-control-md text-sm" role="img" aria-label="1 more">+1</span></li></ul>
 }
 
 func ExampleFormatNumber() {
@@ -116,5 +116,5 @@ func ExampleMarquee() {
 func ExampleTimer() {
 	render(ui.Timer(ui.TimerProps{ID: "break", Label: "Break", Duration: 5 * time.Minute}))
 	// Output:
-	// <div class="gosh-timer" data-done="Time is up." data-pause="Pause" data-seconds="300" data-start="Start" id="break" x-data="goshTimer"><div class="gosh-timer-value" role="timer" aria-label="Break" x-ref="value">05:00</div><p class="sr-only" role="status" x-ref="status"></p><div class="flex gap-2" x-bind="controls" hidden><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-8 px-3 text-sm" x-bind="toggleButton">Start</button> <button type="button" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-8 px-3 text-sm" x-bind="resetButton">Reset</button></div></div>
+	// <div class="gosh-timer" data-done="Time is up." data-pause="Pause" data-seconds="300" data-start="Start" id="break" x-data="goshTimer"><div class="gosh-timer-value" role="timer" aria-label="Break" x-ref="value">05:00</div><p class="sr-only" role="status" x-ref="status"></p><div class="flex gap-2" x-bind="controls" hidden><button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-control-sm px-3 text-sm" x-bind="toggleButton">Start</button> <button type="button" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-control-sm px-3 text-sm" x-bind="resetButton">Reset</button></div></div>
 }

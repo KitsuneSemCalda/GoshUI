@@ -67,7 +67,7 @@ func TestEntries(t *testing.T) {
 
 	people := []AvatarProps{{Name: "Ana Souza"}, {Name: "Bo Lima"}, {Name: "Cy Reis"}}
 	assertContains(t, AvatarGroup(AvatarGroupProps{Label: "Team", Avatars: people, Max: 1}),
-		`aria-label="Team"`, `aria-label="Ana Souza"`, `aria-label="2 more">+2</span>`, "gosh-avatar gosh-avatar-more size-10")
+		`aria-label="Team"`, `aria-label="Ana Souza"`, `aria-label="2 more">+2</span>`, "gosh-avatar gosh-avatar-more size-control-md")
 	assertContainsNone(t, AvatarGroup(AvatarGroupProps{Label: "Team", Avatars: people}), "gosh-avatar-more")
 }
 

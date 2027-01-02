@@ -17,7 +17,7 @@ func TestShell(t *testing.T) {
 			DialogTrigger("menu", ButtonProps{IconLabel: "Open menu"}),
 			[]string{`aria-label="Open menu"`, `command="show-modal"`, `<span class="gosh-icon" aria-hidden="true">`},
 		},
-		"small icon": {IconButton("Add", ButtonProps{Size: ButtonSm}), []string{"min-h-8", "min-w-8 px-0"}},
+		"small icon": {IconButton("Add", ButtonProps{Size: ButtonSm}), []string{"min-h-control-sm", "min-w-control-sm px-0"}},
 		"icon override": {
 			IconButton("Add", ButtonProps{Class: "min-w-16"}), []string{"px-0 min-w-16"},
 		},

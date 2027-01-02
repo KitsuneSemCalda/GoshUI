@@ -137,6 +137,7 @@ type ColorModeButtonProps struct {
 	LightLabel, DarkLabel, SystemLabel string
 	Variant                            ButtonVariant
 	Size                               ButtonSize
+	Palette                            Palette
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 }
@@ -154,7 +155,7 @@ func (p ColorModeButtonProps) labels() [3]string {
 func ColorModeButton(props ColorModeButtonProps) templ.Component {
 	err := errors.Join(
 		checkKnown("mode", props.Mode, colorModes),
-		checkKnown("variant", props.Variant, buttonVariants),
+		checkColors(props.Variant, props.Palette),
 		checkKnown("size", props.Size, buttonSizes),
 	)
 	return validated("ColorModeButton", err, colorModeButton(props))

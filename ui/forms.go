@@ -29,6 +29,8 @@ type TextareaFieldProps struct {
 	Class string
 	// Attrs adds attributes to the textarea, such as rows, hx-* and x-*.
 	Attrs templ.Attributes
+	// Size is that of the control.
+	Size Size
 }
 
 func (p TextareaFieldProps) field() formField {
@@ -49,7 +51,7 @@ func (p TextareaFieldProps) countID() string { return p.ID + "-count" }
 func (p TextareaFieldProps) count() int { return len(utf16.Encode([]rune(p.Value))) }
 
 func (p TextareaFieldProps) textareaAttributes() templ.Attributes {
-	attrs := p.field().control("gosh-input gosh-textarea", p.Attrs, p.Required, p.Disabled)
+	attrs := p.field().control("gosh-input gosh-textarea"+" "+controlSizes[p.Size], p.Attrs, p.Required, p.Disabled)
 	if p.MaxLength > 0 {
 		attrs["maxlength"] = strconv.Itoa(p.MaxLength)
 		attrs["x-bind"] = "input"
@@ -62,6 +64,9 @@ func (p TextareaFieldProps) textareaAttributes() templ.Attributes {
 
 // TextareaField renders a labeled multiline input.
 func TextareaField(props TextareaFieldProps) templ.Component {
+	if err := checkKnown("size", props.Size, controlSizes); err != nil {
+		return validated("TextareaField", err, nil)
+	}
 	errs := []error{
 		props.field().validate(props.Attrs, "id", "name", "required", "disabled", "aria-invalid", "aria-describedby"),
 		checkValidation(props.ValidateURL, props.Attrs),
@@ -120,18 +125,23 @@ type SelectFieldProps struct {
 	Class string
 	// Attrs adds attributes to the select.
 	Attrs templ.Attributes
+	// Size is that of the control.
+	Size Size
 }
 
 func (p SelectFieldProps) field() formField { return formField{p.ID, p.Name, p.Label, p.Help, p.Error} }
 
 func (p SelectFieldProps) selectAttributes() templ.Attributes {
-	attrs := p.field().control("gosh-input", p.Attrs, p.Required, p.Disabled)
+	attrs := p.field().control("gosh-input"+" "+controlSizes[p.Size], p.Attrs, p.Required, p.Disabled)
 	addValidation(attrs, p.ValidateURL, p.ID)
 	return attrs
 }
 
 // SelectField renders a labeled native select.
 func SelectField(props SelectFieldProps) templ.Component {
+	if err := checkKnown("size", props.Size, controlSizes); err != nil {
+		return validated("SelectField", err, nil)
+	}
 	err := errors.Join(
 		props.field().validate(props.Attrs, "id", "name", "required", "disabled", "aria-invalid", "aria-describedby"),
 		checkOptions(props.Options, props.Value),

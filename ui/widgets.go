@@ -192,6 +192,8 @@ type ComboboxProps struct {
 	Class string
 	// Attrs adds attributes to the text input.
 	Attrs templ.Attributes
+	// Size is that of the control.
+	Size Size
 }
 
 func (p ComboboxProps) field() formField { return formField{p.ID, p.Name, p.Label, p.Help, p.Error} }
@@ -216,7 +218,7 @@ func (p ComboboxProps) wrapperAttributes() templ.Attributes {
 }
 
 func (p ComboboxProps) inputAttributes() templ.Attributes {
-	attrs := p.field().control("gosh-input", p.Attrs, p.Required, p.Disabled)
+	attrs := p.field().control("gosh-input"+" "+controlSizes[p.Size], p.Attrs, p.Required, p.Disabled)
 	attrs["name"] = p.Name + "-query"
 	attrs["x-ref"] = "input"
 	attrs["x-bind"] = "input"
@@ -252,6 +254,9 @@ func (p ComboboxProps) valueAttributes() templ.Attributes {
 // Combobox renders a text input that searches a list of options and submits the
 // value of the chosen one. It needs theme.Script; without it, use SelectField.
 func Combobox(props ComboboxProps) templ.Component {
+	if err := checkKnown("size", props.Size, controlSizes); err != nil {
+		return validated("Combobox", err, nil)
+	}
 	errs := []error{props.field().validate(props.Attrs,
 		"id", "name", "type", "role", "value", "required", "disabled", "autocomplete",
 		"aria-invalid", "aria-describedby", "aria-autocomplete", "aria-expanded", "aria-controls", "x-ref", "x-bind", "data-choice-error")}

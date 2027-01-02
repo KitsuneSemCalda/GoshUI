@@ -126,6 +126,8 @@ type LinkProps struct {
 	External bool
 	// Current marks the link to the page being shown.
 	Current bool
+	// Palette colors the link.
+	Palette Palette
 	// Class adds classes. They replace conflicting ones set by the component.
 	Class string
 	// Attrs adds HTML attributes, such as hx-*, target and rel.
@@ -156,16 +158,17 @@ func (p LinkProps) attributes(base ...string) templ.Attributes {
 
 // Link renders an underlined anchor.
 func Link(props LinkProps) templ.Component {
-	return validated("Link", props.validate(), link(props.Href, props.attributes("gosh-link underline")))
+	err := errors.Join(props.validate(), checkKnown("palette", props.Palette, palettes))
+	return validated("Link", err, link(props.Href, props.attributes("gosh-link underline", linkPalettes[props.Palette])))
 }
 
 // ButtonLink renders an anchor that looks like a Button, for navigation.
 func ButtonLink(props LinkProps, variant ButtonVariant, size ButtonSize) templ.Component {
 	err := errors.Join(
 		props.validate(),
-		checkKnown("variant", variant, buttonVariants),
+		checkColors(variant, props.Palette),
 		checkKnown("size", size, buttonSizes),
 	)
-	attrs := props.attributes("gosh-button", buttonVariants[variant], buttonSizes[size])
+	attrs := props.attributes("gosh-button", buttonColors(variant, props.Palette), buttonSizes[size])
 	return validated("ButtonLink", err, link(props.Href, attrs))
 }

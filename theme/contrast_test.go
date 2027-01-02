@@ -53,6 +53,18 @@ func TestContrast(t *testing.T) {
 		{"focus", "background", 3},
 		{"focus", "surface", 3},
 		{"foreground", "highlight", 4.5},
+		{"on-success", "success", 4.5},
+		{"on-warning", "warning", 4.5},
+		{"on-info", "info", 4.5},
+		{"background", "foreground", 4.5},
+		{"foreground", "primary-subtle", 4.5},
+	}
+	// Each status color is also the text on its own tint.
+	for _, name := range []string{"danger", "success", "warning", "info"} {
+		pairs = append(pairs, struct {
+			front, back string
+			minimum     float64
+		}{name, name + "-subtle", 4.5})
 	}
 	for _, text := range []string{"foreground", "muted", "danger", "success", "warning", "info"} {
 		for _, back := range []string{"background", "surface"} {
@@ -70,6 +82,10 @@ func TestContrast(t *testing.T) {
 		// Mirrors the color-mix of --gosh-color-primary-hover.
 		colors["primary-hover"] = mix(t, colors["primary"], colors["background"], 0.85)
 		colors["highlight"] = mix(t, colors["warning"], colors["background"], 0.25)
+
+		for _, name := range []string{"primary", "danger", "success", "warning", "info"} {
+			colors[name+"-subtle"] = mix(t, colors[name], colors["background"], 0.12)
+		}
 
 		for _, pair := range pairs {
 			if colors[pair.front] == "" || colors[pair.back] == "" {

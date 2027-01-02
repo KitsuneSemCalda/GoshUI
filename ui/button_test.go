@@ -9,7 +9,7 @@ import (
 
 func TestButtonZeroValue(t *testing.T) {
 	assertHTML(t, Button(ButtonProps{}), `<button class="`+
-		"gosh-button "+buttonVariants[Solid]+" "+buttonSizes[ButtonMd]+
+		"gosh-button "+buttonColors(Solid, PaletteAuto)+" "+buttonSizes[ButtonMd]+
 		`" type="button"><p>x</p></button>`)
 }
 
@@ -21,8 +21,8 @@ func TestButtonOptions(t *testing.T) {
 	}{
 		{"outline", ButtonProps{Variant: Outline}, []string{"border-border", "text-foreground"}},
 		{"ghost", ButtonProps{Variant: Ghost}, []string{"border-transparent", "hover:bg-surface"}},
-		{"small", ButtonProps{Size: ButtonSm}, []string{"min-h-8", "px-3"}},
-		{"large", ButtonProps{Size: ButtonLg}, []string{"min-h-12", "text-base"}},
+		{"small", ButtonProps{Size: ButtonSm}, []string{"min-h-control-sm", "px-3"}},
+		{"large", ButtonProps{Size: ButtonLg}, []string{"min-h-control-lg", "text-base"}},
 		{"submit", ButtonProps{Type: TypeSubmit}, []string{`type="submit"`}},
 		{"reset", ButtonProps{Type: TypeReset}, []string{`type="reset"`}},
 		{"disabled", ButtonProps{Disabled: true}, []string{" disabled "}},

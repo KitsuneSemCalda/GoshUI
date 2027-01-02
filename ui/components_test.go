@@ -108,7 +108,7 @@ func TestNavigationAndData(t *testing.T) {
 	assertContains(t, Table(TableProps{Caption: "Users"}), `role="region" aria-label="Users" tabindex="0"`,
 		`<caption class="sr-only">Users</caption>`)
 	assertContains(t, Avatar(AvatarProps{Name: "ana maria souza"}), `role="img" aria-label="ana maria souza"`, ">AS</span>")
-	assertContains(t, Avatar(AvatarProps{Name: "Ana", Src: "/a.png", Size: AvatarSm}), `<img src="/a.png" alt="Ana" x-bind="image"`, "size-8")
+	assertContains(t, Avatar(AvatarProps{Name: "Ana", Src: "/a.png", Size: AvatarSm}), `<img src="/a.png" alt="Ana" x-bind="image"`, "size-control-sm")
 	assertContains(t, Button(ButtonProps{Variant: Danger}), "bg-danger text-on-danger")
 }
 

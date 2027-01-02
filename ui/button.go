@@ -17,18 +17,22 @@ const (
 	Solid ButtonVariant = iota
 	Outline
 	Ghost
-	// Danger is for destructive actions.
+	// Danger is for destructive actions. It takes no other Palette.
 	Danger
+	// Subtle fills with a light tint of the Palette.
+	Subtle
+	// Plain is only text.
+	Plain
 )
 
-// ButtonSize is the size of a Button. The zero value is ButtonMd.
-type ButtonSize int
+// ButtonSize is the Size of a Button.
+type ButtonSize = Size
 
 // Button sizes.
 const (
-	ButtonMd ButtonSize = iota
-	ButtonSm
-	ButtonLg
+	ButtonMd = SizeMd
+	ButtonSm = SizeSm
+	ButtonLg = SizeLg
 )
 
 // ButtonType is the HTML type of a Button. The zero value is TypeButton, so a
@@ -44,21 +48,15 @@ const (
 
 // Class names are written in full so that Tailwind can detect them.
 var (
-	buttonVariants = map[ButtonVariant]string{
-		Solid:   "border-transparent bg-primary text-on-primary hover:bg-primary-hover",
-		Outline: "border-border text-foreground hover:bg-surface",
-		Ghost:   "border-transparent text-foreground hover:bg-surface",
-		Danger:  "border-transparent bg-danger text-on-danger hover:underline",
-	}
 	buttonSizes = map[ButtonSize]string{
-		ButtonMd: "min-h-10 px-4 text-sm",
-		ButtonSm: "min-h-8 px-3 text-sm",
-		ButtonLg: "min-h-12 px-6 text-base",
+		ButtonMd: "min-h-control-md px-4 text-sm",
+		ButtonSm: "min-h-control-sm px-3 text-sm",
+		ButtonLg: "min-h-control-lg px-6 text-base",
 	}
 	iconSizes = map[ButtonSize]string{
-		ButtonMd: "min-w-10 px-0",
-		ButtonSm: "min-w-8 px-0",
-		ButtonLg: "min-w-12 px-0",
+		ButtonMd: "min-w-control-md px-0",
+		ButtonSm: "min-w-control-sm px-0",
+		ButtonLg: "min-w-control-lg px-0",
 	}
 	buttonTypes = map[ButtonType]string{
 		TypeButton: "button",
@@ -69,7 +67,9 @@ var (
 
 // ButtonProps configures a Button.
 type ButtonProps struct {
-	Variant  ButtonVariant
+	Variant ButtonVariant
+	// Palette changes the color of the Variant.
+	Palette  Palette
 	Size     ButtonSize
 	Type     ButtonType
 	Disabled bool
@@ -86,14 +86,16 @@ type ButtonProps struct {
 	Attrs templ.Attributes
 }
 
+var errDangerPalette = errors.New("the Danger variant has its own color; use Solid with a Palette")
+
 // buttonClass is the class of a button that a component renders by itself.
 func buttonClass(variant ButtonVariant, size ButtonSize, extra string) string {
-	return class.Merge("gosh-button", buttonVariants[variant], buttonSizes[size], extra)
+	return class.Merge("gosh-button", buttonColors(variant, PaletteAuto), buttonSizes[size], extra)
 }
 
 func (p ButtonProps) validate() error {
 	errs := []error{
-		checkKnown("variant", p.Variant, buttonVariants),
+		checkColors(p.Variant, p.Palette),
 		checkKnown("size", p.Size, buttonSizes),
 		checkKnown("type", p.Type, buttonTypes),
 		checkClass(p.Attrs),
@@ -119,7 +121,7 @@ func (p ButtonProps) attributes() templ.Attributes {
 		shape, square = "gosh-icon-button", iconSizes[p.Size]
 		attrs["aria-label"] = p.IconLabel
 	}
-	attrs["class"] = class.Merge("gosh-button", shape, buttonVariants[p.Variant], buttonSizes[p.Size], square, extra, p.Class)
+	attrs["class"] = class.Merge("gosh-button", shape, buttonColors(p.Variant, p.Palette), buttonSizes[p.Size], square, extra, p.Class)
 	attrs["type"] = buttonTypes[p.Type]
 	if p.Disabled {
 		attrs["disabled"] = true

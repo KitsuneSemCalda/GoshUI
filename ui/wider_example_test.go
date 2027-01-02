@@ -73,17 +73,17 @@ func ExampleSelectAllHeader() {
 func ExampleTour() {
 	render(ui.Tour(ui.TourProps{ID: "tour", Label: "Welcome", Steps: []ui.TourStep{{Title: "Menu", Text: "Pages are here."}}}))
 	// Output:
-	// <div id="tour" popover role="dialog" aria-label="Welcome" x-data="goshTour" x-bind="panel" class="gosh-popover gosh-tour"><div aria-live="polite"><div data-gosh-step=""><p class="font-bold">Menu</p><p>Pages are here.</p></div></div><div class="flex flex-wrap items-center gap-2"><span class="flex flex-wrap items-center gap-2" x-bind="controls" hidden><span class="gosh-help text-muted" x-ref="count"></span> <button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-8 px-3 text-sm" x-bind="back">Back</button> <button type="button" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-8 px-3 text-sm" x-bind="next" data-next="Next" data-done="Done" autofocus>Next</button></span> <button type="button" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-8 px-3 text-sm ms-auto" popovertarget="tour" popovertargetaction="hide">Close</button></div></div>
+	// <div id="tour" popover role="dialog" aria-label="Welcome" x-data="goshTour" x-bind="panel" class="gosh-popover gosh-tour"><div aria-live="polite"><div data-gosh-step=""><p class="font-bold">Menu</p><p>Pages are here.</p></div></div><div class="flex flex-wrap items-center gap-2"><span class="flex flex-wrap items-center gap-2" x-bind="controls" hidden><span class="gosh-help text-muted" x-ref="count"></span> <button type="button" class="gosh-button border-border text-foreground hover:bg-surface min-h-control-sm px-3 text-sm" x-bind="back">Back</button> <button type="button" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-control-sm px-3 text-sm" x-bind="next" data-next="Next" data-done="Done" autofocus>Next</button></span> <button type="button" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-control-sm px-3 text-sm ms-auto" popovertarget="tour" popovertargetaction="hide">Close</button></div></div>
 }
 
 func ExampleFloatingPanel() {
 	render(ui.FloatingPanel(ui.FloatingPanelProps{ID: "notes", Title: "Notes"}))
 	// Output:
-	// <div id="notes" popover="manual" role="dialog" aria-labelledby="notes-title" x-data="goshFloating" x-bind="panel" class="gosh-floating"><div class="gosh-floating-header"><p class="font-bold" id="notes-title">Notes</p><button type="button" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-8 px-3 text-sm gosh-floating-move ms-auto" aria-label="Move panel" x-bind="handle" hidden>&#10021;</button> <button type="button" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-8 px-3 text-sm" aria-label="Close" popovertarget="notes" popovertargetaction="hide" autofocus>&times;</button></div><div></div></div>
+	// <div id="notes" popover="manual" role="dialog" aria-labelledby="notes-title" x-data="goshFloating" x-bind="panel" class="gosh-floating"><div class="gosh-floating-header"><p class="font-bold" id="notes-title">Notes</p><button type="button" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-control-sm px-3 text-sm gosh-floating-move ms-auto" aria-label="Move panel" x-bind="handle" hidden>&#10021;</button> <button type="button" class="gosh-button border-transparent text-foreground hover:bg-surface min-h-control-sm px-3 text-sm" aria-label="Close" popovertarget="notes" popovertargetaction="hide" autofocus>&times;</button></div><div></div></div>
 }
 
 func ExampleDownloadButton() {
 	render(ui.DownloadButton(ui.DownloadButtonProps{Href: "/report.csv"}))
 	// Output:
-	// <a href="/report.csv" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-10 px-4 text-sm" download hx-boost="false"></a>
+	// <a href="/report.csv" class="gosh-button border-transparent bg-primary text-on-primary hover:bg-primary-hover min-h-control-md px-4 text-sm" download hx-boost="false"></a>
 }
