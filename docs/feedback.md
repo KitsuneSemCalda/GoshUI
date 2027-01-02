@@ -117,3 +117,13 @@ Says there is nothing to show. The children are the actions that help.
 	}
 }
 ```
+
+## Timer
+
+<img src="images/timer.png" alt="Timer" width="480">
+
+Counts down, or up with `CountUp` (Alpine.js). `Source` is loaded with HTMX when a countdown ends. Check deadlines on the server.
+
+```templ
+@ui.Timer(ui.TimerProps{ID: "break", Label: "Break", Duration: 5 * time.Minute})
+```

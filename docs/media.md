@@ -45,3 +45,17 @@ Slides side by side, scrolled with CSS snapping; it never moves by itself. Alpin
 	{Label: "Figures", Source: "/tour/figures"},
 }})
 ```
+
+## Marquee
+
+<img src="images/marquee.png" alt="Marquee" width="480">
+
+Content scrolling in a loop, with CSS only. It stops on hover, focus or its Pause box, and stays still with reduced motion. The children are rendered twice, so they must not have ids.
+
+```templ
+@ui.Marquee(ui.MarqueeProps{Label: "Partners"}) {
+	<span>Northwind</span>
+	<span>Contoso</span>
+	<span>Fabrikam</span>
+}
+```

@@ -83,3 +83,18 @@ Marks the parts of a text that match any of `Query`, ignoring case but not accen
 ```templ
 @ui.Highlight(ui.HighlightProps{Text: city.Name, Query: []string{search}})
 ```
+
+## LinkBox and LinkOverlay
+
+<img src="images/link-overlay.png" alt="LinkBox and LinkOverlay" width="480">
+
+The link covers the whole `LinkBox`. Other links and buttons inside stay above it.
+
+```templ
+@ui.LinkBox(ui.BoxProps{Class: "rounded-md border border-border p-4"}) {
+	@ui.LinkOverlay(ui.LinkProps{Href: "/post"}) {
+		Release notes
+	}
+	<p>The whole card is clickable.</p>
+}
+```

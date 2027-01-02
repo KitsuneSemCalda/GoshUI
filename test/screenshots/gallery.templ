@@ -644,3 +644,91 @@ templ shotScrollArea() {
 templ shotSplitter() {
 	@ui.Splitter(ui.SplitterProps{ID: "mail", Label: "Resize the list", Size: 35, Start: templ.Raw("<p>Inbox</p><p>Sent</p>"), End: templ.Raw("<p>Choose a message to read it here.</p>")})
 }
+
+templ shotInputAddons() {
+	@ui.InputField(ui.InputFieldProps{ID: "price", Name: "price", Label: "Price", Prefix: "R$", Suffix: ".00"})
+	@ui.InputField(ui.InputFieldProps{ID: "find", Name: "find", Label: "Search", Action: searchAction()})
+}
+
+templ shotToggle() {
+	@ui.Toggle(ui.ToggleProps{ID: "bold", Name: "bold", Label: "Bold", Checked: true})
+}
+
+templ shotToggleGroup() {
+	@ui.ToggleGroup(ui.CheckboxGroupProps{ID: "style", Name: "style", Label: "Style", Values: []string{"b"}, Options: []ui.Option{
+		{Value: "b", Label: "Bold"}, {Value: "i", Label: "Italic"}, {Value: "u", Label: "Underline"},
+	}})
+}
+
+templ shotColorPicker() {
+	@ui.ColorPicker(ui.ColorPickerProps{ID: "brand", Name: "brand", Label: "Brand color", Value: "#005fcc", Swatches: []string{"#b91c1c", "#166534", "#005fcc"}})
+}
+
+templ shotDropzone() {
+	@ui.FileField(ui.FileFieldProps{ID: "files", Name: "files", Label: "Attachments", Multiple: true, Dropzone: true})
+}
+
+templ shotSignaturePad() {
+	@ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", Value: "M40 140L80 60L110 150L150 90L200 130L260 80L300 120L380 100", Help: "Draw with a mouse or finger, or ask for a paper form."})
+}
+
+templ shotNavbar() {
+	@ui.Navbar(ui.NavbarProps{ID: "main-nav", Brand: templ.Raw("Acme"), Items: navItems}) {
+		@ui.ColorModeButton(ui.ColorModeButtonProps{Variant: ui.Outline, Size: ui.ButtonSm})
+	}
+}
+
+templ shotSidebar() {
+	@ui.Sidebar(ui.SidebarProps{ID: "side", Sections: []ui.NavSection{
+		{Title: "Workspace", Items: navItems},
+	}})
+}
+
+templ shotColorModeButton() {
+	@ui.ColorModeButton(ui.ColorModeButtonProps{Variant: ui.Outline})
+}
+
+templ shotLinkOverlay() {
+	@ui.LinkBox(ui.BoxProps{Class: "rounded-md border border-border p-4"}) {
+		@ui.LinkOverlay(ui.LinkProps{Href: "/post"}) {
+			Release notes
+		}
+		<p>The whole card is clickable.</p>
+	}
+}
+
+templ shotAvatarGroup() {
+	@ui.AvatarGroup(ui.AvatarGroupProps{Label: "Reviewers", Max: 3, Avatars: []ui.AvatarProps{
+		{Name: "Ana Souza"}, {Name: "Bo Lima"}, {Name: "Cy Reis"}, {Name: "Dee Alves"}, {Name: "Eli Nunes"},
+	}})
+}
+
+templ shotFormat() {
+	<p>{ ui.FormatNumber(1234567.5, ui.NumberFormat{Decimals: 2, Prefix: "$ "}) }</p>
+	<p>{ ui.FormatBytes(1500000) }</p>
+	<p>
+		@ui.Time(ui.TimeProps{At: time.Date(2027, time.March, 4, 0, 0, 0, 0, time.UTC)})
+	</p>
+}
+
+templ shotQrCode() {
+	@ui.QRCode(ui.QRCodeProps{Value: "https://example.com/invite/4815", Label: "Invitation link"})
+}
+
+templ shotMarquee() {
+	@ui.Marquee(ui.MarqueeProps{Label: "Partners"}) {
+		<span>Northwind</span>
+		<span>Contoso</span>
+		<span>Fabrikam</span>
+	}
+}
+
+templ shotTimer() {
+	@ui.Timer(ui.TimerProps{ID: "break", Label: "Break", Duration: 5 * time.Minute})
+}
+
+templ searchAction() {
+	@ui.Button(ui.ButtonProps{Variant: ui.Outline}) {
+		Go
+	}
+}

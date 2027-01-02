@@ -175,3 +175,39 @@ A sample of a color that is data, such as that of a product. `Color` must be hex
 ```templ
 @ui.ColorSwatch(ui.ColorSwatchProps{Color: "#005fcc", Label: "Ocean", ShowLabel: true})
 ```
+
+## AvatarGroup
+
+<img src="images/avatar-group.png" alt="AvatarGroup" width="480">
+
+Avatars overlapped in a list. Past `Max`, the rest are counted; `MoreLabel` names the count.
+
+```templ
+@ui.AvatarGroup(ui.AvatarGroupProps{Label: "Reviewers", Max: 3, Avatars: []ui.AvatarProps{
+	{Name: "Ana Souza"}, {Name: "Bo Lima"}, {Name: "Cy Reis"}, {Name: "Dee Alves"}, {Name: "Eli Nunes"},
+}})
+```
+
+## Formatting and Time
+
+<img src="images/format.png" alt="Formatting and Time" width="480">
+
+`ui.FormatNumber` and `ui.FormatBytes` write text for any component, on the server. `Time` renders a `time` element that machines can read.
+
+```templ
+<p>{ ui.FormatNumber(1234567.5, ui.NumberFormat{Decimals: 2, Prefix: "$ "}) }</p>
+<p>{ ui.FormatBytes(1500000) }</p>
+<p>
+	@ui.Time(ui.TimeProps{At: time.Date(2027, time.March, 4, 0, 0, 0, 0, time.UTC)})
+</p>
+```
+
+## QRCode
+
+<img src="images/qr-code.png" alt="QRCode" width="480">
+
+A QR code drawn in SVG on the server. It is always black on white, so that readers can read it. Anyone who sees it can read it. Show the same address nearby for those who cannot scan.
+
+```templ
+@ui.QRCode(ui.QRCodeProps{Value: "https://example.com/invite/4815", Label: "Invitation link"})
+```

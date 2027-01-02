@@ -95,3 +95,17 @@ A link past the navigation, visible only when focused. Put it first in the body.
 ```
 
 - `Target` is the id to jump to, `main` by default.
+
+## ColorModeButton
+
+<img src="images/color-mode-button.png" alt="ColorModeButton" width="480">
+
+Cycles between the light, dark and system themes (Alpine.js) and keeps the choice in the `gosh-theme` cookie. Render the page with it, so that colors do not change after it shows:
+
+```templ
+<html data-theme={ ui.ColorModeFrom(r, ui.ColorModeSystem).String() }>
+```
+
+```templ
+@ui.ColorModeButton(ui.ColorModeButtonProps{Variant: ui.Outline})
+```

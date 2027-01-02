@@ -66,3 +66,27 @@ Where the user is in a sequence.
 ```templ
 @ui.Steps(ui.StepsProps{Items: []string{"Account", "Payment", "Review"}, Current: 1})
 ```
+
+## Navbar
+
+<img src="images/navbar.png" alt="Navbar" width="480">
+
+A header with a brand, links and actions, given as children. Below 48rem the links go into a popover that a button opens, with no script.
+
+```templ
+@ui.Navbar(ui.NavbarProps{ID: "main-nav", Brand: templ.Raw("Acme"), Items: navItems}) {
+	@ui.ColorModeButton(ui.ColorModeButtonProps{Variant: ui.Outline, Size: ui.ButtonSm})
+}
+```
+
+## Sidebar
+
+<img src="images/sidebar.png" alt="Sidebar" width="480">
+
+A column of links in sections. Below 48rem it is a panel at the side that a button opens, with no script.
+
+```templ
+@ui.Sidebar(ui.SidebarProps{ID: "side", Sections: []ui.NavSection{
+	{Title: "Workspace", Items: navItems},
+}})
+```

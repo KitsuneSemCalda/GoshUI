@@ -266,3 +266,66 @@ A native select that shows several options at once. `Multiple` lets more than on
 	Options: []ui.Option{{Value: "core", Label: "Core"}, {Value: "web", Label: "Web"}},
 })
 ```
+
+## InputField addons
+
+<img src="images/input-addons.png" alt="InputField addons" width="480">
+
+`Prefix` and `Suffix` join short texts to the input, which are read as part of its description. `Action` joins a component, such as a button, to its end.
+
+```templ
+@ui.InputField(ui.InputFieldProps{ID: "price", Name: "price", Label: "Price", Prefix: "R$", Suffix: ".00"})
+@ui.InputField(ui.InputFieldProps{ID: "find", Name: "find", Label: "Search", Action: searchButton()}) // a templ with a Button
+```
+
+## Toggle
+
+<img src="images/toggle.png" alt="Toggle" width="480">
+
+A button that stays pressed. It is a native checkbox, so a form sends it without scripts. With `Icon`, the children are shown and `Label` names it. `ValidateURL` posts changes (HTMX).
+
+```templ
+@ui.Toggle(ui.ToggleProps{ID: "bold", Name: "bold", Label: "Bold", Checked: true})
+```
+
+## ToggleGroup
+
+<img src="images/toggle-group.png" alt="ToggleGroup" width="480">
+
+Toggles in a row, where any number can be on. It takes the props of a `CheckboxGroup`, including `Max`, without `SelectAll`. For a single choice use `SegmentedControl`.
+
+```templ
+@ui.ToggleGroup(ui.CheckboxGroupProps{ID: "style", Name: "style", Label: "Style", Values: []string{"b"}, Options: []ui.Option{
+	{Value: "b", Label: "Bold"}, {Value: "i", Label: "Italic"}, {Value: "u", Label: "Underline"},
+}})
+```
+
+## ColorPicker
+
+<img src="images/color-picker.png" alt="ColorPicker" width="480">
+
+A native color input. With Alpine it also shows the hexadecimal value and the `Swatches`. Colors have six digits, such as `#005fcc`.
+
+```templ
+@ui.ColorPicker(ui.ColorPickerProps{ID: "brand", Name: "brand", Label: "Brand color", Value: "#005fcc", Swatches: []string{"#b91c1c", "#166534", "#005fcc"}})
+```
+
+## FileField Dropzone
+
+<img src="images/dropzone.png" alt="FileField Dropzone" width="480">
+
+`Dropzone` makes a large area to drop files on; the native input accepts the drop and Alpine marks the area. `Accept` does not limit dropped files, so check them on the server with `upload.Files`.
+
+```templ
+@ui.FileField(ui.FileFieldProps{ID: "files", Name: "files", Label: "Attachments", Multiple: true, Dropzone: true})
+```
+
+## SignaturePad
+
+<img src="images/signature-pad.png" alt="SignaturePad" width="480">
+
+A signature drawn with a pointer (Alpine.js). The form sends the strokes of an SVG path. Check them on the server with `ui.ValidateSignature` before keeping or showing them. Drawing needs a pointer: offer another way to agree.
+
+```templ
+@ui.SignaturePad(ui.SignaturePadProps{ID: "sign", Name: "sign", Label: "Signature", Value: "M40 140L80 60L110 150L150 90L200 130L260 80L300 120L380 100", Help: "Draw with a mouse or finger, or ask for a paper form."})
+```
