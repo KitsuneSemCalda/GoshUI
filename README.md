@@ -107,6 +107,8 @@ A drawer is a `Dialog` with a `Placement`: `PlacementStart`, `PlacementEnd` or `
 
 Override the `--gosh-color-*` properties in your own `:root` rule to apply a brand. The light theme is the default. Set `data-theme="dark"` on `<html>` for the dark one, or `data-theme="system"` to follow the operating system. Override dark colors in `:root[data-theme="dark"]`.
 
+`Palette`, `Appearance` and `Size` give components one scale of colors and sizes: see [theming](docs/theming.md).
+
 ## Toasts
 
 Render one `ToastRegion` per page. Any HTMX response can then include a `Toast`, which is appended to the region out of band. The close button of a toast needs Alpine.

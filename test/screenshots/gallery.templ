@@ -833,3 +833,53 @@ templ shotDownloadButton() {
 		Download report
 	}
 }
+
+var paletteChoices = []struct {
+	name    string
+	palette ui.Palette
+}{
+	{"Primary", ui.PalettePrimary}, {"Neutral", ui.PaletteNeutral}, {"Danger", ui.PaletteDanger},
+	{"Success", ui.PaletteSuccess}, {"Warning", ui.PaletteWarning}, {"Info", ui.PaletteInfo},
+}
+
+templ shotPalettes() {
+	for _, variant := range []ui.ButtonVariant{ui.Solid, ui.Subtle, ui.Outline} {
+		<div class="flex flex-wrap gap-2">
+			for _, choice := range paletteChoices {
+				@ui.Button(ui.ButtonProps{Variant: variant, Palette: choice.palette}) {
+					{ choice.name }
+				}
+			}
+		</div>
+	}
+}
+
+templ shotAppearances() {
+	<div class="flex flex-wrap items-center gap-2">
+		for _, variant := range []ui.ButtonVariant{ui.Solid, ui.Outline, ui.Ghost, ui.Subtle, ui.Plain, ui.Danger} {
+			@ui.Button(ui.ButtonProps{Variant: variant}) {
+				Button
+			}
+		}
+	</div>
+	for _, appearance := range []ui.Appearance{ui.AppearanceOutline, ui.AppearanceSolid, ui.AppearanceSubtle, ui.AppearancePlain} {
+		@ui.Alert(ui.AlertProps{Status: ui.StatusSuccess, Appearance: appearance}) {
+			Changes saved.
+		}
+	}
+}
+
+templ shotSizes() {
+	for _, size := range []ui.Size{ui.SizeSm, ui.SizeMd, ui.SizeLg} {
+		<div class="flex items-center gap-3">
+			@ui.Avatar(ui.AvatarProps{Name: "Ana Souza", Size: size})
+			@ui.Button(ui.ButtonProps{Size: size}) {
+				Save
+			}
+			@ui.Badge(ui.BadgeProps{Size: size}) {
+				New
+			}
+			@ui.Spinner(ui.SpinnerProps{Size: size})
+		</div>
+	}
+}

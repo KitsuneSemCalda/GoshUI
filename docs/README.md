@@ -15,4 +15,6 @@ Each page shows the components, how to use them and their main options. The full
 | [Navigation](navigation.md) | [Breadcrumb](navigation.md#breadcrumb), [TabNav](navigation.md#tabnav), [Tabs](navigation.md#tabs), [Pagination](navigation.md#pagination), [Steps](navigation.md#steps), [Navbar](navigation.md#navbar), [Sidebar](navigation.md#sidebar) |
 | [Data display](data.md) | [Table](data.md#table), [Avatar](data.md#avatar), [Stat](data.md#stat), [List](data.md#list), [DataList](data.md#datalist), [Timeline](data.md#timeline), [Tag](data.md#tag), [Code and Kbd](data.md#code-and-kbd), [CodeBlock](data.md#codeblock), [TreeView](data.md#treeview), [ActionBar](data.md#actionbar), [ColorSwatch](data.md#colorswatch), [AvatarGroup](data.md#avatargroup), [Formatting and Time](data.md#formatting-and-time), [QRCode](data.md#qrcode), [Sparkline](data.md#sparkline), [BarChart](data.md#barchart), [DonutChart](data.md#donutchart), [Sorting and selection](data.md#sorting-and-selection) |
 
+[Theming](theming.md) covers brand colors, palettes, appearances and sizes.
+
 The pictures show the default light theme in Chromium. Retake them with `make docs-screenshots` after changing how a component looks.

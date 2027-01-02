@@ -115,4 +115,7 @@ var shots = []shot{
 	{Name: "tour", Body: shotTour(), Click: "text=Start tour", Full: true, Height: 260},
 	{Name: "floating-panel", Body: shotFloatingPanel(), Click: "text=Open notes", Full: true, Height: 260},
 	{Name: "download-button", Body: shotDownloadButton()},
+	{Name: "palettes", Body: shotPalettes(), Width: 720},
+	{Name: "appearances", Body: shotAppearances()},
+	{Name: "sizes", Body: shotSizes()},
 }
