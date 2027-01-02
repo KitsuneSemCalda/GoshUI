@@ -57,3 +57,8 @@ func (c client) create(form url.Values) (errs Errors, err error) {
 func (c client) delete(id int) error {
 	return c.do(http.MethodDelete, "/users/"+strconv.Itoa(id), nil, nil)
 }
+
+func (c client) signIn(email, password string) (found session, err error) {
+	err = c.do(http.MethodPost, "/sessions", url.Values{"email": {email}, "password": {password}}, &found)
+	return found, err
+}

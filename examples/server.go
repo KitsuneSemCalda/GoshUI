@@ -120,6 +120,22 @@ func newServer(api client) http.Handler {
 		render(w, r, userDeleted(data))
 	})
 
+	mux.HandleFunc("GET /signin", func(w http.ResponseWriter, r *http.Request) {
+		render(w, r, signinPage(themeOf(r)))
+	})
+	mux.HandleFunc("POST /signin", func(w http.ResponseWriter, r *http.Request) {
+		form := signin{Email: r.PostFormValue("email")}
+		found, err := api.signIn(form.Email, r.PostFormValue("password"))
+		if err != nil {
+			fail(w, err)
+			return
+		}
+		form.Name = found.Name
+		// One message for both, so as not to say which e-mails exist.
+		form.Failed = found.Name == ""
+		render(w, r, signinForm(form))
+	})
+
 	mux.HandleFunc("GET /signup", func(w http.ResponseWriter, r *http.Request) {
 		render(w, r, signupPage(themeOf(r)))
 	})
@@ -148,6 +164,13 @@ func newServer(api client) http.Handler {
 		// The maxlength of the textarea is only a hint to the browser.
 		if utf8.RuneCountInString(form.About) > 200 {
 			form.Errors["about"] = "Use up to 200 characters."
+		}
+		// Where the user lives is optional, but not by halves.
+		if sent := r.PostForm["place"]; len(sent) > 1 || (len(sent) == 1 && sent[0] != "") {
+			form.Place = ui.CascadePath(places, sent)
+			if err := ui.ValidateCascade(places, sent); err != nil {
+				form.Errors["place"] = "Choose down to the city, or leave the country empty."
+			}
 		}
 		if !form.Terms {
 			form.Errors["terms"] = "Accept the terms to continue."

@@ -53,6 +53,46 @@ func send(t *testing.T, method, address string, form url.Values, header http.Hea
 	return response, string(body)
 }
 
+func TestSignin(t *testing.T) {
+	app := start(t)
+	send(t, "GET", app+"/signin", nil, nil, `id="signin"`, demoPassword)
+
+	// A wrong password and an unknown e-mail get the same answer.
+	for _, form := range []url.Values{
+		{"email": {"ana@example.com"}, "password": {"wrong-secret"}},
+		{"email": {"nobody@example.com"}, "password": {demoPassword}},
+	} {
+		_, body := send(t, "POST", app+"/signin", form, nil, "E-mail or password is wrong.")
+		if strings.Contains(body, form.Get("password")) && form.Get("password") != demoPassword {
+			t.Errorf("the password was sent back: %s", body)
+		}
+	}
+	form := url.Values{"email": {"Ana@example.com"}, "password": {demoPassword}}
+	send(t, "POST", app+"/signin", form, nil, "Signed in as Ana Souza.")
+}
+
+func TestSignupPlace(t *testing.T) {
+	app := start(t)
+	base := url.Values{"name": {"Hugo"}, "password": {"long-enough"}, "plan": {"free"}, "terms": {"on"}}
+	for name, test := range map[string]struct {
+		place []string
+		want  string
+	}{
+		"none":     {[]string{""}, "Your account is ready."},
+		"complete": {[]string{"br", "pe", "recife"}, "Your account is ready."},
+		"partial":  {[]string{"br", ""}, "Choose down to the city"},
+		"forged":   {[]string{"br", "lisboa", "sintra"}, "Choose down to the city"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			form := url.Values{"place": test.place}
+			for key, value := range base {
+				form[key] = value
+			}
+			send(t, "POST", app+"/signup", form, nil, test.want)
+		})
+	}
+}
+
 func TestPages(t *testing.T) {
 	app := start(t)
 	send(t, "GET", app, nil, nil, "Ana Souza", `id="new-user"`, `id="toasts"`)

@@ -53,7 +53,8 @@ make example   # http://127.0.0.1:8080
 | Screen | Shows |
 | --- | --- |
 | Users (`/`) | Search, pagination, creation in a dialog, deletion and toasts |
-| Sign up (`/signup`) | Server validation of a form |
+| Sign in (`/signin`) | Credentials checked by the logic API |
+| Sign up (`/signup`) | Server validation of a form and a cascading choice of place |
 | Dashboard (`/dashboard`) | Figures, lazy content, numbers, tags and copying |
 | Settings (`/settings`) | Tabs, theme choice, controls that save on change, city search and upload |
 

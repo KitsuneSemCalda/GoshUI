@@ -30,6 +30,17 @@ func searchCities(query string) []ui.Option {
 	return found
 }
 
+// places is small enough to be sent whole with the page.
+var places = []ui.CascadeOption{
+	{Value: "br", Label: "Brazil", Children: []ui.CascadeOption{
+		{Value: "pe", Label: "Pernambuco", Children: []ui.CascadeOption{{Value: "recife", Label: "Recife"}}},
+		{Value: "sp", Label: "São Paulo", Children: []ui.CascadeOption{{Value: "campinas", Label: "Campinas"}}},
+	}},
+	{Value: "pt", Label: "Portugal", Children: []ui.CascadeOption{
+		{Value: "lisboa", Label: "Lisboa", Children: []ui.CascadeOption{{Value: "sintra", Label: "Sintra"}}},
+	}},
+}
+
 func checkName(name string) string {
 	if strings.TrimSpace(name) == "" {
 		return "Enter your name."
@@ -55,13 +66,20 @@ type userForm struct {
 type signup struct {
 	Name, About, Plan string
 	Terms, Done       bool
+	Place             []string
 	Errors            Errors
+}
+
+type signin struct {
+	Email, Name string
+	Failed      bool
 }
 
 // nav marks the current section.
 func nav(current string) []ui.NavItem {
 	items := []ui.NavItem{
 		{Label: "Users", Href: "/"},
+		{Label: "Sign in", Href: "/signin"},
 		{Label: "Sign up", Href: "/signup"},
 		{Label: "Dashboard", Href: "/dashboard"},
 		{Label: "Settings", Href: "/settings"},

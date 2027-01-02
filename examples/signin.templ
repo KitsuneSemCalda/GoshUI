@@ -1,0 +1,45 @@
+package main
+
+import "github.com/KitsuneSemCalda/GoshUI/ui"
+
+// signinPage sends credentials to the logic API through this server.
+templ signinPage(theme string) {
+	@layout(theme, "/signin", "Sign in") {
+		@signinForm(signin{})
+	}
+}
+
+// signinForm replaces itself with the answer. The password is never sent back.
+templ signinForm(form signin) {
+	@ui.Card(ui.CardProps{Attrs: templ.Attributes{"id": "signin"}}) {
+		if form.Name != "" {
+			@ui.Alert(ui.AlertProps{Status: ui.StatusSuccess}) {
+				Signed in as { form.Name }.
+			}
+		} else {
+			<form method="post" hx-post="/signin" hx-target="#signin" hx-swap="outerHTML">
+				@ui.Stack(ui.StackProps{}) {
+					@ui.Text(ui.TextProps{Style: ui.TextStyleCaption, Tone: ui.ToneMuted}) {
+						An example: sign in as ana@example.com with { demoPassword }.
+					}
+					if form.Failed {
+						@ui.Alert(ui.AlertProps{Status: ui.StatusDanger}) {
+							E-mail or password is wrong.
+						}
+					}
+					@ui.InputField(ui.InputFieldProps{
+						ID: "email", Name: "email", Label: "E-mail", Type: ui.InputEmail, Value: form.Email, Required: true,
+						Attrs: templ.Attributes{"autocomplete": "username"},
+					})
+					@ui.InputField(ui.InputFieldProps{
+						ID: "password", Name: "password", Label: "Password", Type: ui.InputPassword, Reveal: true, Required: true,
+						Attrs: templ.Attributes{"autocomplete": "current-password"},
+					})
+					@ui.Button(ui.ButtonProps{Type: ui.TypeSubmit, Indicator: true}) {
+						Sign in
+					}
+				}
+			</form>
+		}
+	}
+}

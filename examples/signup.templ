@@ -36,6 +36,10 @@ templ signupForm(form signup) {
 						Attrs: templ.Attributes{"autocomplete": "new-password"},
 					})
 					@ui.TextareaField(ui.TextareaFieldProps{ID: "about", Name: "about", Label: "About you", Value: form.About, MaxLength: 200, Error: form.Errors["about"]})
+					@ui.CascadeSelect(ui.CascadeSelectProps{
+						ID: "place", Name: "place", Label: "Where you live (optional)", Levels: []string{"Country", "State", "City"},
+						Options: places, Values: form.Place, Error: form.Errors["place"],
+					})
 					@ui.RadioGroup(ui.RadioGroupProps{ID: "plan", Name: "plan", Label: "Plan", Options: plans, Value: form.Plan})
 					@ui.Checkbox(ui.CheckboxProps{ID: "terms", Name: "terms", Label: "I accept the terms", Checked: form.Terms, Error: form.Errors["terms"]})
 					@ui.Disclosure(ui.DisclosureProps{}) {

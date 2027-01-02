@@ -185,6 +185,13 @@ func signupForm(form signup) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
+					templ_7745c5c3_Err = ui.CascadeSelect(ui.CascadeSelectProps{
+						ID: "place", Name: "place", Label: "Where you live (optional)", Levels: []string{"Country", "State", "City"},
+						Options: places, Values: form.Place, Error: form.Errors["place"],
+					}).Render(ctx, templ_7745c5c3_Buffer)
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
 					templ_7745c5c3_Err = ui.RadioGroup(ui.RadioGroupProps{ID: "plan", Name: "plan", Label: "Plan", Options: plans, Value: form.Plan}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err

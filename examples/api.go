@@ -17,6 +17,14 @@ type User struct {
 	Role  string `json:"role"`
 }
 
+// demoPassword is that of every user of this example.
+const demoPassword = "example-password"
+
+// session is who signed in. The Name is empty when the credentials are wrong.
+type session struct {
+	Name string `json:"name"`
+}
+
 // Errors maps a form field to what is wrong with it.
 type Errors map[string]string
 
@@ -44,6 +52,20 @@ func logicAPI() http.Handler {
 	}
 
 	mux := http.NewServeMux()
+	// The credentials are checked here, never in the presentation server. A
+	// real logic API stores password hashes, limits the attempts and answers
+	// with a session.
+	mux.HandleFunc("POST /sessions", func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		var found session
+		email := strings.TrimSpace(r.PostFormValue("email"))
+		i := slices.IndexFunc(users, func(u User) bool { return strings.EqualFold(u.Email, email) })
+		if i >= 0 && r.PostFormValue("password") == demoPassword {
+			found.Name = users[i].Name
+		}
+		reply(w, found)
+	})
 	mux.HandleFunc("GET /users", func(w http.ResponseWriter, r *http.Request) {
 		mu.Lock()
 		defer mu.Unlock()
